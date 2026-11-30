@@ -10,19 +10,19 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-stone-200/80 bg-brand-dark text-white shadow-sm">
+<header class="sticky top-0 z-40 border-b border-amber-200/70 bg-cream/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
     <a
       href={withBase('/')}
-      class="flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+      class="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
       aria-label={`${siteConfig.name} — Home`}
     >
       <img
-        src={withBase('/images/hope-logo-white.svg')}
+        src={withBase('/images/hope-logo-color.svg')}
         alt={siteConfig.name}
-        class="h-10 w-auto sm:h-11"
-        width="180"
-        height="44"
+        class="h-11 w-auto sm:h-12"
+        width="185"
+        height="48"
       />
     </a>
 
@@ -35,10 +35,10 @@ function isActive(href: string): boolean {
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
                 active
-                  ? 'bg-white/15 text-amber-200'
-                  : 'text-slate-100 hover:bg-white/10 hover:text-white',
+                  ? 'bg-sand text-brand-dark ring-1 ring-amber-300/80'
+                  : 'text-ink-muted hover:bg-sand/70 hover:text-brand-dark',
               ]}
             >
               {item.label}
@@ -48,16 +48,16 @@ function isActive(href: string): boolean {
       }
       <a
         href={withBase('/new-here')}
-        class="ml-3 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
+        class="ml-3 rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-brand-dark shadow-xs transition hover:-translate-y-0.5 hover:bg-sun-dark hover:text-white"
       >
-        Plan a Visit
+        Join Us Sunday
       </a>
     </nav>
 
     <button
       type="button"
       id="mobile-menu-button"
-      class="inline-flex items-center justify-center rounded-lg p-2 text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-300 md:hidden"
+      class="inline-flex items-center justify-center rounded-xl p-2 text-brand hover:bg-sand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Toggle navigation menu"
@@ -74,7 +74,7 @@ function isActive(href: string): boolean {
   <nav
     id="mobile-menu"
     aria-label="Mobile navigation"
-    class="hidden border-t border-white/10 bg-brand-dark px-4 pt-2 pb-5 md:hidden"
+    class="hidden border-t border-amber-200/70 bg-cream px-4 pt-2 pb-5 md:hidden"
   >
     <div class="flex flex-col space-y-1">
       {
@@ -85,10 +85,10 @@ function isActive(href: string): boolean {
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                'rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors',
                 active
-                  ? 'bg-white/15 text-amber-200'
-                  : 'text-slate-100 hover:bg-white/10 hover:text-white',
+                  ? 'bg-sand text-brand-dark'
+                  : 'text-ink-muted hover:bg-sand/70 hover:text-brand-dark',
               ]}
             >
               {item.label}
@@ -99,9 +99,9 @@ function isActive(href: string): boolean {
       <div class="pt-3">
         <a
           href={withBase('/new-here')}
-          class="block rounded-full bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-accent-dark"
+          class="block rounded-full bg-sun px-4 py-3 text-center text-sm font-bold text-brand-dark shadow-xs hover:bg-sun-dark hover:text-white"
         >
-          Plan a Visit — Sundays 9:30 AM
+          Join Us Sunday · 9:30 AM
         </a>
       </div>
     </div>

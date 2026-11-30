@@ -20,8 +20,7 @@ export const siteConfig = {
   contact: {
     phoneDisplay: '(02) 9623 3151',
     phoneHref: 'tel:+61296233151',
-    // TODO: Add an official church email address (none was publicly listed on the previous website)
-    email: '',
+    email: 'Jesse@hopeccc.org.au',
   },
   services: {
     sundayTime: '9:30 AM',
