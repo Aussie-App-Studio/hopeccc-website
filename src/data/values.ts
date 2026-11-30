@@ -29,11 +29,10 @@ export const coreValues: CoreValue[] = [
     accent: 'terracotta',
   },
   {
-    title: 'Local Church Empowering',
+    title: 'Joyful Community',
     summary:
-      'We are light on structures and hierarchy, and high on support, partnership, mutual accountability, and encouragement.',
-    scriptures:
-      'Matt. 20:24–28; 25:14–30; Heb. 13:17; 1 Thess. 5:11; 2 Cor. 1:24; 8:23; Phil. 1:5; 4:15; 3 John 1:5–8; 1 Pet. 5:3',
+      'We are a warm, genuine family of believers who share life, bear one another’s burdens, and welcome every neighbour with Christlike hospitality.',
+    scriptures: 'Acts 2:42–47; Rom. 12:9–13; 15:7; Gal. 6:2; Heb. 10:24–25; 1 Pet. 4:8–9',
     accent: 'eucalyptus',
   },
   {
