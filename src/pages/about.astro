@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import TeamSection from '../components/TeamSection.astro';
 import { siteConfig } from '../data/site';
+import { coreValues, type CoreValue } from '../data/values';
 import { withBase } from '../utils/paths';
 
 import churchCommunity from '../assets/images/church-community.jpg';
@@ -14,6 +15,13 @@ const allBeliefs = (await getCollection('beliefs')).sort(
 );
 const creeds = allBeliefs.filter((b) => b.data.category === 'Ecumenical Creed');
 const formsOfUnity = allBeliefs.filter((b) => b.data.category === 'Three Forms of Unity');
+
+const valueBarColors: Record<CoreValue['accent'], string> = {
+  brand: 'bg-brand',
+  sun: 'bg-sun',
+  terracotta: 'bg-terracotta',
+  eucalyptus: 'bg-eucalyptus',
+};
 ---
 
 <BaseLayout
@@ -80,6 +88,53 @@ const formsOfUnity = allBeliefs.filter((b) => b.data.category === 'Three Forms o
 
   <!-- Meet Our Team (1 Pastor, 3 Elders, 2 Deacons) -->
   <TeamSection />
+
+  <!-- Our Core Values (shared with the CRCA) -->
+  <section id="our-values" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+    <div class="max-w-3xl" data-reveal>
+      <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Core Values</p>
+      <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+        Biblical values that shape our church culture
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Alongside our sister churches in the Christian Reformed Churches of Australia, these six
+        convictions guide our preaching, our worship, and our life together.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        coreValues.map((value, idx) => (
+          <article
+            data-reveal
+            data-reveal-delay={String((idx % 3) + 1)}
+            class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80"
+          >
+            <div class:list={['h-1.5 w-full', valueBarColors[value.accent]]} aria-hidden="true" />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-serif text-xl font-semibold text-brand-dark">{value.title}</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{value.summary}</p>
+              <details class="faq-item mt-4 border-t border-amber-100 pt-3">
+                <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-brand hover:text-terracotta">
+                  <span>Scripture passages</span>
+                  <svg
+                    class="faq-chevron h-3.5 w-3.5 transition-transform duration-200"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted">{value.scriptures}</p>
+              </details>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
 
   <!-- What We Believe — Ecumenical Creeds & Three Forms of Unity -->
   <section id="what-we-believe" class="bg-sand py-16 sm:py-20">
