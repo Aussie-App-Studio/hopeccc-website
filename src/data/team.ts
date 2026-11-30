@@ -14,7 +14,7 @@ export interface TeamMember {
 }
 
 // Ordered intentionally with our pastor after the first elder to reflect
-// that Hope CCC is an elder-led church where our pastor serves as one of the elders.
+// that Hope Church is an elder-led church where our pastor serves as one of the elders.
 export const teamMembers: TeamMember[] = [
   {
     id: 'kobie-taljaard',
@@ -24,7 +24,7 @@ export const teamMembers: TeamMember[] = [
     accent: 'brand',
     shortBlurb: 'TODO: Add a short 1-sentence personal intro for Kobie.',
     fullBio:
-      'TODO: Add a warm bio for Kobie — his story, family, and what he loves about the Hope CCC church family.',
+      'TODO: Add a warm bio for Kobie — his story, family, and what he loves about the Hope Church church family.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Kobie.',
   },
   {
@@ -35,7 +35,7 @@ export const teamMembers: TeamMember[] = [
     accent: 'sun',
     shortBlurb: 'Serving full-time in preaching and teaching as one of our elders.',
     fullBio:
-      'TODO: Add a warm 3–4 sentence bio for Jesse — family, background, what excites him about Hope CCC, and his heart for St Marys and Western Sydney.',
+      'TODO: Add a warm 3–4 sentence bio for Jesse — family, background, what excites him about Hope Church, and his heart for St Marys and Western Sydney.',
     funFact: 'TODO: Add a favourite Bible verse, coffee order, or fun hobby for Jesse.',
   },
   {
@@ -46,7 +46,7 @@ export const teamMembers: TeamMember[] = [
     accent: 'terracotta',
     shortBlurb: 'TODO: Add a short 1-sentence personal intro for Philip.',
     fullBio:
-      'TODO: Add a warm bio for Philip — his story, family, and what he loves about the Hope CCC church family.',
+      'TODO: Add a warm bio for Philip — his story, family, and what he loves about the Hope Church church family.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Philip.',
   },
   {
@@ -57,7 +57,7 @@ export const teamMembers: TeamMember[] = [
     accent: 'eucalyptus',
     shortBlurb: 'TODO: Add a short 1-sentence personal intro for Rinus.',
     fullBio:
-      'TODO: Add a warm bio for Rinus — his background, involvement at Hope CCC, and encouragement for newcomers.',
+      'TODO: Add a warm bio for Rinus — his background, involvement at Hope Church, and encouragement for newcomers.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Rinus.',
   },
   {

@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Hope Christian Community Church',
-  shortName: 'Hope CCC',
+  shortName: 'Hope Church',
   tagline: 'Joyfully following Jesus and sharing his love in St Marys and Western Sydney.',
   denomination: {
     name: 'Christian Reformed Churches of Australia',

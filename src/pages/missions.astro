@@ -1,8 +1,43 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { missionPartners } from '../data/missions';
 import { withBase } from '../utils/paths';
+
+import ukraineImg from '../assets/images/mission-ukraine.jpg';
+import rtcImg from '../assets/images/mission-rtc.png';
+import merfImg from '../assets/images/mission-merf.jpg';
+import crossroadsImg from '../assets/images/mission-crossroads.png';
+import swimImg from '../assets/images/mission-swim.jpg';
+import worldTransformImg from '../assets/images/mission-world-transform.jpg';
+
+const imageMap = {
+  ukraine: {
+    src: ukraineImg,
+    alt: 'Daniel and Priscilla Gollan serving in Rzhyshchiv, Ukraine',
+  },
+  rtc: {
+    src: rtcImg,
+    alt: 'Reformed Theological College in Melbourne',
+  },
+  merf: {
+    src: merfImg,
+    alt: 'Middle East Reformed Fellowship ministry regions map',
+  },
+  crossroads: {
+    src: crossroadsImg,
+    alt: 'Crossroads Prison Ministry',
+  },
+  swim: {
+    src: swimImg,
+    alt: 'SWIM Solomon Islands mission work',
+  },
+  'world-transform': {
+    src: worldTransformImg,
+    alt: 'World Transform international aid and relief',
+  },
+} as const;
 ---
 
 <BaseLayout
@@ -12,42 +47,57 @@ import { withBase } from '../utils/paths';
   <PageHero
     eyebrow="Gospel Partnerships"
     title="Missions"
-    subtitle="As part of our mission to send and support followers of Christ with the gospel, Hope CCC partners prayerfully and financially with ministries across Australia and around the world."
+    subtitle="As part of our mission to send and support followers of Christ with the gospel, Hope Church partners prayerfully and financially with ministries across Australia and around the world."
   />
 
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-8 md:grid-cols-2">
       {
-        missionPartners.map((partner) => (
-          <article class="flex flex-col rounded-2xl bg-white p-7 shadow-xs ring-1 ring-stone-200/80">
-            <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
-              {partner.region}
-            </p>
-            <h2 class="mt-2 text-2xl font-bold text-ink">{partner.name}</h2>
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-              {partner.description}
-            </p>
-            {partner.url && (
-              <div class="mt-5 pt-3 border-t border-stone-100">
-                <a
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
-                >
-                  Visit Website &rarr;
-                </a>
+        missionPartners.map((partner) => {
+          const img = partner.imageKey ? imageMap[partner.imageKey] : undefined;
+          return (
+            <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-stone-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              {img && (
+                <div class="aspect-16/10 overflow-hidden bg-stone-100">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={700}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-7">
+                <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+                  {partner.region}
+                </p>
+                <h2 class="mt-2 text-2xl font-bold text-ink">{partner.name}</h2>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                  {partner.description}
+                </p>
+                {partner.url && (
+                  <div class="mt-5 border-t border-stone-100 pt-3">
+                    <a
+                      href={partner.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
+                    >
+                      Visit Website &rarr;
+                    </a>
+                  </div>
+                )}
               </div>
-            )}
-          </article>
-        ))
+            </article>
+          );
+        })
       }
     </div>
 
     <div class="mt-14 rounded-2xl bg-sand p-8 text-center sm:p-10">
       <h2 class="text-2xl font-bold text-ink">Want to support our mission work?</h2>
       <p class="mx-auto mt-2 max-w-xl text-base text-ink-muted">
-        You can partner with Hope CCC through prayer and regular giving.
+        You can partner with Hope Church through prayer and regular giving.
       </p>
       <div class="mt-6">
         <a

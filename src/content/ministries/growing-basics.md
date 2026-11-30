@@ -1,5 +1,5 @@
 ---
-title: Growing Basics Classes
+title: Intro to Christianity Course
 summary: Explore the foundations of the Christian faith and grow as a follower of Jesus.
 schedule: Run periodically — ask on Sunday for the next dates
 audience: Open to all
