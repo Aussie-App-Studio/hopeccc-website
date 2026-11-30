@@ -29,4 +29,15 @@ const sermons = defineCollection({
   }),
 });
 
-export const collections = { ministries, sermons };
+const beliefs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/beliefs' }),
+  schema: z.object({
+    title: z.string(),
+    category: z.enum(['Ecumenical Creed', 'Three Forms of Unity']),
+    order: z.number(),
+    summary: z.string(),
+    sourceUrl: z.string().url().optional(),
+  }),
+});
+
+export const collections = { ministries, sermons, beliefs };

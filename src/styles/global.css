@@ -121,6 +121,81 @@ details.faq-item[open] .faq-chevron {
   transform: rotate(180deg);
 }
 
+/* Comfortable book-like prose styling for Creeds & Three Forms of Unity */
+.belief-prose h1 {
+  display: none;
+}
+
+.belief-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+  scroll-margin-top: 6rem;
+}
+
+.belief-prose h2:first-of-type {
+  margin-top: 0;
+}
+
+.belief-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  scroll-margin-top: 6rem;
+}
+
+.belief-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+
+.belief-prose strong {
+  color: var(--color-brand-dark);
+  font-weight: 600;
+}
+
+.belief-prose blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--color-sun);
+  background: var(--color-sand);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.belief-prose hr {
+  margin: 2rem 0;
+  border-color: rgba(245, 183, 0, 0.35);
+}
+
+.belief-prose sup a {
+  color: var(--color-terracotta);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0 0.1rem;
+}
+
+.belief-prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(217, 119, 6, 0.25);
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.belief-prose .footnotes ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.belief-prose .footnotes li {
+  margin-bottom: 0.35rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gentle,
   .animate-sun-pulse {

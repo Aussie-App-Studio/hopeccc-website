@@ -1,0 +1,133 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const beliefs = await getCollection('beliefs');
+  return beliefs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allBeliefs = (await getCollection('beliefs')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = tocHeadings.length >= 4;
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={`${entry.data.title} (${entry.data.category}) — confessed by Hope Christian Community Church and the Christian Reformed Churches of Australia.`}
+>
+  <PageHero
+    eyebrow={entry.data.category}
+    title={entry.data.title}
+    subtitle={entry.data.summary}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-5">
+      <a
+        href={withBase('/about#what-we-believe')}
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-terracotta"
+      >
+        &larr; Back to What We Believe
+      </a>
+      {
+        entry.data.sourceUrl && (
+          <a
+            href={entry.data.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-ink-muted hover:text-brand hover:underline"
+          >
+            Source: CRCA Forms &amp; Documents &nearr;
+          </a>
+        )
+      }
+    </div>
+
+    <div class:list={['grid gap-10', showToc ? 'lg:grid-cols-12' : '']}>
+      {
+        showToc && (
+          <aside class="lg:col-span-4 xl:col-span-3">
+            <div class="sticky top-24 rounded-2xl bg-sand p-5 ring-1 ring-amber-200/80">
+              <details open class="lg:open">
+                <summary class="cursor-pointer font-serif text-base font-semibold text-brand-dark">
+                  Jump to Section
+                </summary>
+                <nav aria-label="Document sections" class="mt-3 max-h-[60vh] overflow-y-auto pr-2">
+                  <ul class="space-y-1.5 text-xs">
+                    {tocHeadings.map((h) => (
+                      <li class={h.depth === 3 ? 'pl-3' : 'font-semibold'}>
+                        <a
+                          href={`#${h.slug}`}
+                          class="block rounded-md py-1 text-ink-muted transition hover:text-brand-dark"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </details>
+            </div>
+          </aside>
+        )
+      }
+
+      <article
+        class:list={[
+          'belief-prose rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-10',
+          showToc ? 'lg:col-span-8 xl:col-span-9' : 'mx-auto max-w-3xl',
+        ]}
+      >
+        <Content />
+      </article>
+    </div>
+
+    <!-- Switcher to other Creeds & Confessions -->
+    <div class="mt-14 rounded-3xl bg-sand p-6 ring-1 ring-amber-200/80 sm:p-8">
+      <h2 class="font-serif text-2xl font-semibold text-brand-dark">
+        Explore All Creeds &amp; Confessions
+      </h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          allBeliefs.map((doc) => {
+            const isCurrent = doc.id === entry.id;
+            return (
+              <a
+                href={withBase(`/beliefs/${doc.id}`)}
+                aria-current={isCurrent ? 'page' : undefined}
+                class:list={[
+                  'rounded-2xl p-4 transition',
+                  isCurrent
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'bg-white text-brand-dark ring-1 ring-amber-200/80 hover:-translate-y-0.5 hover:ring-sun',
+                ]}
+              >
+                <p
+                  class:list={[
+                    'text-[11px] font-bold tracking-wider uppercase',
+                    isCurrent ? 'text-sun' : 'text-terracotta',
+                  ]}
+                >
+                  {doc.data.category}
+                </p>
+                <p class="mt-1 font-serif text-base font-semibold">{doc.data.title}</p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
