@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { missionPartners } from '../data/missions';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Missions"
+  description="Meet the local and international gospel mission partners supported by Hope Christian Community Church in St Marys."
+>
+  <PageHero
+    eyebrow="Gospel Partnerships"
+    title="Missions"
+    subtitle="As part of our mission to send and support followers of Christ with the gospel, Hope CCC partners prayerfully and financially with ministries across Australia and around the world."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        missionPartners.map((partner) => (
+          <article class="flex flex-col rounded-2xl bg-white p-7 shadow-xs ring-1 ring-stone-200/80">
+            <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+              {partner.region}
+            </p>
+            <h2 class="mt-2 text-2xl font-bold text-ink">{partner.name}</h2>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+              {partner.description}
+            </p>
+            {partner.url && (
+              <div class="mt-5 pt-3 border-t border-stone-100">
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
+                >
+                  Visit Website &rarr;
+                </a>
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-sand p-8 text-center sm:p-10">
+      <h2 class="text-2xl font-bold text-ink">Want to support our mission work?</h2>
+      <p class="mx-auto mt-2 max-w-xl text-base text-ink-muted">
+        You can partner with Hope CCC through prayer and regular giving.
+      </p>
+      <div class="mt-6">
+        <a
+          href={withBase('/giving')}
+          class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+        >
+          View Giving Details
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

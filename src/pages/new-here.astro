@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+import sundayWorship from '../assets/images/sunday-worship.jpg';
+import churchBuilding from '../assets/images/church-building.jpg';
+import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
+---
+
+<BaseLayout
+  title="New Here — Plan a Visit"
+  description="Visiting Hope Christian Community Church in St Marys? Find Sunday 9:30 AM service times, directions to 74 Marsden Road, Sunday School info, and what to expect."
+>
+  <PageHero
+    eyebrow="Plan a Visit"
+    title="Join Us This Sunday"
+    subtitle="Visiting a new church can feel daunting. Here’s everything you need to know to feel right at home at Hope Christian Community Church."
+  />
+
+  <!-- Essentials Grid -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
+        <p class="text-xs font-bold tracking-wider text-accent uppercase">Service Time</p>
+        <h2 class="mt-2 text-2xl font-bold text-ink">Sundays at 9:30 AM</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          We also hold special services on <strong>Good Friday</strong> and{' '}
+          <strong>Christmas Day</strong> at 9:30 AM.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
+        <p class="text-xs font-bold tracking-wider text-accent uppercase">Location</p>
+        <h2 class="mt-2 text-2xl font-bold text-ink">74 Marsden Road</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          St Marys NSW 2760 — located in Sydney’s western suburbs, between Blacktown and Penrith.
+        </p>
+        <a
+          href={siteConfig.address.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-accent"
+        >
+          Open in Google Maps &rarr;
+        </a>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
+        <p class="text-xs font-bold tracking-wider text-accent uppercase">Got a Question?</p>
+        <h2 class="mt-2 text-2xl font-bold text-ink">Call Us Anytime</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          We’d be happy to chat before you visit.
+        </p>
+        <a
+          href={siteConfig.contact.phoneHref}
+          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-accent"
+        >
+          {siteConfig.contact.phoneDisplay} &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to Expect -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="space-y-6">
+        <h2 class="text-3xl font-bold text-ink">What happens on Sunday?</h2>
+        <p class="text-base leading-relaxed text-ink-muted">
+          When we gather on Sunday mornings, we meet not just for an event, but as a church family
+          expressing our relationship with God and each other. Our worship holds together awe of a
+          great and powerful God and joy in his love for us.
+        </p>
+        <ul class="space-y-3 text-base text-ink-muted">
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>
+              <strong class="text-ink">Singing, Prayer &amp; Bible Teaching:</strong> We sing
+              together, read Scripture, pray, and hear clear, encouraging, and challenging teaching
+              from God’s word.
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>
+              <strong class="text-ink">Coffee &amp; Morning Tea:</strong> After the service, we
+              serve coffee and tea with a bite to eat — a relaxed opportunity for good conversation
+              and to get to know you if you’re visiting.
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>
+              <strong class="text-ink">Watch Online First:</strong> Want a feel for a Sunday
+              service before coming in person? You can watch previous services anytime on our{' '}
+              <a
+                href={siteConfig.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-brand underline hover:text-accent"
+              >
+                YouTube channel (@hopecccstmarys)
+              </a>.
+            </span>
+          </li>
+        </ul>
+
+        <!-- TODO: Confirm parking and wheelchair/accessibility details with church staff -->
+        <div class="rounded-xl border border-amber-200 bg-accent-light/70 p-4 text-sm text-ink-muted">
+          <strong class="text-ink">Parking &amp; Accessibility:</strong>{' '}
+          <em>TODO: Add confirmed on-site/street parking and step-free access details for 74 Marsden Road.</em>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl shadow-lg ring-1 ring-stone-200">
+        <Image
+          src={sundayWorship}
+          alt="Sunday worship service at Hope Christian Community Church"
+          width={900}
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Kids & Safe Spaces -->
+  <section class="bg-sand py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-3">
+        <div class="space-y-4 lg:col-span-2">
+          <p class="text-sm font-bold tracking-wider text-accent uppercase">Families &amp; Children</p>
+          <h2 class="text-3xl font-bold text-ink">Sunday School &amp; Kids</h2>
+          <p class="text-base leading-relaxed text-ink-muted">
+            Kids are very welcome at Hope CCC! Most services include an occasional{' '}
+            <strong class="text-ink">Kids Talk</strong> early in the morning that explains the main
+            point of the Bible teaching in an accessible way.
+          </p>
+          <p class="text-base leading-relaxed text-ink-muted">
+            During the morning service, <strong class="text-ink">Sunday School</strong> runs for
+            children aged <strong class="text-ink">5–12</strong>, helping them learn from the Bible
+            in an interactive and age-appropriate way. All teachers and volunteers maintain current{' '}
+            <strong class="text-ink">Working with Children Checks</strong> and{' '}
+            <strong class="text-ink">Creating Safe Spaces</strong> training.
+          </p>
+        </div>
+        <div class="flex flex-col items-start gap-4 rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
+          <Image
+            src={safeSpacesBadge}
+            alt="Creating Safe Spaces accreditation badge"
+            width={180}
+            class="h-auto w-36"
+          />
+          <p class="text-sm text-ink-muted">
+            We are committed to being a safe church for children and vulnerable people.
+          </p>
+          <a
+            href={siteConfig.safeSpaces.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-brand hover:text-accent"
+          >
+            NSW Office of the Children’s Guardian &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Is Jesus? -->
+  <section id="who-is-jesus" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl shadow-md ring-1 ring-stone-200">
+        <Image
+          src={churchBuilding}
+          alt="Hope Christian Community Church building in St Marys"
+          width={900}
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <div class="space-y-5">
+        <p class="text-sm font-bold tracking-wider text-accent uppercase">Who Is Jesus?</p>
+        <h2 class="text-3xl font-bold text-ink">The Difference Jesus Makes</h2>
+        <p class="text-base leading-relaxed text-ink-muted">
+          Jesus is at the heart of everything we do. He lived around 2,000 years ago and made
+          extraordinary claims: to be the ultimate source of truth, the clearest expression of God’s
+          love, and the judge of the living and the dead — and that his death is the key to real
+          life.
+        </p>
+        <p class="text-base leading-relaxed text-ink-muted">
+          He proved those claims by rising from the dead, which means we can know him personally
+          today. If you’re curious about Christianity or have questions about Jesus, we’d love to
+          chat and explore who he is together.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a
+            href={withBase('/ministries')}
+            class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          >
+            Explore Growing Basics Classes
+          </a>
+          <a
+            href={withBase('/contact')}
+            class="inline-flex items-center justify-center rounded-full bg-sand px-6 py-3 text-sm font-semibold text-ink transition hover:bg-stone-200"
+          >
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-stone-200 bg-sand text-ink">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand & Service Info -->
+      <div class="space-y-4">
+        <a href={withBase('/')} class="inline-block">
+          <img
+            src={withBase('/images/hope-logo-color.svg')}
+            alt={siteConfig.name}
+            class="h-14 w-auto"
+            width="210"
+            height="56"
+          />
+        </a>
+        <p class="text-sm leading-relaxed text-ink-muted">
+          {siteConfig.tagline}
+        </p>
+        <p class="text-xs text-ink-muted">
+          Member of the{' '}
+          <a
+            href={siteConfig.denomination.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-dark"
+          >
+            {siteConfig.denomination.name}
+          </a>
+        </p>
+      </div>
+
+      <!-- Sundays & Location -->
+      <div class="space-y-3">
+        <h2 class="font-sans text-sm font-bold tracking-wider text-brand uppercase">
+          Join Us on Sundays
+        </h2>
+        <p class="text-sm font-semibold text-ink">{siteConfig.services.sundaySummary}</p>
+        <p class="text-sm text-ink-muted">{siteConfig.services.specialServices}</p>
+        <address class="not-italic text-sm text-ink-muted">
+          <a
+            href={siteConfig.address.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-brand hover:underline"
+          >
+            {siteConfig.address.street}<br />
+            {siteConfig.address.suburb} {siteConfig.address.state} {siteConfig.address.postcode}
+          </a>
+        </address>
+        <p class="text-sm">
+          <a href={siteConfig.contact.phoneHref} class="font-medium text-brand hover:underline">
+            {siteConfig.contact.phoneDisplay}
+          </a>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="space-y-3">
+        <h2 class="font-sans text-sm font-bold tracking-wider text-brand uppercase">
+          Quick Links
+        </h2>
+        <ul class="space-y-2 text-sm">
+          {
+            siteConfig.nav.map((item) => (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class="text-ink-muted transition-colors hover:text-brand"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Watch, Listen & Safe Spaces -->
+      <div class="space-y-4">
+        <h2 class="font-sans text-sm font-bold tracking-wider text-brand uppercase">
+          Connect & Listen
+        </h2>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a
+              href={siteConfig.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-muted hover:text-brand hover:underline"
+            >
+              YouTube (@hopecccstmarys)
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.social.spotify}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-muted hover:text-brand hover:underline"
+            >
+              Listen on Spotify
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-muted hover:text-brand hover:underline"
+            >
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-muted hover:text-brand hover:underline"
+            >
+              Instagram
+            </a>
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <a
+            href={siteConfig.safeSpaces.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block rounded-lg bg-white p-2 shadow-xs ring-1 ring-stone-200 transition hover:ring-brand/40"
+            title={siteConfig.safeSpaces.label}
+          >
+            <Image
+              src={safeSpacesBadge}
+              alt="Creating Safe Spaces"
+              width={140}
+              class="h-auto w-28"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-300/70 pt-6 text-xs text-ink-muted sm:flex-row">
+      <p>&copy; {year} {siteConfig.name}. All rights reserved.</p>
+      <p>
+        Giving: <strong class="font-semibold text-ink">{siteConfig.giving.accountName}</strong> · BSB{' '}
+        {siteConfig.giving.bsb} · Acc {siteConfig.giving.accountNumber}
+      </p>
+    </div>
+  </div>
+</footer>

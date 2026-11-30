@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm, modern, inviting church palette (accent can be tuned to match HOPECCC logo) */
+  --color-cream: #faf8f5;
+  --color-sand: #f2ede4;
+  --color-ink: #1e293b;
+  --color-ink-muted: #475569;
+  --color-brand: #1b4965;
+  --color-brand-dark: #123449;
+  --color-brand-light: #e6f0f5;
+  --color-accent: #c87d2f;
+  --color-accent-dark: #a66420;
+  --color-accent-light: #fbf3e8;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", "Georgia", ui-serif, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}

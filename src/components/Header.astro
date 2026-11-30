@@ -1,0 +1,124 @@
+---
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  const target = withBase(href).replace(/\/$/, '') || '/';
+  return currentPath === target;
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-stone-200/80 bg-brand-dark text-white shadow-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href={withBase('/')}
+      class="flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+      aria-label={`${siteConfig.name} — Home`}
+    >
+      <img
+        src={withBase('/images/hope-logo-white.svg')}
+        alt={siteConfig.name}
+        class="h-10 w-auto sm:h-11"
+        width="180"
+        height="44"
+      />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {
+        siteConfig.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                active
+                  ? 'bg-white/15 text-amber-200'
+                  : 'text-slate-100 hover:bg-white/10 hover:text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href={withBase('/new-here')}
+        class="ml-3 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
+      >
+        Plan a Visit
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-menu-button"
+      class="inline-flex items-center justify-center rounded-lg p-2 text-slate-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-300 md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Toggle navigation menu"
+    >
+      <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-white/10 bg-brand-dark px-4 pt-2 pb-5 md:hidden"
+  >
+    <div class="flex flex-col space-y-1">
+      {
+        siteConfig.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                active
+                  ? 'bg-white/15 text-amber-200'
+                  : 'text-slate-100 hover:bg-white/10 hover:text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <div class="pt-3">
+        <a
+          href={withBase('/new-here')}
+          class="block rounded-full bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-accent-dark"
+        >
+          Plan a Visit — Sundays 9:30 AM
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>

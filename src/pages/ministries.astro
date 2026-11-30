@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { withBase } from '../utils/paths';
+
+import hopeStreetImg from '../assets/images/ministry-hope-street.jpg';
+import growthGroupsImg from '../assets/images/ministry-growth-groups.jpg';
+import craftImg from '../assets/images/ministry-craft.jpg';
+
+const imageMap = {
+  'hope-street': {
+    src: hopeStreetImg,
+    alt: 'Hope Street Ministry outreach at Coachman’s Park, St Marys',
+  },
+  'growth-groups': {
+    src: growthGroupsImg,
+    alt: 'Open Bible during a Growth Group Bible study',
+  },
+  craft: {
+    src: craftImg,
+    alt: 'Craft Group members enjoying fellowship together',
+  },
+} as const;
+
+const ministries = (await getCollection('ministries')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const renderedMinistries = await Promise.all(
+  ministries.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  })),
+);
+---
+
+<BaseLayout
+  title="Ministries & What's On"
+  description="Explore regular ministries, small groups, community outreach, and classes at Hope Christian Community Church in St Marys."
+>
+  <PageHero
+    eyebrow="What’s On"
+    title="Ministries & Regular Programs"
+    subtitle="Life at Hope CCC goes beyond Sunday mornings. Join a Growth Group, get involved in local outreach, or explore the Christian faith in a class."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        renderedMinistries.map(({ entry, rendered }) => {
+          const { Content } = rendered;
+          const img = entry.data.imageKey ? imageMap[entry.data.imageKey] : undefined;
+          return (
+            <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-stone-200/80">
+              {img && (
+                <div class="aspect-16/10 overflow-hidden bg-stone-100">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={700}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              )}
+
+              <div class="flex flex-1 flex-col p-6">
+                {entry.data.schedule && (
+                  <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                    {entry.data.schedule}
+                  </p>
+                )}
+                <h2 class="mt-2 text-2xl font-bold text-ink">{entry.data.title}</h2>
+                {entry.data.location && (
+                  <p class="mt-1 text-sm font-medium text-brand">{entry.data.location}</p>
+                )}
+
+                <div class="mt-3 flex-1 space-y-2 text-sm leading-relaxed text-ink-muted">
+                  <Content />
+                </div>
+
+                {entry.data.externalUrl && (
+                  <div class="mt-5 pt-3 border-t border-stone-100">
+                    <a
+                      href={entry.data.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
+                    >
+                      {entry.data.externalLabel ?? 'Learn more'} &rarr;
+                    </a>
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-sand p-8 text-center sm:p-10">
+      <h2 class="text-2xl font-bold text-ink">Interested in joining a group or class?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-base text-ink-muted">
+        Chat with us after the 9:30 AM Sunday service or give us a call to find out when the next
+        group or class starts.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <a
+          href={withBase('/contact')}
+          class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+        >
+          Contact Us
+        </a>
+        <a
+          href={withBase('/new-here')}
+          class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand ring-1 ring-stone-300 transition hover:bg-stone-50"
+        >
+          Visit This Sunday
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
