@@ -61,7 +61,36 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
   </div>
 </div>
 
+<style is:global>
+  /* Keep required map attribution collapsed, muted gray, and unobtrusive */
+  #hopeccc-map .maplibregl-ctrl-attrib {
+    background: transparent;
+    color: #94a3b8;
+    opacity: 0.35;
+    transition: opacity 180ms ease;
+  }
+
+  #hopeccc-map .maplibregl-ctrl-attrib:hover,
+  #hopeccc-map .maplibregl-ctrl-attrib.maplibregl-compact-show {
+    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  #hopeccc-map .maplibregl-ctrl-attrib-button {
+    background-color: rgba(255, 255, 255, 0.55);
+    filter: grayscale(1);
+    transform: scale(0.85);
+  }
+
+  #hopeccc-map .maplibregl-ctrl-attrib-inner {
+    font-size: 10px;
+    color: #64748b;
+  }
+</style>
+
 <script>
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
   const container = document.getElementById('hopeccc-map');
   const recenterBtn = document.getElementById('hopeccc-map-recenter');
 
@@ -76,6 +105,7 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
     const service = container.dataset.service || 'Every Sunday at 9:30 AM';
 
     const maplibregl = await import('maplibre-gl');
+    maplibregl.setWorkerUrl(workerUrl);
 
     // Restrict panning & zooming to a neat square around Greater Sydney / Western Sydney
     const SYDNEY_BOUNDS: [[number, number], [number, number]] = [
@@ -93,7 +123,15 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
       minZoom: 10.2,
       maxZoom: 18,
       maxBounds: SYDNEY_BOUNDS,
-      attributionControl: { compact: true },
+      attributionControl: false,
+    });
+
+    // Collapsed-by-default attribution control
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+    map.on('load', () => {
+      const attrib = container.querySelector('.maplibregl-ctrl-attrib');
+      attrib?.classList.remove('maplibregl-compact-show');
+      attrib?.removeAttribute('open');
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
