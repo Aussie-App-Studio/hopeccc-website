@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubePlayer from '../components/YouTubePlayer.astro';
 import { siteConfig } from '../data/site';
 import { withBase } from '../utils/paths';
 
@@ -97,7 +98,7 @@ function formatDate(date: Date) {
         <!-- Right Photo: Real sunlit church building -->
         <div class="relative lg:col-span-6">
           <div
-            class="absolute -inset-3 -rotate-2 rounded-[2rem] bg-sun/25"
+            class="absolute -inset-3 -rotate-2 rounded-[2rem] bg-sun/25 transition duration-700"
             aria-hidden="true"
           ></div>
           <div class="relative overflow-hidden rounded-[1.75rem] bg-white p-2 shadow-xl ring-1 ring-amber-200">
@@ -109,8 +110,8 @@ function formatDate(date: Date) {
               class="aspect-4/3 w-full rounded-[1.35rem] object-cover"
             />
           </div>
-          <!-- Warm floating welcome note -->
-          <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-white px-5 py-3.5 shadow-md ring-1 ring-amber-200/90 sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0">
+          <!-- Warm floating welcome note with gentle motion -->
+          <div class="animate-float-gentle mt-4 flex items-center justify-between gap-4 rounded-2xl bg-white px-5 py-3.5 shadow-md ring-1 ring-amber-200/90 sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0">
             <div>
               <p class="font-serif text-base font-semibold text-brand-dark">All Welcome!</p>
               <p class="text-xs text-ink-muted">Stay after the 9:30 AM service for a cuppa</p>
@@ -119,7 +120,7 @@ function formatDate(date: Date) {
               href={siteConfig.address.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="shrink-0 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand hover:bg-brand hover:text-white transition"
+              class="shrink-0 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
             >
               Directions &rarr;
             </a>
@@ -133,13 +134,13 @@ function formatDate(date: Date) {
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-12">
       <!-- Real Photos Collage -->
-      <div class="space-y-4 lg:col-span-7">
+      <div class="space-y-4 lg:col-span-7" data-reveal="scale">
         <div class="overflow-hidden rounded-3xl shadow-lg ring-1 ring-amber-200/80">
           <Image
             src={hopeStreet}
             alt="Hope Christian Community Church families and kids smiling with arms raised at Coachman's Park in St Marys"
             width={1000}
-            class="aspect-16/10 w-full object-cover"
+            class="aspect-16/10 w-full object-cover transition duration-700 hover:scale-[1.03]"
           />
         </div>
         <div class="grid grid-cols-12 items-center gap-4">
@@ -148,10 +149,10 @@ function formatDate(date: Date) {
               src={churchCommunity}
               alt="Multi-generational congregation singing together on Sunday morning at Hope CCC"
               width={700}
-              class="aspect-16/10 w-full object-cover"
+              class="aspect-16/10 w-full object-cover transition duration-700 hover:scale-[1.03]"
             />
           </div>
-          <div class="col-span-5 rounded-2xl bg-sand p-4 sm:p-5 ring-1 ring-amber-200/80">
+          <div class="col-span-5 rounded-2xl bg-sand p-4 ring-1 ring-amber-200/80 sm:p-5">
             <p class="font-serif text-base italic leading-snug text-brand-dark sm:text-lg">
               “When you really encounter Jesus, your life will never be the same again.”
             </p>
@@ -160,7 +161,7 @@ function formatDate(date: Date) {
       </div>
 
       <!-- Heartfelt Welcome Story -->
-      <div class="space-y-6 lg:col-span-5">
+      <div class="space-y-6 lg:col-span-5" data-reveal data-reveal-delay="1">
         <h2 class="text-3xl font-semibold leading-tight text-brand-dark sm:text-4xl">
           Not just a Sunday event — a family who loves Jesus and loves people.
         </h2>
@@ -178,7 +179,7 @@ function formatDate(date: Date) {
         <div class="flex flex-wrap gap-3 pt-2">
           <a
             href={withBase('/new-here')}
-            class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark"
           >
             What Sunday Feels Like &rarr;
           </a>
@@ -200,7 +201,7 @@ function formatDate(date: Date) {
       aria-hidden="true"
     ></div>
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
+      <div class="max-w-2xl" data-reveal>
         <p class="text-sm font-bold tracking-wide text-sun uppercase">Our Heart &amp; Mission</p>
         <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">
           Joyfully following Jesus and sharing his love.
@@ -209,8 +210,8 @@ function formatDate(date: Date) {
 
       <div class="mt-12 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
         {
-          siteConfig.mission.map((item) => (
-            <div class="space-y-2">
+          siteConfig.mission.map((item, idx) => (
+            <div class="space-y-2" data-reveal data-reveal-delay={String(idx + 1)}>
               <h3 class="font-serif text-3xl font-bold text-sun">{item.word}</h3>
               <p class="text-base leading-relaxed text-slate-200">{item.description}</p>
             </div>
@@ -220,15 +221,15 @@ function formatDate(date: Date) {
     </div>
   </section>
 
-  <!-- Recent Sermons — Featured + List (breaks the monotonous 3-card grid) -->
+  <!-- Recent Sermons — Inline Playable Featured + List -->
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
       <div>
         <h2 class="text-3xl font-semibold text-brand-dark sm:text-4xl">
           Hear from God’s Word
         </h2>
         <p class="mt-2 text-base text-ink-muted">
-          Catch up on Sunday’s message or listen during the week on YouTube and Spotify.
+          Tap play to watch Sunday’s sermon right here, or listen during the week on Spotify.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -252,33 +253,20 @@ function formatDate(date: Date) {
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-12">
-      <!-- Featured Latest Sermon -->
+      <!-- Featured Latest Sermon (plays inline!) -->
       {
         featuredSermon && (
-          <article class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-200/90 lg:col-span-7">
-            <a
-              href={`https://www.youtube.com/watch?v=${featuredSermon.data.youtubeId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="relative block aspect-video overflow-hidden bg-brand-dark"
-            >
-              <img
-                src={`https://i.ytimg.com/vi/${featuredSermon.data.youtubeId}/hqdefault.jpg`}
-                alt={`${featuredSermon.data.title} — latest sermon`}
-                loading="lazy"
-                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-              <div class="absolute inset-0 flex items-center justify-center bg-brand-dark/20 transition group-hover:bg-brand-dark/10">
-                <span class="flex h-16 w-16 items-center justify-center rounded-full bg-sun text-brand-dark shadow-lg transition group-hover:scale-110">
-                  <svg class="ml-1 h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-              </div>
-              <span class="absolute top-4 left-4 rounded-full bg-sun px-3.5 py-1 text-xs font-bold text-brand-dark shadow-xs">
-                Latest Sermon
-              </span>
-            </a>
+          <article
+            data-reveal="scale"
+            class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-amber-200/90 lg:col-span-7"
+          >
+            <YouTubePlayer
+              youtubeId={featuredSermon.data.youtubeId}
+              title={featuredSermon.data.title}
+              badge="Latest Sermon"
+              badgeVariant="sun"
+              large
+            />
             <div class="p-6 sm:p-7">
               <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted">
                 <span>{formatDate(featuredSermon.data.date)}</span>
@@ -289,14 +277,7 @@ function formatDate(date: Date) {
                 )}
               </div>
               <h3 class="mt-2 text-2xl font-semibold text-brand-dark">
-                <a
-                  href={`https://www.youtube.com/watch?v=${featuredSermon.data.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hover:text-terracotta"
-                >
-                  {featuredSermon.data.title}
-                </a>
+                {featuredSermon.data.title}
               </h3>
               <p class="mt-1 text-sm text-ink-muted">Preached by {featuredSermon.data.speaker}</p>
             </div>
@@ -305,7 +286,7 @@ function formatDate(date: Date) {
       }
 
       <!-- More Recent Sermons List -->
-      <div class="flex flex-col justify-between gap-4 lg:col-span-5">
+      <div class="flex flex-col justify-between gap-4 lg:col-span-5" data-reveal data-reveal-delay="1">
         <div class="space-y-4">
           {
             moreSermons.map((sermon) => (
@@ -342,7 +323,7 @@ function formatDate(date: Date) {
           href={withBase('/sermons')}
           class="inline-flex items-center justify-center rounded-full bg-brand-light px-6 py-3 text-sm font-bold text-brand transition hover:bg-brand hover:text-white"
         >
-          Browse All Sermons &rarr;
+          Browse &amp; Watch All Sermons &rarr;
         </a>
       </div>
     </div>
@@ -351,7 +332,7 @@ function formatDate(date: Date) {
   <!-- Life Together During the Week -->
   <section class="bg-sand py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
         <div class="max-w-xl">
           <h2 class="text-3xl font-semibold text-brand-dark sm:text-4xl">
             Life together during the week
@@ -371,10 +352,12 @@ function formatDate(date: Date) {
 
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
-          ministries.map((ministry) => (
+          ministries.map((ministry, idx) => (
             <a
               href={withBase('/ministries')}
-              class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+              data-reveal
+              data-reveal-delay={String(Math.min(idx + 1, 3))}
+              class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md"
             >
               {ministry.data.schedule && (
                 <p class="text-xs font-bold text-terracotta">{ministry.data.schedule}</p>
@@ -394,7 +377,10 @@ function formatDate(date: Date) {
 
   <!-- Warm Personal Sunday Invitation -->
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="relative overflow-hidden rounded-[2rem] bg-sun-soft p-8 ring-1 ring-sun/60 sm:p-12 lg:p-16">
+    <div
+      data-reveal="scale"
+      class="relative overflow-hidden rounded-[2rem] bg-sun-soft p-8 ring-1 ring-sun/60 sm:p-12 lg:p-16"
+    >
       <div class="max-w-2xl">
         <h2 class="text-3xl font-semibold text-brand-dark sm:text-4xl">
           We’d love to welcome you this Sunday at 9:30 AM.
@@ -419,7 +405,7 @@ function formatDate(date: Date) {
         <div class="mt-8 flex flex-wrap gap-4">
           <a
             href={withBase('/new-here')}
-            class="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
+            class="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-brand-dark"
           >
             Plan Your Visit
           </a>

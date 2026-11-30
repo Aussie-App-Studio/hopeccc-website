@@ -1,0 +1,104 @@
+---
+interface Props {
+  youtubeId: string;
+  title: string;
+  badge?: string;
+  badgeVariant?: 'sun' | 'dark';
+  large?: boolean;
+}
+
+const {
+  youtubeId,
+  title,
+  badge,
+  badgeVariant = 'dark',
+  large = false,
+} = Astro.props;
+
+const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+---
+
+<div
+  class="yt-facade relative aspect-video w-full overflow-hidden bg-brand-dark"
+  data-youtube-id={youtubeId}
+  data-youtube-title={title}
+>
+  <button
+    type="button"
+    class="yt-play-trigger group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sun"
+    aria-label={`Play "${title}"`}
+  >
+    <img
+      src={thumbnailUrl}
+      alt={`${title} — sermon video thumbnail`}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+    />
+    <span
+      class="absolute inset-0 flex items-center justify-center bg-brand-dark/20 transition duration-300 group-hover:bg-brand-dark/10"
+    >
+      <span
+        class:list={[
+          'flex items-center justify-center rounded-full bg-sun text-brand-dark shadow-lg transition duration-300 group-hover:scale-110 group-hover:bg-white',
+          large ? 'h-16 w-16' : 'h-14 w-14',
+        ]}
+      >
+        <svg
+          class:list={['ml-1', large ? 'h-7 w-7' : 'h-6 w-6']}
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </span>
+    {
+      badge && (
+        <span
+          class:list={[
+            'absolute rounded-full px-3 py-1 text-xs font-bold shadow-xs backdrop-blur-xs',
+            badgeVariant === 'sun'
+              ? 'top-4 left-4 bg-sun text-brand-dark'
+              : 'bottom-3 left-3 bg-brand-dark/90 text-sun',
+          ]}
+        >
+          {badge}
+        </span>
+      )
+    }
+    <span class="absolute right-3 bottom-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+      Tap to play
+    </span>
+  </button>
+</div>
+
+<script>
+  function initYouTubeFacades() {
+    document.querySelectorAll<HTMLElement>('.yt-facade').forEach((facade) => {
+      if (facade.dataset.bound === 'true') return;
+      facade.dataset.bound = 'true';
+
+      const trigger = facade.querySelector<HTMLButtonElement>('.yt-play-trigger');
+      trigger?.addEventListener('click', () => {
+        const id = facade.dataset.youtubeId;
+        const title = facade.dataset.youtubeTitle || 'Sermon video';
+        if (!id) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.className = 'h-full w-full border-0';
+
+        facade.innerHTML = '';
+        facade.appendChild(iframe);
+      });
+    });
+  }
+
+  initYouTubeFacades();
+</script>

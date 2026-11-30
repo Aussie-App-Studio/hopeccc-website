@@ -54,3 +54,83 @@
     radial-gradient(circle at 88% 12%, rgba(245, 183, 0, 0.22) 0%, rgba(245, 183, 0, 0) 42%),
     radial-gradient(circle at 10% 85%, rgba(254, 243, 199, 0.7) 0%, rgba(254, 243, 199, 0) 45%);
 }
+
+/* Gentle scroll-reveal & hero motion (respects reduced motion) */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sun-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.06) rotate(8deg);
+    opacity: 0.42;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 9s ease-in-out infinite;
+}
+
+/* Progressive scroll reveals */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-motion [data-reveal='scale'] {
+  transform: translateY(16px) scale(0.97);
+}
+
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.js-motion [data-reveal-delay='1'] {
+  transition-delay: 80ms;
+}
+.js-motion [data-reveal-delay='2'] {
+  transition-delay: 160ms;
+}
+.js-motion [data-reveal-delay='3'] {
+  transition-delay: 240ms;
+}
+
+/* Smooth details/summary FAQ accordion styling */
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-sun-pulse {
+    animation: none;
+  }
+
+  .js-motion [data-reveal],
+  .js-motion [data-reveal='scale'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

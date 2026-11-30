@@ -1,4 +1,6 @@
 ---
+import YouTubePlayer from './YouTubePlayer.astro';
+
 interface Props {
   title: string;
   speaker: string;
@@ -17,39 +19,13 @@ const formattedDate = date.toLocaleDateString('en-AU', {
 });
 
 const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
-const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 ---
 
-<article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-  <a
-    href={watchUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="relative block aspect-video overflow-hidden bg-brand-dark"
-    aria-label={`Watch "${title}" by ${speaker} on YouTube`}
-  >
-    <img
-      src={thumbnailUrl}
-      alt={`${title} — sermon video thumbnail`}
-      loading="lazy"
-      decoding="async"
-      class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-    />
-    <div class="absolute inset-0 flex items-center justify-center bg-brand-dark/20 transition group-hover:bg-brand-dark/10">
-      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-sun text-brand-dark shadow-lg transition group-hover:scale-110 group-hover:bg-white">
-        <svg class="ml-1 h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-      </span>
-    </div>
-    {
-      passage && (
-        <span class="absolute bottom-3 left-3 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-sun backdrop-blur-xs">
-          {passage}
-        </span>
-      )
-    }
-  </a>
+<article
+  data-reveal
+  class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+>
+  <YouTubePlayer youtubeId={youtubeId} title={title} badge={passage} />
 
   <div class="flex flex-1 flex-col p-5">
     <div class="flex items-center justify-between gap-2 text-xs text-ink-muted">
@@ -57,14 +33,7 @@ const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
       {series && <span class="font-semibold text-brand">{series}</span>}
     </div>
     <h3 class="mt-2 text-lg font-semibold leading-snug text-brand-dark">
-      <a
-        href={watchUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-accent-dark"
-      >
-        {title}
-      </a>
+      {title}
     </h3>
     <p class="mt-1 text-sm text-ink-muted">{speaker}</p>
     <div class="mt-auto pt-4">
@@ -72,10 +41,10 @@ const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
         href={watchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent-dark"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-brand"
       >
-        Watch on YouTube
-        <span aria-hidden="true">&rarr;</span>
+        Open on YouTube
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
   </div>

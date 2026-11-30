@@ -53,7 +53,10 @@ const renderedMinistries = await Promise.all(
           const { Content } = rendered;
           const img = entry.data.imageKey ? imageMap[entry.data.imageKey] : undefined;
           return (
-            <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-stone-200/80">
+            <article
+              data-reveal
+              class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
               {img && (
                 <div class="aspect-16/10 overflow-hidden bg-stone-100">
                   <Image
