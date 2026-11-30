@@ -47,6 +47,7 @@ const year = new Date().getFullYear();
             href={siteConfig.address.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="directions-click"
             class="hover:text-brand hover:underline"
           >
             {siteConfig.address.street}<br />
@@ -55,7 +56,11 @@ const year = new Date().getFullYear();
         </address>
         <div class="space-y-1 text-sm">
           <p>
-            <a href={siteConfig.contact.phoneHref} class="font-semibold text-brand hover:underline">
+            <a
+              href={siteConfig.contact.phoneHref}
+              data-umami-event="phone-click"
+              class="font-semibold text-brand hover:underline"
+            >
               {siteConfig.contact.phoneDisplay}
             </a>
           </p>
@@ -64,6 +69,7 @@ const year = new Date().getFullYear();
               <p>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
+                  data-umami-event="email-click"
                   class="font-medium text-ink-muted hover:text-brand hover:underline"
                 >
                   {siteConfig.contact.email}

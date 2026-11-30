@@ -86,6 +86,11 @@ const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
         const title = facade.dataset.youtubeTitle || 'Sermon video';
         if (!id) return;
 
+        (window as unknown as { umami?: { track: (e: string, d?: Record<string, string>) => void } }).umami?.track(
+          'sermon-play',
+          { title, youtubeId: id },
+        );
+
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
         iframe.title = title;

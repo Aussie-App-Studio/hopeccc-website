@@ -213,6 +213,10 @@ const accentStyles: Record<TeamMember['accent'], { bg: string; ring: string; bad
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-team-index') || 0);
       renderMember(idx);
+      const member = teamMembers[idx];
+      if (member && window.umami) {
+        window.umami.track('team-member-open', { name: member.name, role: member.role });
+      }
       if (dialog && typeof dialog.showModal === 'function') {
         dialog.showModal();
       }

@@ -22,6 +22,12 @@ export const siteConfig = {
     phoneHref: 'tel:+61296233151',
     email: 'Jesse@hopeccc.org.au',
   },
+  analytics: {
+    // Sign up free at https://cloud.umami.is, add your site, and paste your Website ID below.
+    // Cookieless & privacy-first — no cookie popup required.
+    umamiScriptUrl: 'https://cloud.umami.is/script.js',
+    umamiWebsiteId: '',
+  },
   services: {
     sundayTime: '9:30 AM',
     sundaySummary: 'Every Sunday at 9:30 AM',

@@ -87,6 +87,7 @@ import { withBase } from '../utils/paths';
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
+        (window as unknown as { umami?: { track: (e: string) => void } }).umami?.track('giving-copy');
         const original = button.textContent;
         button.textContent = 'Copied!';
         setTimeout(() => {

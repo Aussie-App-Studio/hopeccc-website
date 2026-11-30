@@ -37,6 +37,15 @@ const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.n
         document.documentElement.classList.add('js-motion');
       }
     </script>
+    {
+      siteConfig.analytics.umamiWebsiteId && (
+        <script
+          defer
+          src={siteConfig.analytics.umamiScriptUrl}
+          data-website-id={siteConfig.analytics.umamiWebsiteId}
+        />
+      )
+    }
   </head>
   <body class="flex min-h-screen flex-col bg-cream text-ink antialiased selection:bg-sun/35 selection:text-brand-dark">
     <a
