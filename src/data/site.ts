@@ -46,9 +46,7 @@ export const siteConfig = {
   social: {
     youtube: 'https://www.youtube.com/@hopecccstmarys',
     youtubeStreams: 'https://www.youtube.com/@hopecccstmarys/streams',
-    spotify: 'https://open.spotify.com/show/1qWiRxpToqvq1dlaLibHgA',
     facebook: 'https://www.facebook.com/hopecccstmarys',
-    instagram: 'https://www.instagram.com/hopecccstmarys/',
   },
   safeSpaces: {
     label: 'Creating Safe Spaces — NSW Office of the Children’s Guardian',

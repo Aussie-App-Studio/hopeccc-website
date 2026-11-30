@@ -12,7 +12,7 @@ const sermons = (await getCollection('sermons')).sort(
 
 <BaseLayout
   title="Sermons"
-  description="Watch recent Sunday sermons from Hope Christian Community Church in St Marys on YouTube (@hopecccstmarys) or listen on Spotify."
+  description="Watch recent Sunday sermons and livestreams from Hope Christian Community Church in St Marys on YouTube (@hopecccstmarys)."
 >
   <PageHero
     eyebrow="Listen & Watch"
@@ -24,7 +24,7 @@ const sermons = (await getCollection('sermons')).sort(
   <section class="border-b border-stone-200 bg-white">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
       <p class="text-sm text-ink-muted">
-        Watch livestreams and full archives on YouTube, or listen on the go with Spotify.
+        Watch livestreams and full sermon archives on our YouTube channel.
       </p>
       <div class="flex flex-wrap gap-3">
         <a
@@ -42,14 +42,6 @@ const sermons = (await getCollection('sermons')).sort(
           class="inline-flex items-center gap-2 rounded-full bg-brand-light px-5 py-2.5 text-sm font-semibold text-brand transition hover:bg-brand/15"
         >
           Sunday Livestreams
-        </a>
-        <a
-          href={siteConfig.social.spotify}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-200"
-        >
-          Listen on Spotify
         </a>
       </div>
     </div>
@@ -75,8 +67,7 @@ const sermons = (await getCollection('sermons')).sort(
     <div class="mt-14 rounded-2xl bg-sand p-8 text-center">
       <h2 class="text-2xl font-bold text-ink">Looking for an earlier sermon?</h2>
       <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
-        All past Sunday services and sermon recordings are available on our YouTube channel and
-        Spotify podcast.
+        All past Sunday services and sermon recordings are available on our YouTube channel.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-4">
         <a
@@ -86,14 +77,6 @@ const sermons = (await getCollection('sermons')).sort(
           class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark"
         >
           Browse Full YouTube Archive &rarr;
-        </a>
-        <a
-          href={siteConfig.social.spotify}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand ring-1 ring-stone-300 transition hover:bg-stone-50"
-        >
-          Open Spotify Podcast
         </a>
       </div>
     </div>

@@ -12,7 +12,6 @@ This file provides guidance for AI coding agents working on the rebuilt website 
   - **Every Sunday:** 9:30 AM (includes Sunday School for ages 5–12 and morning tea/fellowship afterwards)
   - **Special Services:** Good Friday and Christmas Day at 9:30 AM
 - **YouTube Channel:** `@hopecccstmarys`
-- **Spotify Podcast:** `https://open.spotify.com/show/1qWiRxpToqvq1dlaLibHgA`
 
 > **Note:** Always verify church details, ministry descriptions, leadership info, and event dates against the current website (`https://www.hopeccc.org.au/`) or user-provided content. Never invent church facts, names, or schedules—use clear `TODO` placeholders where information is missing.
 
