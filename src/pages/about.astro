@@ -34,243 +34,379 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     subtitle="Hope Christian Community Church is a joyful, welcoming church family rooted in the good news of Jesus Christ."
   />
 
-  <!-- What We're About -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid items-center gap-12 lg:grid-cols-2">
-      <div class="space-y-5" data-reveal>
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We’re About</p>
-        <h2 class="text-3xl font-semibold text-brand-dark">A church family transformed by the gospel</h2>
-        <p class="text-base leading-relaxed text-ink-muted">
-          Hope Christian Community Church is founded on the good news that God did everything
-          necessary through Jesus to bring people into relationship with him — giving real hope for
-          the future, peace, contentment, and God-intended purpose.
-        </p>
-        <p class="text-base leading-relaxed text-ink-muted">
-          Through Jesus, God forms a new family transformed from within. Our congregation comes from
-          many different western Sydney suburbs and walks of life, united by our trust in Christ.
-        </p>
-      </div>
-      <div class="overflow-hidden rounded-3xl shadow-md ring-1 ring-amber-200/80" data-reveal="scale">
-        <Image
-          src={churchCommunity}
-          alt="Members of Hope Christian Community Church"
-          width={900}
-          class="h-full w-full object-cover"
-        />
+  <!-- Interactive Tab Bar -->
+  <div class="sticky top-[68px] z-30 border-b border-amber-200/80 bg-cream/95 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+      <div
+        role="tablist"
+        aria-label="About Hope CCC sections"
+        class="inline-flex w-full gap-1.5 rounded-full bg-sand p-1.5 ring-1 ring-amber-200/80 sm:w-auto"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-story"
+          aria-controls="panel-story"
+          aria-selected="true"
+          data-tab="story"
+          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+        >
+          Our Story
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-team"
+          aria-controls="panel-team"
+          aria-selected="false"
+          data-tab="team"
+          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+        >
+          Our Team
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-beliefs"
+          aria-controls="panel-beliefs"
+          aria-selected="false"
+          data-tab="beliefs"
+          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+        >
+          Beliefs &amp; Values
+        </button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Vision & Mission -->
-  <section class="bg-brand-dark py-16 text-white">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl" data-reveal>
-        <p class="text-sm font-bold tracking-wider text-sun uppercase">Our Vision &amp; Mission</p>
-        <h2 class="mt-2 text-3xl font-semibold">
-          At Hope Christian Community Church, it’s our goal to be a community of people who are
-          joyfully following Jesus and sharing his love.
-        </h2>
-        <p class="mt-3 text-base text-slate-200">We seek to do this through:</p>
+  <!-- TAB 1: OUR STORY -->
+  <div id="panel-story" role="tabpanel" aria-labelledby="tab-story" data-tab-panel="story">
+    <!-- What We're About -->
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div class="space-y-5">
+          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We’re About</p>
+          <h2 class="text-3xl font-semibold text-brand-dark">
+            A church family transformed by the gospel
+          </h2>
+          <p class="text-base leading-relaxed text-ink-muted">
+            Hope Christian Community Church is founded on the good news that God did everything
+            necessary through Jesus to bring people into relationship with him — giving real hope
+            for the future, peace, contentment, and God-intended purpose.
+          </p>
+          <p class="text-base leading-relaxed text-ink-muted">
+            Through Jesus, God forms a new family transformed from within. Our congregation comes
+            from many different western Sydney suburbs and walks of life, united by our trust in
+            Christ.
+          </p>
+        </div>
+        <div class="overflow-hidden rounded-3xl shadow-md ring-1 ring-amber-200/80">
+          <Image
+            src={churchCommunity}
+            alt="Members of Hope Christian Community Church"
+            width={900}
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="bg-brand-dark py-14 text-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-sm font-bold tracking-wider text-sun uppercase">Our Vision &amp; Mission</p>
+          <h2 class="mt-2 text-3xl font-semibold">
+            At Hope Christian Community Church, it’s our goal to be a community of people who are
+            joyfully following Jesus and sharing his love.
+          </h2>
+          <p class="mt-3 text-base text-slate-200">We seek to do this through:</p>
+        </div>
+
+        <div class="mt-10 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
+          {
+            siteConfig.mission.map((item) => (
+              <div>
+                <h3 class="font-serif text-3xl font-bold text-sun">{item.word}</h3>
+                <p class="mt-2 text-base leading-relaxed text-slate-200">{item.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- History & Connections -->
+    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80">
+          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our History</p>
+          <h2 class="text-2xl font-semibold text-brand-dark">Serving St Marys since the 1950s</h2>
+          <p class="text-base leading-relaxed text-ink-muted">
+            Originally established during the 1950s as <strong>St Marys Reformed Church</strong> —
+            and meeting at our current 74 Marsden Road address since the early 1960s — we later
+            adopted the name <strong>Hope Christian Community Church</strong> to better reflect the
+            good news of hope we have through Jesus Christ.
+          </p>
+        </div>
+
+        <div class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80">
+          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Connections</p>
+          <h2 class="text-2xl font-semibold text-brand-dark">
+            Christian Reformed Churches of Australia
+          </h2>
+          <p class="text-base leading-relaxed text-ink-muted">
+            We are a member of the{' '}
+            <a
+              href={siteConfig.denomination.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline hover:text-terracotta"
+            >
+              {siteConfig.denomination.name}
+            </a>
+            , established in the early 1950s with around 50 churches originally planted and a renewed
+            church-planting vision today. We trace our spiritual roots through the Protestant
+            Reformation (1500–1600s) right back to the early church in the Bible.
+          </p>
+        </div>
       </div>
 
-      <div class="mt-10 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          data-switch-tab="team"
+          class="cursor-pointer rounded-full bg-sand px-6 py-3 text-sm font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sun-soft"
+        >
+          Meet Our Team &rarr;
+        </button>
+        <button
+          type="button"
+          data-switch-tab="beliefs"
+          class="cursor-pointer rounded-full bg-sand px-6 py-3 text-sm font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sun-soft"
+        >
+          Explore Beliefs &amp; Values &rarr;
+        </button>
+        <a
+          href={withBase('/new-here')}
+          class="inline-flex items-center justify-center rounded-full bg-sun px-7 py-3 text-sm font-bold text-brand-dark shadow-xs transition hover:-translate-y-0.5 hover:bg-sun-dark hover:text-white"
+        >
+          Join Us This Sunday
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: OUR TEAM -->
+  <div id="panel-team" role="tabpanel" aria-labelledby="tab-team" data-tab-panel="team" hidden>
+    <TeamSection />
+  </div>
+
+  <!-- TAB 3: BELIEFS & VALUES -->
+  <div
+    id="panel-beliefs"
+    role="tabpanel"
+    aria-labelledby="tab-beliefs"
+    data-tab-panel="beliefs"
+    hidden
+  >
+    <!-- Our Core Values -->
+    <section id="our-values" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Core Values</p>
+        <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+          Biblical values that shape our church culture
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Alongside our sister churches in the Christian Reformed Churches of Australia, these six
+          convictions guide our preaching, our worship, and our life together.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
-          siteConfig.mission.map((item, idx) => (
-            <div data-reveal data-reveal-delay={String(idx + 1)}>
-              <h3 class="font-serif text-3xl font-bold text-sun">{item.word}</h3>
-              <p class="mt-2 text-base leading-relaxed text-slate-200">{item.description}</p>
-            </div>
+          coreValues.map((value) => (
+            <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80">
+              <div class:list={['h-1.5 w-full', valueBarColors[value.accent]]} aria-hidden="true" />
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="font-serif text-xl font-semibold text-brand-dark">{value.title}</h3>
+                <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{value.summary}</p>
+                <details class="faq-item mt-4 border-t border-amber-100 pt-3">
+                  <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-brand hover:text-terracotta">
+                    <span>Scripture passages</span>
+                    <svg
+                      class="faq-chevron h-3.5 w-3.5 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </summary>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">{value.scriptures}</p>
+                </details>
+              </div>
+            </article>
           ))
         }
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Meet Our Team (1 Pastor, 3 Elders, 2 Deacons) -->
-  <TeamSection />
+    <!-- What We Believe — Ecumenical Creeds & Three Forms of Unity -->
+    <section id="what-we-believe" class="bg-sand py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We Believe</p>
+          <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+            Rooted in Scripture &amp; Historic Christian Faith
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">
+            The Bible is our ultimate authority in all matters of faith and life. As a member of the{' '}
+            <a
+              href={siteConfig.denomination.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+            >
+              {siteConfig.denomination.name}
+            </a>
+            , we summarize what Scripture teaches using the three historic Ecumenical Creeds and the
+            Three Forms of Unity. Tap any document below to read it in full.
+          </p>
+        </div>
 
-  <!-- Our Core Values (shared with the CRCA) -->
-  <section id="our-values" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-    <div class="max-w-3xl" data-reveal>
-      <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Core Values</p>
-      <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
-        Biblical values that shape our church culture
-      </h2>
-      <p class="mt-3 text-base leading-relaxed text-ink-muted">
-        Alongside our sister churches in the Christian Reformed Churches of Australia, these six
-        convictions guide our preaching, our worship, and our life together.
-      </p>
-    </div>
+        <!-- Ecumenical Creeds -->
+        <div class="mt-10">
+          <h3 class="font-serif text-xl font-semibold text-brand-dark">The Ecumenical Creeds</h3>
+          <div class="mt-4 grid gap-5 md:grid-cols-3">
+            {
+              creeds.map((doc) => (
+                <a
+                  href={withBase(`/beliefs/${doc.id}`)}
+                  class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
+                >
+                  <span class="text-xs font-bold tracking-wider text-terracotta uppercase">
+                    Ecumenical Creed
+                  </span>
+                  <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
+                    {doc.data.title}
+                  </h4>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {doc.data.summary}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
+                    Read full text &rarr;
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
 
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        coreValues.map((value, idx) => (
-          <article
-            data-reveal
-            data-reveal-delay={String((idx % 3) + 1)}
-            class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80"
-          >
-            <div class:list={['h-1.5 w-full', valueBarColors[value.accent]]} aria-hidden="true" />
-            <div class="flex flex-1 flex-col p-6">
-              <h3 class="font-serif text-xl font-semibold text-brand-dark">{value.title}</h3>
-              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{value.summary}</p>
-              <details class="faq-item mt-4 border-t border-amber-100 pt-3">
-                <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-brand hover:text-terracotta">
-                  <span>Scripture passages</span>
-                  <svg
-                    class="faq-chevron h-3.5 w-3.5 transition-transform duration-200"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </summary>
-                <p class="mt-2 text-xs leading-relaxed text-ink-muted">{value.scriptures}</p>
-              </details>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- What We Believe — Ecumenical Creeds & Three Forms of Unity -->
-  <section id="what-we-believe" class="bg-sand py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl" data-reveal>
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We Believe</p>
-        <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
-          Rooted in Scripture &amp; Historic Christian Faith
-        </h2>
-        <p class="mt-3 text-base leading-relaxed text-ink-muted">
-          The Bible is our ultimate authority in all matters of faith and life. As a member of the{' '}
-          <a
-            href={siteConfig.denomination.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-          >
-            {siteConfig.denomination.name}
-          </a>
-          , we summarize what Scripture teaches using the three historic Ecumenical Creeds and the
-          Three Forms of Unity. Tap any document below to read it in full.
-        </p>
-      </div>
-
-      <!-- Ecumenical Creeds -->
-      <div class="mt-10">
-        <h3 class="font-serif text-xl font-semibold text-brand-dark">The Ecumenical Creeds</h3>
-        <div class="mt-4 grid gap-5 md:grid-cols-3">
-          {
-            creeds.map((doc, idx) => (
-              <a
-                href={withBase(`/beliefs/${doc.id}`)}
-                data-reveal
-                data-reveal-delay={String(idx + 1)}
-                class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
-              >
-                <span class="text-xs font-bold tracking-wider text-terracotta uppercase">
-                  Ecumenical Creed
-                </span>
-                <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
-                  {doc.data.title}
-                </h4>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                  {doc.data.summary}
-                </p>
-                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
-                  Read full text &rarr;
-                </span>
-              </a>
-            ))
-          }
+        <!-- Three Forms of Unity -->
+        <div class="mt-12">
+          <h3 class="font-serif text-xl font-semibold text-brand-dark">The Three Forms of Unity</h3>
+          <div class="mt-4 grid gap-5 md:grid-cols-3">
+            {
+              formsOfUnity.map((doc) => (
+                <a
+                  href={withBase(`/beliefs/${doc.id}`)}
+                  class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
+                >
+                  <span class="text-xs font-bold tracking-wider text-brand uppercase">
+                    Reformed Confession
+                  </span>
+                  <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
+                    {doc.data.title}
+                  </h4>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {doc.data.summary}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
+                    Read full text &rarr;
+                  </span>
+                </a>
+              ))
+            }
+          </div>
         </div>
       </div>
-
-      <!-- Three Forms of Unity -->
-      <div class="mt-12">
-        <h3 class="font-serif text-xl font-semibold text-brand-dark">The Three Forms of Unity</h3>
-        <div class="mt-4 grid gap-5 md:grid-cols-3">
-          {
-            formsOfUnity.map((doc, idx) => (
-              <a
-                href={withBase(`/beliefs/${doc.id}`)}
-                data-reveal
-                data-reveal-delay={String(idx + 1)}
-                class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
-              >
-                <span class="text-xs font-bold tracking-wider text-brand uppercase">
-                  Reformed Confession
-                </span>
-                <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
-                  {doc.data.title}
-                </h4>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                  {doc.data.summary}
-                </p>
-                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
-                  Read full text &rarr;
-                </span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- History & Connections -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-8 lg:grid-cols-2">
-      <div
-        data-reveal
-        class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80"
-      >
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our History</p>
-        <h2 class="text-2xl font-semibold text-brand-dark">Serving St Marys since the 1950s</h2>
-        <p class="text-base leading-relaxed text-ink-muted">
-          Originally established during the 1950s as <strong>St Marys Reformed Church</strong> — and
-          meeting at our current 74 Marsden Road address since the early 1960s — we later adopted
-          the name <strong>Hope Christian Community Church</strong> to better reflect the good news
-          of hope we have through Jesus Christ.
-        </p>
-      </div>
-
-      <div
-        data-reveal
-        data-reveal-delay="1"
-        class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80"
-      >
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Connections</p>
-        <h2 class="text-2xl font-semibold text-brand-dark">
-          Christian Reformed Churches of Australia
-        </h2>
-        <p class="text-base leading-relaxed text-ink-muted">
-          We are a member of the{' '}
-          <a
-            href={siteConfig.denomination.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-brand underline hover:text-terracotta"
-          >
-            {siteConfig.denomination.name}
-          </a>
-          , established in the early 1950s with around 50 churches originally planted and a renewed
-          church-planting vision today. We trace our spiritual roots through the Protestant
-          Reformation (1500–1600s) right back to the early church in the Bible.
-        </p>
-      </div>
-    </div>
-
-    <div class="mt-12 text-center" data-reveal>
-      <a
-        href={withBase('/new-here')}
-        class="inline-flex items-center justify-center rounded-full bg-sun px-7 py-3.5 text-sm font-bold text-brand-dark shadow-xs transition hover:-translate-y-0.5 hover:bg-sun-dark hover:text-white"
-      >
-        Join Us This Sunday at 9:30 AM
-      </a>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.about-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-tab-panel]'));
+
+  const hashToTab: Record<string, string> = {
+    '#our-story': 'story',
+    '#story': 'story',
+    '#our-team': 'team',
+    '#team': 'team',
+    '#what-we-believe': 'beliefs',
+    '#our-values': 'beliefs',
+    '#beliefs': 'beliefs',
+  };
+
+  const tabToHash: Record<string, string> = {
+    story: '#our-story',
+    team: '#our-team',
+    beliefs: '#what-we-believe',
+  };
+
+  function activateTab(tabName: string, updateHash = false) {
+    const valid = ['story', 'team', 'beliefs'].includes(tabName) ? tabName : 'story';
+
+    tabs.forEach((btn) => {
+      const isSelected = btn.dataset.tab === valid;
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.classList.toggle('bg-brand', isSelected);
+      btn.classList.toggle('text-white', isSelected);
+      btn.classList.toggle('shadow-xs', isSelected);
+      btn.classList.toggle('text-brand-dark', !isSelected);
+      btn.classList.toggle('hover:bg-white/70', !isSelected);
+    });
+
+    panels.forEach((panel) => {
+      const isMatch = panel.dataset.tabPanel === valid;
+      panel.hidden = !isMatch;
+      if (isMatch) {
+        // Ensure any scroll-reveal elements inside the newly shown tab become visible immediately
+        panel.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+
+    if (updateHash && tabToHash[valid]) {
+      history.replaceState(null, '', tabToHash[valid]);
+    }
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab) {
+        activateTab(btn.dataset.tab, true);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-switch-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.switchTab;
+      if (target) {
+        activateTab(target, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Activate tab based on initial URL hash (e.g. /about#our-team or /about#what-we-believe)
+  const initialTab = hashToTab[window.location.hash.toLowerCase()] || 'story';
+  activateTab(initialTab, false);
+
+  window.addEventListener('hashchange', () => {
+    const target = hashToTab[window.location.hash.toLowerCase()];
+    if (target) activateTab(target, false);
+  });
+</script>
