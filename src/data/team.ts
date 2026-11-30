@@ -1,4 +1,4 @@
-export type TeamRole = 'Pastor' | 'Elder' | 'Deacon';
+export type TeamRole = 'Pastor & Elder' | 'Elder' | 'Deacon';
 
 export interface TeamMember {
   id: string;
@@ -9,75 +9,78 @@ export interface TeamMember {
   shortBlurb: string;
   fullBio: string;
   funFact: string;
-  // TODO: Replace with a real photo path (e.g. '/images/team/pastor.jpg') when ready
+  // TODO: Replace with a real photo path (e.g. '/images/team/jesse-gollan.jpg') when ready
   photo?: string;
 }
 
+// Ordered intentionally with our pastor after the first elder to reflect
+// that Hope CCC is an elder-led church where our pastor serves as one of the elders.
 export const teamMembers: TeamMember[] = [
   {
-    id: 'pastor',
-    name: 'Pastor (TODO: Name)',
-    role: 'Pastor',
-    initials: 'P',
-    accent: 'sun',
-    shortBlurb: 'Teaching God’s word, caring for our church family, and sharing Jesus in St Marys.',
-    fullBio:
-      'TODO: Add a warm 3–4 sentence bio about our pastor — family, background, what excites them about Hope CCC, and their heart for St Marys and Western Sydney.',
-    funFact: 'TODO: Add a favourite Bible verse, coffee order, or fun hobby.',
-  },
-  {
-    id: 'elder-1',
-    name: 'Elder 1 (TODO: Name)',
+    id: 'kobie-taljaard',
+    name: 'Kobie Taljaard',
     role: 'Elder',
-    initials: 'E1',
+    initials: 'KT',
     accent: 'brand',
     shortBlurb: 'Shepherding, praying for, and encouraging our church family.',
     fullBio:
-      'TODO: Add a warm bio for Elder 1 — how long they have been part of Hope CCC, how they serve the congregation, and what they love about this church family.',
-    funFact: 'TODO: Add a favourite Bible verse or fun fact.',
+      'TODO: Add a warm bio for Kobie — his story, how he serves the congregation, and what he loves about the Hope CCC church family.',
+    funFact: 'TODO: Add a favourite Bible verse or fun fact for Kobie.',
   },
   {
-    id: 'elder-2',
-    name: 'Elder 2 (TODO: Name)',
-    role: 'Elder',
-    initials: 'E2',
-    accent: 'terracotta',
-    shortBlurb: 'Caring for members and helping our church grow in Christ.',
+    id: 'jesse-gollan',
+    name: 'Jesse Gollan',
+    role: 'Pastor & Elder',
+    initials: 'JG',
+    accent: 'sun',
+    shortBlurb:
+      'Serving full-time in preaching and teaching as one of our elders, sharing the joy of Jesus in St Marys.',
     fullBio:
-      'TODO: Add a warm bio for Elder 2 — their story, areas of ministry passion, and how they support the church family.',
-    funFact: 'TODO: Add a favourite Bible verse or fun fact.',
+      'TODO: Add a warm 3–4 sentence bio for Jesse — family, background, what excites him about Hope CCC, and his heart for St Marys and Western Sydney.',
+    funFact: 'TODO: Add a favourite Bible verse, coffee order, or fun hobby for Jesse.',
   },
   {
-    id: 'elder-3',
-    name: 'Elder 3 (TODO: Name)',
+    id: 'philip-kitong',
+    name: 'Philip Kitong',
     role: 'Elder',
-    initials: 'E3',
+    initials: 'PK',
+    accent: 'terracotta',
+    shortBlurb: 'Caring for members and helping our church family grow in Christ.',
+    fullBio:
+      'TODO: Add a warm bio for Philip — his story, areas of ministry passion, and how he supports the church family.',
+    funFact: 'TODO: Add a favourite Bible verse or fun fact for Philip.',
+  },
+  {
+    id: 'rinus-eschler',
+    name: 'Rinus Eschler',
+    role: 'Elder',
+    initials: 'RE',
     accent: 'eucalyptus',
     shortBlurb: 'Walking alongside families and guarding the gospel we love.',
     fullBio:
-      'TODO: Add a warm bio for Elder 3 — their background, involvement at Hope CCC, and encouragement for newcomers.',
-    funFact: 'TODO: Add a favourite Bible verse or fun fact.',
+      'TODO: Add a warm bio for Rinus — his background, involvement at Hope CCC, and encouragement for newcomers.',
+    funFact: 'TODO: Add a favourite Bible verse or fun fact for Rinus.',
   },
   {
-    id: 'deacon-1',
-    name: 'Deacon 1 (TODO: Name)',
+    id: 'denzil-george',
+    name: 'Denzil George',
     role: 'Deacon',
-    initials: 'D1',
+    initials: 'DG',
     accent: 'sun',
     shortBlurb: 'Leading practical care, mercy ministry, and hospitality.',
     fullBio:
-      'TODO: Add a warm bio for Deacon 1 — how they serve practical needs in the church and wider St Marys community.',
-    funFact: 'TODO: Add a favourite Bible verse or fun fact.',
+      'TODO: Add a warm bio for Denzil — how he serves practical needs in the church and wider St Marys community.',
+    funFact: 'TODO: Add a favourite Bible verse or fun fact for Denzil.',
   },
   {
-    id: 'deacon-2',
-    name: 'Deacon 2 (TODO: Name)',
+    id: 'lucas-taylor',
+    name: 'Lucas Taylor',
     role: 'Deacon',
-    initials: 'D2',
+    initials: 'LT',
     accent: 'brand',
     shortBlurb: 'Supporting generosity, stewardship, and care for those in need.',
     fullBio:
-      'TODO: Add a warm bio for Deacon 2 — their heart for practical service, stewardship, and welcoming people into church life.',
-    funFact: 'TODO: Add a favourite Bible verse or fun fact.',
+      'TODO: Add a warm bio for Lucas — his heart for practical service, stewardship, and welcoming people into church life.',
+    funFact: 'TODO: Add a favourite Bible verse or fun fact for Lucas.',
   },
 ];
