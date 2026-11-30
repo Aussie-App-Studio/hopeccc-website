@@ -107,44 +107,21 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
     const maplibregl = await import('maplibre-gl');
     maplibregl.setWorkerUrl(workerUrl);
 
-    // Restrict panning & zooming to a neat square around Greater Sydney / Western Sydney
+    // Restrict panning & zooming to Greater Sydney / Western Sydney with comfortable zoom-out room
     const SYDNEY_BOUNDS: [[number, number], [number, number]] = [
-      [150.45, -34.12], // Southwest (Blue Mountains / Camden edge)
-      [151.35, -33.55], // Northeast (Sydney Harbour / Northern Beaches edge)
+      [150.15, -34.28], // Southwest (Blue Mountains / Macarthur edge)
+      [151.55, -33.35], // Northeast (Central Coast / Sydney Harbour edge)
     ];
 
     container.innerHTML = '';
 
     const map = new maplibregl.Map({
       container,
-      style: {
-        version: 8,
-        sources: {
-          voyager: {
-            type: 'raster',
-            tiles: [
-              'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-              'https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-              'https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-            ],
-            tileSize: 256,
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-          },
-        },
-        layers: [
-          {
-            id: 'voyager-tiles',
-            type: 'raster',
-            source: 'voyager',
-            minzoom: 0,
-            maxzoom: 20,
-          },
-        ],
-      },
+      style: 'https://tiles.openfreemap.org/styles/liberty',
       center: [lng, lat],
-      zoom: 16,
-      minZoom: 10.2,
-      maxZoom: 18.5,
+      zoom: 15.8,
+      minZoom: 8.8,
+      maxZoom: 18,
       maxBounds: SYDNEY_BOUNDS,
       attributionControl: false,
     });
