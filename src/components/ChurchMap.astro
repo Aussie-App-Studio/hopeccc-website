@@ -1,0 +1,148 @@
+---
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { siteConfig } from '../data/site';
+
+const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
+---
+
+<div class="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80">
+  <div class="relative h-80 w-full bg-sand">
+    <div
+      id="hopeccc-map"
+      class="h-full w-full"
+      role="region"
+      aria-label={`Interactive map showing ${siteConfig.name} at ${full}`}
+      data-lat={lat}
+      data-lng={lng}
+      data-name={siteConfig.name}
+      data-address={full}
+      data-service={siteConfig.services.sundaySummary}
+    >
+      <div class="flex h-full items-center justify-center text-sm text-ink-muted">
+        Loading map of St Marys…
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="hopeccc-map-recenter"
+      class="hidden cursor-pointer absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-brand-dark shadow-md ring-1 ring-amber-200 transition hover:bg-sun"
+      title="Recenter map on Hope CCC"
+    >
+      Recenter on Church
+    </button>
+  </div>
+
+  <!-- Directions bar for both Apple Maps (iPhone) and Google Maps (Android / Web) -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-amber-200/70 bg-cream px-5 py-3.5">
+    <p class="text-xs font-medium text-ink-muted">
+      74 Marsden Rd, St Marys NSW 2760
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a
+        href={appleMapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="directions-click"
+        class="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sand"
+      >
+        Apple Maps &nearr;
+      </a>
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="directions-click"
+        class="inline-flex items-center gap-1 rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-dark"
+      >
+        Google Maps &nearr;
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('hopeccc-map');
+  const recenterBtn = document.getElementById('hopeccc-map-recenter');
+
+  async function initMap() {
+    if (!container || container.dataset.initialized === 'true') return;
+    container.dataset.initialized = 'true';
+
+    const lat = Number(container.dataset.lat);
+    const lng = Number(container.dataset.lng);
+    const name = container.dataset.name || 'Hope Christian Community Church';
+    const address = container.dataset.address || '74 Marsden Road, St Marys NSW 2760';
+    const service = container.dataset.service || 'Every Sunday at 9:30 AM';
+
+    const maplibregl = await import('maplibre-gl');
+
+    // Restrict panning & zooming to a neat square around Greater Sydney / Western Sydney
+    const SYDNEY_BOUNDS: [[number, number], [number, number]] = [
+      [150.45, -34.12], // Southwest (Blue Mountains / Camden edge)
+      [151.35, -33.55], // Northeast (Sydney Harbour / Northern Beaches edge)
+    ];
+
+    container.innerHTML = '';
+
+    const map = new maplibregl.Map({
+      container,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [lng, lat],
+      zoom: 15.2,
+      minZoom: 10.2,
+      maxZoom: 18,
+      maxBounds: SYDNEY_BOUNDS,
+      attributionControl: { compact: true },
+    });
+
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+    // Custom Hope CCC branded pin (deep church blue + glowing sunbeam gold ring)
+    const pin = document.createElement('div');
+    pin.setAttribute('aria-label', name);
+    pin.style.width = '24px';
+    pin.style.height = '24px';
+    pin.style.borderRadius = '9999px';
+    pin.style.background = '#1d3557';
+    pin.style.border = '3px solid #ffffff';
+    pin.style.boxShadow = '0 0 0 5px rgba(245, 183, 0, 0.55), 0 4px 12px rgba(21, 38, 66, 0.4)';
+    pin.style.cursor = 'pointer';
+
+    const popup = new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(`
+      <div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 2px 4px;">
+        <div style="font-weight: 700; color: #152642; font-size: 13px;">${name}</div>
+        <div style="color: #4b5568; font-size: 12px; margin-top: 2px;">${address}</div>
+        <div style="color: #c84b31; font-weight: 600; font-size: 11px; margin-top: 4px;">${service}</div>
+      </div>
+    `);
+
+    new maplibregl.Marker({ element: pin })
+      .setLngLat([lng, lat])
+      .setPopup(popup)
+      .addTo(map);
+
+    if (recenterBtn) {
+      recenterBtn.classList.remove('hidden');
+      recenterBtn.addEventListener('click', () => {
+        map.flyTo({ center: [lng, lat], zoom: 15.2, duration: 700 });
+      });
+    }
+  }
+
+  // Lazy-load MapLibre only when the map approaches the viewport
+  if (container && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          initMap();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(container);
+  } else {
+    initMap();
+  }
+</script>

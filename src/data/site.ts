@@ -14,8 +14,10 @@ export const siteConfig = {
     postcode: '2760',
     country: 'Australia',
     full: '74 Marsden Road, St Marys NSW 2760, Australia',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=74+Marsden+Road+St+Marys+NSW+2760+Australia',
-    mapsEmbedUrl: 'https://www.google.com/maps?q=74+Marsden+Road,+St+Marys+NSW+2760,+Australia&output=embed',
+    lat: -33.7754292,
+    lng: 150.7857756,
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-33.7754292,150.7857756',
+    appleMapsUrl: 'https://maps.apple.com/?ll=-33.7754292,150.7857756&q=Hope%20Christian%20Community%20Church',
   },
   contact: {
     phoneDisplay: '(02) 9623 3151',

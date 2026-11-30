@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import ChurchMap from '../components/ChurchMap.astro';
 import { siteConfig } from '../data/site';
 
 import churchBuilding from '../assets/images/church-building.jpg';
@@ -138,15 +139,7 @@ import churchBuilding from '../assets/images/church-building.jpg';
           />
         </div>
 
-        <div class="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-stone-200">
-          <iframe
-            title="Map showing Hope Christian Community Church at 74 Marsden Road, St Marys NSW 2760"
-            src={siteConfig.address.mapsEmbedUrl}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="h-72 w-full border-0"
-          ></iframe>
-        </div>
+        <ChurchMap />
       </div>
     </div>
   </section>
