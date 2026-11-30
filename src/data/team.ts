@@ -22,9 +22,9 @@ export const teamMembers: TeamMember[] = [
     role: 'Elder',
     initials: 'KT',
     accent: 'brand',
-    shortBlurb: 'Shepherding, praying for, and encouraging our church family.',
+    shortBlurb: 'TODO: Add a short 1-sentence personal intro for Kobie.',
     fullBio:
-      'TODO: Add a warm bio for Kobie — his story, how he serves the congregation, and what he loves about the Hope CCC church family.',
+      'TODO: Add a warm bio for Kobie — his story, family, and what he loves about the Hope CCC church family.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Kobie.',
   },
   {
@@ -33,8 +33,7 @@ export const teamMembers: TeamMember[] = [
     role: 'Pastor & Elder',
     initials: 'JG',
     accent: 'sun',
-    shortBlurb:
-      'Serving full-time in preaching and teaching as one of our elders, sharing the joy of Jesus in St Marys.',
+    shortBlurb: 'Serving full-time in preaching and teaching as one of our elders.',
     fullBio:
       'TODO: Add a warm 3–4 sentence bio for Jesse — family, background, what excites him about Hope CCC, and his heart for St Marys and Western Sydney.',
     funFact: 'TODO: Add a favourite Bible verse, coffee order, or fun hobby for Jesse.',
@@ -45,9 +44,9 @@ export const teamMembers: TeamMember[] = [
     role: 'Elder',
     initials: 'PK',
     accent: 'terracotta',
-    shortBlurb: 'Caring for members and helping our church family grow in Christ.',
+    shortBlurb: 'TODO: Add a short 1-sentence personal intro for Philip.',
     fullBio:
-      'TODO: Add a warm bio for Philip — his story, areas of ministry passion, and how he supports the church family.',
+      'TODO: Add a warm bio for Philip — his story, family, and what he loves about the Hope CCC church family.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Philip.',
   },
   {
@@ -56,7 +55,7 @@ export const teamMembers: TeamMember[] = [
     role: 'Elder',
     initials: 'RE',
     accent: 'eucalyptus',
-    shortBlurb: 'Walking alongside families and guarding the gospel we love.',
+    shortBlurb: 'TODO: Add a short 1-sentence personal intro for Rinus.',
     fullBio:
       'TODO: Add a warm bio for Rinus — his background, involvement at Hope CCC, and encouragement for newcomers.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Rinus.',
@@ -67,9 +66,9 @@ export const teamMembers: TeamMember[] = [
     role: 'Deacon',
     initials: 'DG',
     accent: 'sun',
-    shortBlurb: 'Leading practical care, mercy ministry, and hospitality.',
+    shortBlurb: 'TODO: Add a short 1-sentence personal intro for Denzil.',
     fullBio:
-      'TODO: Add a warm bio for Denzil — how he serves practical needs in the church and wider St Marys community.',
+      'TODO: Add a warm bio for Denzil — his story, family, and heart for serving the church and St Marys community.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Denzil.',
   },
   {
@@ -78,9 +77,9 @@ export const teamMembers: TeamMember[] = [
     role: 'Deacon',
     initials: 'LT',
     accent: 'brand',
-    shortBlurb: 'Supporting generosity, stewardship, and care for those in need.',
+    shortBlurb: 'TODO: Add a short 1-sentence personal intro for Lucas.',
     fullBio:
-      'TODO: Add a warm bio for Lucas — his heart for practical service, stewardship, and welcoming people into church life.',
+      'TODO: Add a warm bio for Lucas — his story, family, and heart for serving the church and St Marys community.',
     funFact: 'TODO: Add a favourite Bible verse or fun fact for Lucas.',
   },
 ];
