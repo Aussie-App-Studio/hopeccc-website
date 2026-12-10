@@ -13,6 +13,7 @@ export interface ResourceItem {
   inlineLinks?: ResourceLink[];
   tags?: string[];
   startHere?: boolean;
+  coverSlug?: string;
 }
 
 export interface SermonRecommendation {
@@ -542,6 +543,7 @@ export const books: ResourceItem[] = [
     subtitle: 'John Bunyan (read a modern English translation, the original uses ancient English from the medieval age)',
     url: 'https://www.google.com/search?q=Pilgrims+Progress+John+Bunyan&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'pilgrims-progress',
     tags: ['gospel-basics'],
     startHere: true,
     description:
@@ -552,6 +554,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Greg Gilbert',
     url: 'https://www.google.com/search?q=What+Is+the+Gospel+Greg+Gilbert&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'what-is-the-gospel',
     tags: ['gospel-basics'],
     startHere: true,
     description:
@@ -562,6 +565,7 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=Screwtape+Letters+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'screwtape-letters',
     tags: ['gospel-basics'],
     description:
       'A fictional but profoundly insightful look at spiritual warfare from the perspective of a senior demon instructing a junior demon on how to bring about human destruction. It will open your eyes to the subtle ways temptation works.',
@@ -571,6 +575,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Dane Ortlund',
     url: 'https://www.google.com/search?q=Gentle+and+Lowly+Dane+Ortlund&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'gentle-and-lowly',
     tags: ['knowing-god'],
     startHere: true,
     description:
@@ -581,6 +586,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jerry Bridges',
     url: 'https://www.google.com/search?q=Respectable+Sins+Jerry+Bridges&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'respectable-sins',
     tags: ['knowing-god'],
     description:
       'A challenging read that confronts the "acceptable" sins we often tolerate, like gossip, pride, and anxiety.',
@@ -590,6 +596,7 @@ export const books: ResourceItem[] = [
     subtitle: 'John Piper',
     url: 'https://www.google.com/search?q=Desiring+God+John+Piper&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'desiring-god',
     tags: ['knowing-god'],
     description:
       'This book introduces the biblical idea that God is most glorified in us when we are most satisfied in Him. It will profoundly shift how you view your joy in Christ.',
@@ -599,6 +606,7 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=Mere+Christianity+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'mere-christianity',
     tags: ['gospel-basics', 'theology'],
     startHere: true,
     description:
@@ -609,6 +617,7 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=The+Lion+the+Witch+and+the+Wardrobe+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'lion-witch-wardrobe',
     tags: ['gospel-basics'],
     description:
       "While technically a children's story, this beautiful allegory of Christ's sacrifice and triumph is designed to make you appreciate what Christ has done for you even more than you already do.",
@@ -618,6 +627,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Kevin DeYoung',
     url: 'https://www.google.com/search?q=Taking+God+At+His+Word+Kevin+DeYoung&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'taking-god-at-his-word',
     tags: ['theology'],
     description:
       'A short, easily readable book defending the sufficiency, clarity, and authority of the Bible.',
@@ -627,6 +637,7 @@ export const books: ResourceItem[] = [
     subtitle: 'J.I. Packer',
     url: 'https://www.google.com/search?q=Knowing+God+J.I.+Packer&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'knowing-god',
     tags: ['knowing-god'],
     startHere: true,
     description:
@@ -637,6 +648,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Tim Chester',
     url: 'https://www.google.com/search?q=You+can+change+by+tim+chester&udm=28&sxsrf=APpeQntpsmCMxytC2xuz2PmotyseHVyfvg%3A1782185168303&shopmd=1',
     ctaLabel: 'Find Book',
+    coverSlug: 'you-can-change',
     tags: ['knowing-god'],
     description:
       'It\'s about heart change, not behavior change. That\'s the conviction of Tim Chester as he seeks to help everyday Christians "connect the truth about God with our Monday-morning struggles." This interactive book, laid out in workbook fashion, is for newer Christians struggling with sin and for more mature Christians who have plateaued in their faith as they seek to find victory over sin in their lives.',
@@ -646,6 +658,7 @@ export const books: ResourceItem[] = [
     subtitle: 'R.C. Sproul',
     url: 'https://www.google.com/search?q=The+Holiness+of+God+R.C.+Sproul&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'the-holiness-of-god',
     tags: ['knowing-god'],
     description:
       'An excellent book that explores the absolute purity and awe-inspiring majesty of God. Grasping His holiness will deeply humble you and cause the incredible grace of the cross to shine even more brightly in your life - and it will also help you to understand even more what it means to be made (and reborn) “in the image of God,” and to “be holy like your Heavenly Father is holy.”',
@@ -655,6 +668,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Wayne Grudem',
     url: 'https://www.google.com/search?q=Christian+Beliefs+Twenty+Basics+Every+Christian+Should+Know+Wayne+Grudem&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'christian-beliefs',
     tags: ['theology', 'gospel-basics'],
     description:
       'A highly accessible summary of core biblical doctrines. It is perfect for grounding yourself in the basics of the Christian faith without feeling overwhelmed.',
@@ -664,6 +678,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Donald S. Whitney',
     url: 'https://www.google.com/search?q=Spiritual+Disciplines+for+the+Christian+Life+Donald+S.+Whitney&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'spiritual-disciplines',
     tags: ['prayer-daily'],
     description:
       'Highly practical guidance on reading the Bible, prayer, fasting, and other disciplines. It provides you with a structured path to grow in godliness.',
@@ -673,6 +688,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Paul E. Miller',
     url: 'https://www.google.com/search?q=A+Praying+Life+Paul+E.+Miller&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'a-praying-life',
     tags: ['prayer-daily'],
     description:
       'One of the most helpful books on prayer. It is especially useful if you find it difficult to concentrate or organise your prayer life.',
@@ -682,6 +698,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jerry Bridges',
     url: 'https://www.google.com/search?q=Trusting+God+Jerry+Bridges&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'trusting-god',
     tags: ['prayer-daily'],
     description:
       "An exploration of God's sovereignty over the major and minor troubles of life. It will teach you how to trust God's goodness when circumstances are difficult.",
@@ -691,6 +708,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Kevin DeYoung',
     url: 'https://www.google.com/search?q=Just+Do+Something+Kevin+DeYoung&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'just-do-something',
     tags: ['prayer-daily'],
     description:
       'A fantastic, liberating book on the will of God. It frees you from the anxiety of making the "wrong" choice in everyday decisions by helping you understand the basis upon which God wants you to make “everyday” decisions.',
@@ -700,6 +718,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonathan Cruse',
     url: 'https://www.google.com/search?q=Church+Membership+Jonathan+Cruse&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'church-membership',
     tags: ['church'],
     description:
       'A helpful guide explaining why (and how) church membership is an important part of God’s plan for his children.',
@@ -709,6 +728,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Mark Dever',
     url: 'https://www.google.com/search?q=Nine+Marks+of+a+Healthy+Church+Mark+Dever&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'nine-marks',
     tags: ['church'],
     description:
       'This foundational text is ideal for understanding what a biblical church should look like and how you can actively participate in our church family.',
@@ -718,6 +738,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonty Rhodes',
     url: 'https://www.google.com/search?q=Reformed+Worship+Jonty+Rhodes&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'reformed-worship',
     tags: ['church'],
     description:
       'A helpful book that explains why we worship the way we do. It will show you how biblical principles shape our Sunday gatherings.',
@@ -727,6 +748,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonathan Master',
     url: 'https://www.google.com/search?q=Reformed+Theology+Jonathan+Master&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'reformed-theology',
     tags: ['theology'],
     description:
       "An excellent, short introduction to the Reformed tradition. It will help you grasp the rich, biblical framework of theology that shapes our church's teaching.",
@@ -736,6 +758,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Gavin Ortlund',
     url: 'https://www.google.com/search?q=Finding+the+Right+Hills+to+Die+On+Gavin+Ortlund&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'finding-the-right-hills',
     tags: ['theology'],
     description:
       'An incredibly helpful guide to "theological triage." It will teach you how to carefully discern the difference between core gospel essentials, important secondary issues, and minor disagreements, helping you know when to stand firm and when to show grace.',
@@ -745,6 +768,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Timothy Keller',
     url: 'https://www.google.com/search?q=The+Reason+for+God+Timothy+Keller&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'the-reason-for-god',
     tags: ['theology'],
     description:
       'A modern apologetics classic that thoughtfully addresses the most common cultural and intellectual objections to the Christian faith. It will equip you to answer the hard questions your secular neighbours and friends might ask.',
@@ -754,6 +778,7 @@ export const books: ResourceItem[] = [
     subtitle: 'J.I. Packer',
     url: 'https://www.google.com/search?q=Evangelism+and+the+Sovereignty+of+God+J.I.+Packer&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'evangelism-sovereignty',
     tags: ['theology'],
     description:
       "This book perfectly resolves the tension between God's absolute control over salvation and our human responsibility to share the gospel with others.",
@@ -763,6 +788,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Guy Richard',
     url: 'https://www.google.com/search?q=Persistent+Prayer+Guy+Richard&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'persistent-prayer',
     tags: ['prayer-daily'],
     description:
       'A concise and encouraging look at why we should keep praying even when God seems silent. It will bolster your faith to persevere in your prayer life.',
@@ -772,6 +798,7 @@ export const books: ResourceItem[] = [
     subtitle: 'J.C. Ryle',
     url: 'https://www.google.com/search?q=Holiness+J.C.+Ryle&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'holiness',
     tags: ['knowing-god'],
     description:
       'A 19th-century classic that rigorously but warmly calls you to pursue a holy life, relying entirely on the grace of God. It will challenge and deeply enrich your daily walk with Christ.',
@@ -781,6 +808,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Edited by Arthur Bennett',
     url: 'https://www.google.com/search?q=The+Valley+of+Vision+Arthur+Bennett&udm=28',
     ctaLabel: 'Find Book',
+    coverSlug: 'valley-of-vision',
     tags: ['prayer-daily'],
     description:
       'A beautiful collection of prayers and devotions from some of the most devoted Christians of history. It will help you learn how to pray rich, theologically deep prayers when you struggle to find your own words.',
