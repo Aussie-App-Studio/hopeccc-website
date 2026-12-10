@@ -243,12 +243,84 @@ export const musicians: ResourceItem[] = [
     description:
       'Known for his gentle, acoustic, and piano-driven arrangements of classic hymns and original songs. His music is incredibly peaceful and provides a wonderful backdrop for your personal prayer and Bible reading.',
   },
+];
+
+export const expandedMusicians: ResourceItem[] = [
   {
-    title: 'Expanded Musician List',
-    url: 'https://docs.google.com/document/d/1tuiy2wU2bLgpoGNRljLRxf0008UqinS87WGMsNO3maA/edit?usp=sharing',
-    ctaLabel: 'Open Expanded List',
+    title: 'The Sing Team',
+    url: 'https://www.youtube.com/@thesingteam1599',
+    ctaLabel: 'Listen on YouTube',
     description:
-      'Musical taste is extremely varied, so here are many more musicians that are worth checking out if you want to explore beyond the list above.',
+      'This band brings a massive, Motown-inspired, choir-led energy to classic hymns and modern worship songs. Listening to their music feels like being at a giant, exuberant family party celebrating the gospel.',
+  },
+  {
+    title: 'Sojourn Music',
+    url: 'https://www.youtube.com/channel/UCF2ChQ66L0BSPalEQTZUq6Q',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'Originating from a church in Louisville, this group takes rich, historical hymn lyrics and pairs them with upbeat, joyful indie-rock and folk melodies. It is a fantastic way to enjoy foot-stomping music with deep biblical truths.',
+  },
+  {
+    title: 'Stuart Townend',
+    url: 'https://www.youtube.com/@stuarttownend',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'A giant in the modern hymn movement, his albums offer profound biblical depth focusing heavily on the grace of God. His music features a wonderful, joyful Celtic and folk sound that makes deep truths incredibly singable.',
+  },
+  {
+    title: 'Beautiful Eulogy',
+    url: 'https://www.youtube.com/channel/UClpkXVIJyqXmUJXnFml5SKw',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'This group offers incredibly rich, biblical teaching wrapped in experimental hip-hop and spoken word. Their lyrics are brilliantly crafted to explain deep Christian truths with great, worshipful passion.',
+  },
+  {
+    title: 'Sandra McCracken',
+    url: 'https://www.youtube.com/@sandramccracken',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'A prolific songwriter whose solo work leans into bright indie-folk. She does an exceptional job of setting the Psalms to music, making her albums perfect for daily encouragement and finding comfort in Scripture.',
+  },
+  {
+    title: 'Ghost Ship',
+    url: 'https://www.youtube.com/@GhostShipMusic',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'Playing a very joyful, driving style of indie folk-rock, their songs focus heavily on the grace of God, our adoption into His family, and the joy of salvation. It is perfect, upbeat music for weekday listening.',
+  },
+  {
+    title: 'Austin Stone Worship',
+    url: 'https://www.youtube.com/@AustinStoneWorship',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'Coming out of a gospel-centred church in Texas, their music is energetic, loud, and incredibly joyful. They write fantastic, triumphant anthems that focus clearly on the finished work of Jesus.',
+  },
+  {
+    title: 'Trip Lee',
+    url: 'https://www.youtube.com/@triplee_116',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      "For fans of hip-hop, this artist offers high-energy, exceptionally joyful tracks loaded with biblical truth. His music provides fantastic encouragement for the Christian walk and is driven by a deep love for God's Word.",
+  },
+  {
+    title: 'Ellie Holcomb',
+    url: 'https://www.youtube.com/@ellieholcombmusic',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'With a bright, acoustic, and incredibly joyful sound, her music focuses heavily on simply singing the text of Scripture and the promises of God. Her albums are a wonderfully uplifting way to meditate on the Bible throughout the week.',
+  },
+  {
+    title: 'Rivers & Robots',
+    url: 'https://www.youtube.com/@riversandrobots',
+    ctaLabel: 'Listen on YouTube',
+    description:
+      'An indie-pop worship band from the UK. Their music is highly creative, very upbeat, and strictly tethered to biblical truths. It provides a joyful, synth-driven indie sound that is deeply grounded in the Christian faith.',
+  },
+  {
+    title: 'Hymns of Grace',
+    url: 'https://www.youtube.com/@hymnsofgrace',
+    ctaLabel: 'Listen on YouTube',
+    description: '',
   },
 ];
 
