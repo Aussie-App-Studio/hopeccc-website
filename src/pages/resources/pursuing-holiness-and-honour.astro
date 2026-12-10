@@ -190,219 +190,271 @@ const resourceGroups: {
       </div>
     </section>
 
-    <!-- Passages to Memorise -->
+    <!-- Passages to Memorise (Collapsible with Compact Rows) -->
     <section id="scripture-memory" class="scroll-mt-36">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
-            Sword of the Spirit
-          </p>
-          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Passages to Memorise</h2>
-        </div>
-        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
-          Choose 15 of {memoryPassages.length}
-        </span>
-      </div>
-
-      <div class="mb-6 rounded-2xl bg-sand/70 p-5 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/80">
-        <p class="font-semibold text-brand-dark">Why Scripture Memory?</p>
-        <p class="mt-1.5">
-          In the Armour of God, the only offensive weapon mentioned is the "Sword of the Spirit,
-          which is the word of God" (
-          <a
-            href="https://www.biblegateway.com/passage/?search=Ephesians+6:17&version=ESVUK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+      <details class="faq-item rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+              Sword of the Spirit · Choose 15 of {memoryPassages.length}
+            </p>
+            <h2 class="mt-1 font-serif text-2xl font-semibold text-brand-dark sm:text-3xl">
+              Passages to Memorise
+            </h2>
+            <p class="mt-1 text-xs text-ink-muted sm:text-sm">
+              Why Scripture memory matters + 20 key passages with ESV links.
+            </p>
+          </div>
+          <svg
+            class="faq-chevron h-6 w-6 shrink-0 text-brand transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            Ephesians 6:17 &nearr;
-          </a>
-          ). When temptation strikes, you need a ready word from the Lord to strike down the lies of
-          the enemy, just like Christ when he was tempted in the desert.
-        </p>
-        <p class="mt-2">
-          However, fighting pornography is not just about having a shield to hide behind; it is
-          about having a feast to run towards. We must utilise what Thomas Chalmers called "the
-          expulsive power of a new affection." Memorising verses about the goodness, glory, and
-          future hope of God helps you to "out-treasure" the fleeting pleasure of sin with the
-          eternal pleasure of Christ. If you only memorise verses about what to run <em>from</em>,
-          you will eventually grow weary; you must also memorise verses about what you are running{' '}
-          <em>to</em>.
-        </p>
-        <p class="mt-2 font-medium text-brand-dark">
-          Below are 20 passages. Choose 15 to commit to memory over the coming months.
-        </p>
-      </div>
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
 
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          memoryPassages.map((passage) => (
-            <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-              <div class="flex items-center justify-between gap-2">
+        <div class="mt-6 border-t border-amber-200/80 pt-6">
+          <div class="mb-6 rounded-2xl bg-sand/70 p-5 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/80">
+            <p class="font-semibold text-brand-dark">Why Scripture Memory?</p>
+            <p class="mt-1.5">
+              In the Armour of God, the only offensive weapon mentioned is the "Sword of the Spirit,
+              which is the word of God" (
+              <a
+                href="https://www.biblegateway.com/passage/?search=Ephesians+6:17&version=ESVUK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+              >
+                Ephesians 6:17 &nearr;
+              </a>
+              ). When temptation strikes, you need a ready word from the Lord to strike down the
+              lies of the enemy, just like Christ when he was tempted in the desert.
+            </p>
+            <p class="mt-2">
+              However, fighting pornography is not just about having a shield to hide behind; it is
+              about having a feast to run towards. We must utilise what Thomas Chalmers called "the
+              expulsive power of a new affection." Memorising verses about the goodness, glory, and
+              future hope of God helps you to "out-treasure" the fleeting pleasure of sin with the
+              eternal pleasure of Christ. If you only memorise verses about what to run{' '}
+              <em>from</em>, you will eventually grow weary; you must also memorise verses about
+              what you are running <em>to</em>.
+            </p>
+            <p class="mt-2 font-medium text-brand-dark">
+              Below are 20 passages. Choose 15 to commit to memory over the coming months.
+            </p>
+          </div>
+
+          <ul class="divide-y divide-amber-100 rounded-2xl border border-amber-200/80 bg-cream/40">
+            {memoryPassages.map((passage) => (
+              <li class="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <div class="min-w-0 flex-1">
+                  <a
+                    href={passage.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-serif text-base font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                  >
+                    {passage.reference}
+                  </a>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-muted italic">
+                    “{passage.text}”
+                  </p>
+                </div>
                 <a
                   href={passage.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-serif text-lg font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                >
-                  {passage.reference}
-                </a>
-                <a
-                  href={passage.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-full bg-brand-light px-2.5 py-1 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white"
+                  class="shrink-0 self-start rounded-full bg-brand-light px-3 py-1 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white"
                 >
                   Read ESV &nearr;
                 </a>
-              </div>
-              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted italic">
-                “{passage.text}”
-              </p>
-            </article>
-          ))
-        }
-      </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
     </section>
 
-    <!-- Resource Card Groups (Books, YouTube Sermons, Articles, Sermons, Courses, Classics) -->
-    {
-      resourceGroups.map((group) => (
-        <section id={group.id} class="scroll-mt-36">
-          <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+    <!-- Collapsible Resource Groups (Books, YouTube Sermons, Articles, Sermons, Courses, Classics) -->
+    <div class="space-y-4">
+      <p class="text-xs font-bold tracking-wider text-ink-muted uppercase">
+        Browse Recommended Resources by Format (click any section to expand)
+      </p>
+      {
+        resourceGroups.map((group) => (
+          <section id={group.id} class="scroll-mt-36">
+            <details class="faq-item rounded-3xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+                    {group.eyebrow} · {group.items.length} resources
+                  </p>
+                  <h2 class="mt-0.5 font-serif text-xl font-semibold text-brand-dark sm:text-2xl">
+                    {group.title}
+                  </h2>
+                </div>
+                <svg
+                  class="faq-chevron h-6 w-6 shrink-0 text-brand transition-transform"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </summary>
+
+              <div class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+                {group.items.map((item) => (
+                  <article class="flex flex-col rounded-2xl bg-cream/60 p-5 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
+                    {item.author && (
+                      <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                        {item.author}
+                      </p>
+                    )}
+                    <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      >
+                        {item.title}
+                      </a>
+                    </h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
+                    <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                      >
+                        {item.ctaLabel} &nearr;
+                      </a>
+                      {item.scripture && (
+                        <a
+                          href={item.scripture.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                        >
+                          {item.scripture.reference} &nearr;
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </details>
+          </section>
+        ))
+      }
+
+      <!-- Top 3 Accountability Tools (Collapsible) -->
+      <section id="tools" class="scroll-mt-36">
+        <details class="faq-item rounded-3xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 sm:p-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
             <div>
               <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
-                {group.eyebrow}
+                Accountability Software · 3 tools
               </p>
-              <h2 class="mt-1 text-3xl font-semibold text-brand-dark">{group.title}</h2>
+              <h2 class="mt-0.5 font-serif text-xl font-semibold text-brand-dark sm:text-2xl">
+                Top 3 Tools (Accountability)
+              </h2>
             </div>
-            <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
-              {group.items.length} resources
-            </span>
-          </div>
+            <svg
+              class="faq-chevron h-6 w-6 shrink-0 text-brand transition-transform"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </summary>
 
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {group.items.map((item) => (
-              <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                {item.author && (
-                  <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
-                    {item.author}
-                  </p>
-                )}
-                <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                  >
-                    {item.title}
-                  </a>
-                </h3>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-                <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                  >
-                    {item.ctaLabel} &nearr;
-                  </a>
-                  {item.scripture && (
+          <div class="mt-6 border-t border-amber-200/80 pt-6">
+            <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
+              <em>
+                Note: Technology cannot change a wicked heart, but helps us to “make no provision
+                for the flesh” (
+                <a
+                  href="https://www.biblegateway.com/passage/?search=Romans+13:14&version=ESVUK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                >
+                  Romans 13:14 &nearr;
+                </a>
+                ).
+              </em>{' '}
+              These technologies cost money, but if you are seriously struggling with the sin, it is
+              worthwhile if it can help you transition to freedom.
+            </p>
+
+            <div class="grid gap-5 md:grid-cols-3">
+              {accountabilityTools.map((tool) => (
+                <article class="flex flex-col rounded-2xl bg-cream/60 p-6 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
+                  <h3 class="font-serif text-xl font-semibold text-brand-dark">
                     <a
-                      href={item.scripture.url}
+                      href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
                     >
-                      {item.scripture.reference} &nearr;
+                      {tool.name}
                     </a>
-                  )}
-                </div>
-              </article>
-            ))}
+                  </h3>
+                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                    <strong class="text-brand-dark">Strength:</strong> {tool.strength}
+                  </p>
+                  <div class="mt-4 border-t border-amber-100 pt-3">
+                    <a
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                    >
+                      Visit {tool.name} &nearr;
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <blockquote class="mt-6 rounded-2xl border-l-4 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
+              “How can a young man keep his way pure? By guarding it according to your word.”
+              <span class="mt-1 block font-sans text-xs font-bold not-italic">
+                —{' '}
+                <a
+                  href="https://www.biblegateway.com/passage/?search=Psalm+119:9&version=ESVUK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                >
+                  Psalm 119:9 &nearr;
+                </a>
+              </span>
+            </blockquote>
           </div>
-        </section>
-      ))
-    }
-
-    <!-- Top 3 Accountability Tools -->
-    <section id="tools" class="scroll-mt-36">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
-            Accountability Software
-          </p>
-          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Top 3 Tools</h2>
-        </div>
-      </div>
-
-      <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
-        <em>
-          Note: Technology cannot change a wicked heart, but helps us to “make no provision for the
-          flesh” (
-          <a
-            href="https://www.biblegateway.com/passage/?search=Romans+13:14&version=ESVUK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
-          >
-            Romans 13:14 &nearr;
-          </a>
-          ).
-        </em>{' '}
-        These technologies cost money, but if you are seriously struggling with this sin, they are
-        well worth it to help you transition to freedom.
-      </p>
-
-      <div class="grid gap-5 md:grid-cols-3">
-        {
-          accountabilityTools.map((tool) => (
-            <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-              <h3 class="font-serif text-xl font-semibold text-brand-dark">
-                <a
-                  href={tool.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                >
-                  {tool.name}
-                </a>
-              </h3>
-              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
-                <strong class="text-brand-dark">Strength:</strong> {tool.strength}
-              </p>
-              <div class="mt-4 border-t border-amber-100 pt-3">
-                <a
-                  href={tool.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                >
-                  Visit {tool.name} &nearr;
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <blockquote class="mt-8 rounded-2xl border-l-4 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
-        “How can a young man keep his way pure? By guarding it according to your word.”
-        <span class="mt-1 block font-sans text-xs font-bold not-italic">
-          —{' '}
-          <a
-            href="https://www.biblegateway.com/passage/?search=Psalm+119:9&version=ESVUK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
-          >
-            Psalm 119:9 &nearr;
-          </a>
-        </span>
-      </blockquote>
-    </section>
+        </details>
+      </section>
+    </div>
 
     <!-- Things to Do NOW -->
     <section id="action-steps" class="scroll-mt-36">
@@ -490,4 +542,19 @@ const resourceGroups: {
       </div>
     </div>
   </div>
+
+  <script>
+    // Auto-open collapsible section when clicked from the sticky jump bar
+    document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Page sections"] a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href')?.slice(1);
+        if (!id) return;
+        const target = document.getElementById(id);
+        const details = target?.querySelector<HTMLDetailsElement>('details');
+        if (details) {
+          details.open = true;
+        }
+      });
+    });
+  </script>
 </BaseLayout>

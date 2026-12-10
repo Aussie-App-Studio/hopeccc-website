@@ -36,6 +36,36 @@ interface Props {
 
 const { category } = Astro.props;
 const slug = category.slug;
+
+const bookFilters = [
+  { id: 'start-here', label: 'Start Here', count: books.filter((b) => b.startHere).length },
+  { id: 'gospel-basics', label: 'Gospel & Basics', count: books.filter((b) => b.tags?.includes('gospel-basics')).length },
+  { id: 'knowing-god', label: 'Knowing God & Holiness', count: books.filter((b) => b.tags?.includes('knowing-god')).length },
+  { id: 'prayer-daily', label: 'Prayer & Daily Life', count: books.filter((b) => b.tags?.includes('prayer-daily')).length },
+  { id: 'theology', label: 'Theology & Apologetics', count: books.filter((b) => b.tags?.includes('theology')).length },
+  { id: 'church', label: 'Church & Worship', count: books.filter((b) => b.tags?.includes('church')).length },
+  { id: 'all', label: 'All Books', count: books.length },
+];
+
+const allMusicians = [...musicians, ...expandedMusicians];
+const musicianFilters = [
+  { id: 'core', label: 'Core List', count: musicians.length },
+  { id: 'hymns', label: 'Modern Hymns', count: allMusicians.filter((m) => m.tags?.includes('hymns')).length },
+  { id: 'australian', label: 'Australian', count: allMusicians.filter((m) => m.tags?.includes('australian')).length },
+  { id: 'upbeat', label: 'Upbeat & Indie', count: allMusicians.filter((m) => m.tags?.includes('upbeat')).length },
+  { id: 'acoustic', label: 'Acoustic & Reflective', count: allMusicians.filter((m) => m.tags?.includes('acoustic')).length },
+  { id: 'hip-hop', label: 'Hip-Hop', count: allMusicians.filter((m) => m.tags?.includes('hip-hop')).length },
+  { id: 'kids', label: 'Kids', count: allMusicians.filter((m) => m.tags?.includes('kids')).length },
+  { id: 'all', label: 'All Artists', count: allMusicians.length },
+];
+
+const sermonFilters = [
+  { id: 'all', label: 'All Sermons', count: recommendedSermons.length },
+  { id: 'gospel', label: 'Gospel & Grace', count: recommendedSermons.filter((s) => s.theme === 'gospel').length },
+  { id: 'holiness', label: 'Holiness & Repentance', count: recommendedSermons.filter((s) => s.theme === 'holiness').length },
+  { id: 'god', label: 'Character & Sovereignty of God', count: recommendedSermons.filter((s) => s.theme === 'god').length },
+  { id: 'culture', label: 'Culture, Bible & Evangelism', count: recommendedSermons.filter((s) => s.theme === 'culture').length },
+];
 ---
 
 <BaseLayout
@@ -141,9 +171,36 @@ const slug = category.slug;
             </div>
           </details>
 
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Vibe Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" data-filter-bar="musicians">
+            <span class="mr-1 text-xs font-bold tracking-wider text-ink-muted uppercase">
+              Filter by style:
+            </span>
+            {musicianFilters.map((f, idx) => (
+              <button
+                type="button"
+                data-filter-btn={f.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  idx === 0
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sand hover:text-brand-dark',
+                ]}
+              >
+                <span>{f.label}</span>
+                <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="musicians-core-grid">
             {musicians.map((item) => (
-              <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              <article
+                data-filter-item
+                data-tags={`core all ${(item.tags ?? []).join(' ')}`}
+                class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+              >
                 <h2 class="font-serif text-lg font-semibold text-brand-dark">
                   <a
                     href={item.url}
@@ -171,7 +228,10 @@ const slug = category.slug;
             ))}
           </div>
 
-          <details class="faq-item rounded-3xl bg-sand/70 p-5 ring-1 ring-amber-200/80 sm:p-6">
+          <details
+            id="musicians-expanded-drawer"
+            class="faq-item rounded-3xl bg-sand/70 p-5 ring-1 ring-amber-200/80 sm:p-6"
+          >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
               <div>
                 <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
@@ -200,7 +260,12 @@ const slug = category.slug;
 
             <div class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3">
               {expandedMusicians.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                <article
+                  data-filter-item
+                  data-expanded-item
+                  data-tags={`all ${(item.tags ?? []).join(' ')}`}
+                  class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                >
                   <h3 class="font-serif text-lg font-semibold text-brand-dark">
                     <a
                       href={item.url}
@@ -247,9 +312,42 @@ const slug = category.slug;
             all of these books, we are confident that it will be for the great benefit to your walk
             with the Lord.
           </p>
+
+          <!-- Topic / Need Filter Pills (defaults to calm Start Here shelf) -->
+          <div class="rounded-2xl bg-sand/70 p-4 ring-1 ring-amber-200/80">
+            <p class="mb-2.5 text-xs font-bold tracking-wider text-accent-dark uppercase">
+              What are you looking to read right now?
+            </p>
+            <div class="flex flex-wrap gap-2" data-filter-bar="books">
+              {bookFilters.map((f, idx) => (
+                <button
+                  type="button"
+                  data-filter-btn={f.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                    idx === 0
+                      ? 'bg-brand text-white shadow-xs'
+                      : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sun-soft hover:text-brand-dark',
+                  ]}
+                >
+                  <span>{f.label}</span>
+                  <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {books.map((item) => (
-              <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              <article
+                data-filter-item
+                data-tags={`all ${item.startHere ? 'start-here' : ''} ${(item.tags ?? []).join(' ')}`}
+                class:list={[
+                  'flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md',
+                  !item.startHere ? 'hidden' : '',
+                ]}
+              >
                 {item.subtitle && (
                   <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
                     {item.subtitle}
@@ -389,9 +487,37 @@ const slug = category.slug;
             intended to “help you get started” in your journey of listening to sermons through the
             week as you drive around in the car or do housework.
           </p>
+
+          <!-- Theme Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" data-filter-bar="sermons">
+            <span class="mr-1 text-xs font-bold tracking-wider text-ink-muted uppercase">
+              Filter by theme:
+            </span>
+            {sermonFilters.map((f, idx) => (
+              <button
+                type="button"
+                data-filter-btn={f.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  idx === 0
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sand hover:text-brand-dark',
+                ]}
+              >
+                <span>{f.label}</span>
+                <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+              </button>
+            ))}
+          </div>
+
           <div class="grid gap-5 md:grid-cols-2">
             {recommendedSermons.map((sermon) => (
-              <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              <article
+                data-filter-item
+                data-tags={`all ${sermon.theme}`}
+                class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+              >
                 <div class="flex items-start gap-3">
                   <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sun-soft font-serif text-sm font-bold text-brand-dark ring-1 ring-sun/50">
                     {sermon.number}
@@ -836,4 +962,58 @@ const slug = category.slug;
       </div>
     </div>
   </section>
+
+  <script>
+    const filterBar = document.querySelector<HTMLElement>('[data-filter-bar]');
+    if (filterBar) {
+      const mode = filterBar.dataset.filterBar;
+      const btns = filterBar.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+      const items = document.querySelectorAll<HTMLElement>('[data-filter-item]');
+      const expandedDrawer = document.getElementById(
+        'musicians-expanded-drawer',
+      ) as HTMLDetailsElement | null;
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.dataset.filterBtn ?? 'all';
+
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-brand', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow-xs', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-ink-muted', !active);
+            b.classList.toggle('ring-1', !active);
+            b.classList.toggle('ring-amber-200/90', !active);
+          });
+
+          let expandedMatches = 0;
+
+          items.forEach((item) => {
+            const tags = (item.dataset.tags ?? '').split(/\s+/);
+            const show = tags.includes(tag);
+            item.classList.toggle('hidden', !show);
+            if (show && item.hasAttribute('data-expanded-item')) {
+              expandedMatches += 1;
+            }
+          });
+
+          if (mode === 'musicians' && expandedDrawer) {
+            if (tag === 'core') {
+              expandedDrawer.classList.remove('hidden');
+              expandedDrawer.open = false;
+              expandedDrawer
+                .querySelectorAll<HTMLElement>('[data-expanded-item]')
+                .forEach((el) => el.classList.remove('hidden'));
+            } else {
+              expandedDrawer.classList.toggle('hidden', expandedMatches === 0);
+              expandedDrawer.open = expandedMatches > 0;
+            }
+          }
+        });
+      });
+    }
+  </script>
 </BaseLayout>

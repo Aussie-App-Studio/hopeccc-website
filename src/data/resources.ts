@@ -11,6 +11,8 @@ export interface ResourceItem {
   ctaLabel?: string;
   extraLinks?: ResourceLink[];
   inlineLinks?: ResourceLink[];
+  tags?: string[];
+  startHere?: boolean;
 }
 
 export interface SermonRecommendation {
@@ -23,6 +25,7 @@ export interface SermonRecommendation {
     url: string;
   };
   reason: string;
+  theme: 'gospel' | 'holiness' | 'god' | 'culture';
 }
 
 export interface WarningItem {
@@ -240,6 +243,7 @@ export const musicians: ResourceItem[] = [
     title: 'Getty Music',
     url: 'https://www.youtube.com/@KeithAndKristynGetty',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns'],
     description:
       'Modern hymn writers who excel at combining deep theological truths with beautiful, singable Irish melodies. Their music is perfect for grounding your heart in the truths of the gospel.',
   },
@@ -247,6 +251,7 @@ export const musicians: ResourceItem[] = [
     title: 'Vertical Worship',
     url: 'https://www.youtube.com/@VerticalWorship',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat'],
     description:
       'Their songs are deeply orthodox and biblically sound, focusing heavily on God\'s sovereignty, human dependence, and the work of Christ. They offer excellent, truth-filled lyrics set to contemporary music styles.',
   },
@@ -254,6 +259,7 @@ export const musicians: ResourceItem[] = [
     title: 'Rend Collective',
     url: 'https://www.youtube.com/@RendCollective',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat'],
     description:
       'Hailing from Northern Ireland, they bring a massive amount of foot-stomping joy and celebration to their music. Their folk-worship style is a brilliant reminder that the Christian life, while serious, is also meant to be deeply joyful and exuberant.',
   },
@@ -261,6 +267,7 @@ export const musicians: ResourceItem[] = [
     title: 'Citizens',
     url: 'https://www.youtube.com/channel/UCgYk2jP5phXc_sAEYAMQa6g',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat', 'hymns'],
     description:
       'If you prefer more upbeat, energetic music, Citizens takes rich theological truths and classic hymns and sets them to lively, driving indie-rock. They are perfect for turning up loud in the car and rejoicing in the Saviour.',
   },
@@ -268,6 +275,7 @@ export const musicians: ResourceItem[] = [
     title: "King's Kaleidoscope",
     url: 'https://www.youtube.com/@KingsKaleidoscope',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat', 'hymns'],
     description:
       'Known for their vibrant, high-energy arrangements using a massive array of instruments (including brass and strings). Their reimagining of classic hymns feels like a massive, energetic celebration of the gospel.',
   },
@@ -275,6 +283,7 @@ export const musicians: ResourceItem[] = [
     title: 'CityAlight',
     url: 'https://www.youtube.com/@CityAlight',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns', 'australian'],
     description:
       'Based right here in Sydney, they write modern hymns with incredibly deep theology and simple, singable melodies. Their music is joyful, congregational, and perfect for letting the truths of Scripture dwell richly in your heart throughout the week.',
   },
@@ -282,6 +291,7 @@ export const musicians: ResourceItem[] = [
     title: 'Emu Music',
     url: 'https://www.youtube.com/@EmuMusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['australian', 'upbeat'],
     description:
       'Another fantastic Australian group based out of Sydney! They write incredibly joyful, energetic, and theologically rigorous songs that are designed to make you sing out loud with a smile on your face.',
   },
@@ -289,6 +299,7 @@ export const musicians: ResourceItem[] = [
     title: 'Colin Buchanan',
     url: 'https://www.youtube.com/@colinbuchananmusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['australian', 'kids'],
     description:
       'While well-known in Australia for his children\'s music, his albums for adults are profoundly rich and deeply biblical. His music is pure joy, filled with gospel truth, and fantastic for believers of all ages to sing along to with a smile on their faces. If you are a parent, you should definitely check out his kids music.',
   },
@@ -296,6 +307,7 @@ export const musicians: ResourceItem[] = [
     title: 'Cedarmont Kids',
     url: 'https://www.youtube.com/@cedarmontkids/videos',
     ctaLabel: 'Listen on YouTube',
+    tags: ['kids'],
     description:
       'Sung by kids for kids, their music is designed to teach and shape young hearts to delight in the Lord. If you are a parent or grandparent to kids under the age of 10, this music is spectacular.',
   },
@@ -303,6 +315,7 @@ export const musicians: ResourceItem[] = [
     title: 'Sovereign Grace Music',
     url: 'https://www.youtube.com/@SovereignGraceMusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns'],
     description:
       'Their songs are thoroughly gospel-centred and designed to draw your focus constantly back to the cross of Christ. They strike a wonderful balance between reverence and immense joy, making them excellent for preparing your heart for Sunday worship.',
   },
@@ -310,6 +323,7 @@ export const musicians: ResourceItem[] = [
     title: 'Matt Boswell & Matt Papa',
     url: 'https://www.youtube.com/watch?v=KYGhnbXtqbU&list=PL0ONU3wVC9D2t3rL7jSLyVbhNSE8GAPRR&index=3',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns'],
     description:
       'These modern hymn writers craft songs that feel both timeless and fresh. Their music is saturated with biblical truth and will help you sing about the majesty of God with a great sense of triumphant joy.',
   },
@@ -317,6 +331,7 @@ export const musicians: ResourceItem[] = [
     title: 'Shai Linne',
     url: 'https://www.youtube.com/channel/UC2nhpzxan_LZWRAJ9KSjbNw',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hip-hop'],
     description:
       'If you enjoy hip-hop, Shai Linne is known for "lyrical theology." He packs complex biblical doctrines and gospel truths into upbeat, driving tracks, proving that deep theology can be highly energetic.',
   },
@@ -324,6 +339,7 @@ export const musicians: ResourceItem[] = [
     title: 'Shane & Shane',
     url: 'https://www.youtube.com/channel/UCpv_jtNqFLtkq9KI6hrtGng',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic', 'hymns'],
     description:
       'Excellent musicians who often take the Psalms and classic hymns and set them to modern, acoustic-driven music. Their "Worship Initiative" albums are a fantastic, uplifting way to fill your home with Scripture.',
   },
@@ -331,6 +347,7 @@ export const musicians: ResourceItem[] = [
     title: 'The Gray Havens',
     url: 'https://www.youtube.com/@grayhavensmusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat', 'acoustic'],
     description:
       'A husband-and-wife duo who write incredibly joyful, narrative-driven folk-pop. Heavily inspired by the writings of C.S. Lewis and J.R.R. Tolkien, their music captures the wonder, excitement, and deep joy of the Christian story.',
   },
@@ -338,6 +355,7 @@ export const musicians: ResourceItem[] = [
     title: 'Indelible Grace Music',
     url: 'https://www.youtube.com/channel/UCeMkJKTWDuVTLUb4h5Mir0Q',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns', 'acoustic'],
     description:
       'They take rich, historical hymns from centuries past—often with lyrics written by the Puritans—and pair them with new, accessible melodies. It is a wonderful way to connect with the faith of Christians who have gone before us.',
   },
@@ -345,6 +363,7 @@ export const musicians: ResourceItem[] = [
     title: 'Norton Hall Band',
     url: 'https://www.youtube.com/watch?v=w3gsNKpPxLU&list=OLAK5uy_kHHCrQmzgd0VdLMhgl6573JZC84moWYxE',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns'],
     description:
       'Coming out of a Reformed theological seminary, this band specialises in recording classic hymns with modern band arrangements without losing the reverence and weight of the original lyrics.',
   },
@@ -352,6 +371,7 @@ export const musicians: ResourceItem[] = [
     title: 'Andrew Peterson',
     url: 'https://www.youtube.com/@AndrewPetersonMusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic'],
     description:
       'A masterful singer-songwriter who beautifully captures the longing, sorrow, and ultimate hope of the Christian journey. His music is deeply reflective and perfect for quiet moments of contemplation.',
   },
@@ -359,6 +379,7 @@ export const musicians: ResourceItem[] = [
     title: 'Caroline Cobb',
     url: 'https://www.youtube.com/@carolinecobb',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic'],
     description:
       'She writes songs that tell the grand story of the Bible, from Genesis to Revelation. Listening to her albums is like taking a musical journey through the narrative of Scripture.',
   },
@@ -366,6 +387,7 @@ export const musicians: ResourceItem[] = [
     title: 'Fernando Ortega',
     url: 'https://www.youtube.com/channel/UCYAvnGxkVV0Gkqidc2IhHGA',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic', 'hymns'],
     description:
       'Known for his gentle, acoustic, and piano-driven arrangements of classic hymns and original songs. His music is incredibly peaceful and provides a wonderful backdrop for your personal prayer and Bible reading.',
   },
@@ -376,6 +398,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'The Sing Team',
     url: 'https://www.youtube.com/@thesingteam1599',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat', 'hymns'],
     description:
       'This band brings a massive, Motown-inspired, choir-led energy to classic hymns and modern worship songs. Listening to their music feels like being at a giant, exuberant family party celebrating the gospel.',
   },
@@ -383,6 +406,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Sojourn Music',
     url: 'https://www.youtube.com/channel/UCF2ChQ66L0BSPalEQTZUq6Q',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat', 'hymns'],
     description:
       'Originating from a church in Louisville, this group takes rich, historical hymn lyrics and pairs them with upbeat, joyful indie-rock and folk melodies. It is a fantastic way to enjoy foot-stomping music with deep biblical truths.',
   },
@@ -390,6 +414,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Stuart Townend',
     url: 'https://www.youtube.com/@stuarttownend',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns', 'acoustic'],
     description:
       'A giant in the modern hymn movement, his albums offer profound biblical depth focusing heavily on the grace of God. His music features a wonderful, joyful Celtic and folk sound that makes deep truths incredibly singable.',
   },
@@ -397,6 +422,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Beautiful Eulogy',
     url: 'https://www.youtube.com/channel/UClpkXVIJyqXmUJXnFml5SKw',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hip-hop'],
     description:
       'This group offers incredibly rich, biblical teaching wrapped in experimental hip-hop and spoken word. Their lyrics are brilliantly crafted to explain deep Christian truths with great, worshipful passion.',
   },
@@ -404,6 +430,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Sandra McCracken',
     url: 'https://www.youtube.com/@sandramccracken',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic'],
     description:
       'A prolific songwriter whose solo work leans into bright indie-folk. She does an exceptional job of setting the Psalms to music, making her albums perfect for daily encouragement and finding comfort in Scripture.',
   },
@@ -411,6 +438,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Ghost Ship',
     url: 'https://www.youtube.com/@GhostShipMusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat'],
     description:
       'Playing a very joyful, driving style of indie folk-rock, their songs focus heavily on the grace of God, our adoption into His family, and the joy of salvation. It is perfect, upbeat music for weekday listening.',
   },
@@ -418,6 +446,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Austin Stone Worship',
     url: 'https://www.youtube.com/@AustinStoneWorship',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat'],
     description:
       'Coming out of a gospel-centred church in Texas, their music is energetic, loud, and incredibly joyful. They write fantastic, triumphant anthems that focus clearly on the finished work of Jesus.',
   },
@@ -425,6 +454,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Trip Lee',
     url: 'https://www.youtube.com/@triplee_116',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hip-hop'],
     description:
       "For fans of hip-hop, this artist offers high-energy, exceptionally joyful tracks loaded with biblical truth. His music provides fantastic encouragement for the Christian walk and is driven by a deep love for God's Word.",
   },
@@ -432,6 +462,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Ellie Holcomb',
     url: 'https://www.youtube.com/@ellieholcombmusic',
     ctaLabel: 'Listen on YouTube',
+    tags: ['acoustic'],
     description:
       'With a bright, acoustic, and incredibly joyful sound, her music focuses heavily on simply singing the text of Scripture and the promises of God. Her albums are a wonderfully uplifting way to meditate on the Bible throughout the week.',
   },
@@ -439,6 +470,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Rivers & Robots',
     url: 'https://www.youtube.com/@riversandrobots',
     ctaLabel: 'Listen on YouTube',
+    tags: ['upbeat'],
     description:
       'An indie-pop worship band from the UK. Their music is highly creative, very upbeat, and strictly tethered to biblical truths. It provides a joyful, synth-driven indie sound that is deeply grounded in the Christian faith.',
   },
@@ -446,6 +478,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Hymns of Grace',
     url: 'https://www.youtube.com/@hymnsofgrace',
     ctaLabel: 'Listen on YouTube',
+    tags: ['hymns'],
     description: '',
   },
 ];
@@ -509,6 +542,8 @@ export const books: ResourceItem[] = [
     subtitle: 'John Bunyan (read a modern English translation, the original uses ancient English from the medieval age)',
     url: 'https://www.google.com/search?q=Pilgrims+Progress+John+Bunyan&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['gospel-basics'],
+    startHere: true,
     description:
       'An allegorical tale of the Christian life. It brilliantly illustrates the trials, temptations, and joys Christians encounter on our journey toward heaven. It will equip you with a biblical framework to interpret the highs and the lows in your life, as well as recognize some of the most common temptations of the enemy.',
   },
@@ -517,6 +552,8 @@ export const books: ResourceItem[] = [
     subtitle: 'Greg Gilbert',
     url: 'https://www.google.com/search?q=What+Is+the+Gospel+Greg+Gilbert&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['gospel-basics'],
+    startHere: true,
     description:
       'A short, crystal-clear explanation of the good news. This is the perfect starting point if you are a new believer or want a refresher to help you share your faith with others.',
   },
@@ -525,6 +562,7 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=Screwtape+Letters+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['gospel-basics'],
     description:
       'A fictional but profoundly insightful look at spiritual warfare from the perspective of a senior demon instructing a junior demon on how to bring about human destruction. It will open your eyes to the subtle ways temptation works.',
   },
@@ -533,6 +571,8 @@ export const books: ResourceItem[] = [
     subtitle: 'Dane Ortlund',
     url: 'https://www.google.com/search?q=Gentle+and+Lowly+Dane+Ortlund&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
+    startHere: true,
     description:
       "Explores the heart of Christ for sinners and sufferers. It provides immense comfort if you are struggling with sin or feeling weary in your faith, showing you the Saviour's compassion.",
   },
@@ -541,6 +581,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jerry Bridges',
     url: 'https://www.google.com/search?q=Respectable+Sins+Jerry+Bridges&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
     description:
       'A challenging read that confronts the "acceptable" sins we often tolerate, like gossip, pride, and anxiety.',
   },
@@ -549,6 +590,7 @@ export const books: ResourceItem[] = [
     subtitle: 'John Piper',
     url: 'https://www.google.com/search?q=Desiring+God+John+Piper&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
     description:
       'This book introduces the biblical idea that God is most glorified in us when we are most satisfied in Him. It will profoundly shift how you view your joy in Christ.',
   },
@@ -557,6 +599,8 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=Mere+Christianity+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['gospel-basics', 'theology'],
+    startHere: true,
     description:
       'A brilliant defence of the core truths of the Christian faith. It will help you understand the logical foundation of what we believe and why it makes sense.',
   },
@@ -565,6 +609,7 @@ export const books: ResourceItem[] = [
     subtitle: 'C.S. Lewis',
     url: 'https://www.google.com/search?q=The+Lion+the+Witch+and+the+Wardrobe+C.S.+Lewis&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['gospel-basics'],
     description:
       "While technically a children's story, this beautiful allegory of Christ's sacrifice and triumph is designed to make you appreciate what Christ has done for you even more than you already do.",
   },
@@ -573,6 +618,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Kevin DeYoung',
     url: 'https://www.google.com/search?q=Taking+God+At+His+Word+Kevin+DeYoung&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology'],
     description:
       'A short, easily readable book defending the sufficiency, clarity, and authority of the Bible.',
   },
@@ -581,6 +627,8 @@ export const books: ResourceItem[] = [
     subtitle: 'J.I. Packer',
     url: 'https://www.google.com/search?q=Knowing+God+J.I.+Packer&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
+    startHere: true,
     description:
       'Intended to help you move from merely knowing facts about God towards relational “knowing” of the God who calls you his child. It balances deep theology with warmth.',
   },
@@ -589,6 +637,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Tim Chester',
     url: 'https://www.google.com/search?q=You+can+change+by+tim+chester&udm=28&sxsrf=APpeQntpsmCMxytC2xuz2PmotyseHVyfvg%3A1782185168303&shopmd=1',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
     description:
       'It\'s about heart change, not behavior change. That\'s the conviction of Tim Chester as he seeks to help everyday Christians "connect the truth about God with our Monday-morning struggles." This interactive book, laid out in workbook fashion, is for newer Christians struggling with sin and for more mature Christians who have plateaued in their faith as they seek to find victory over sin in their lives.',
   },
@@ -597,6 +646,7 @@ export const books: ResourceItem[] = [
     subtitle: 'R.C. Sproul',
     url: 'https://www.google.com/search?q=The+Holiness+of+God+R.C.+Sproul&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
     description:
       'An excellent book that explores the absolute purity and awe-inspiring majesty of God. Grasping His holiness will deeply humble you and cause the incredible grace of the cross to shine even more brightly in your life - and it will also help you to understand even more what it means to be made (and reborn) “in the image of God,” and to “be holy like your Heavenly Father is holy.”',
   },
@@ -605,6 +655,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Wayne Grudem',
     url: 'https://www.google.com/search?q=Christian+Beliefs+Twenty+Basics+Every+Christian+Should+Know+Wayne+Grudem&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology', 'gospel-basics'],
     description:
       'A highly accessible summary of core biblical doctrines. It is perfect for grounding yourself in the basics of the Christian faith without feeling overwhelmed.',
   },
@@ -613,6 +664,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Donald S. Whitney',
     url: 'https://www.google.com/search?q=Spiritual+Disciplines+for+the+Christian+Life+Donald+S.+Whitney&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       'Highly practical guidance on reading the Bible, prayer, fasting, and other disciplines. It provides you with a structured path to grow in godliness.',
   },
@@ -621,6 +673,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Paul E. Miller',
     url: 'https://www.google.com/search?q=A+Praying+Life+Paul+E.+Miller&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       'One of the most helpful books on prayer. It is especially useful if you find it difficult to concentrate or organise your prayer life.',
   },
@@ -629,6 +682,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jerry Bridges',
     url: 'https://www.google.com/search?q=Trusting+God+Jerry+Bridges&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       "An exploration of God's sovereignty over the major and minor troubles of life. It will teach you how to trust God's goodness when circumstances are difficult.",
   },
@@ -637,6 +691,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Kevin DeYoung',
     url: 'https://www.google.com/search?q=Just+Do+Something+Kevin+DeYoung&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       'A fantastic, liberating book on the will of God. It frees you from the anxiety of making the "wrong" choice in everyday decisions by helping you understand the basis upon which God wants you to make “everyday” decisions.',
   },
@@ -645,6 +700,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonathan Cruse',
     url: 'https://www.google.com/search?q=Church+Membership+Jonathan+Cruse&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['church'],
     description:
       'A helpful guide explaining why (and how) church membership is an important part of God’s plan for his children.',
   },
@@ -653,6 +709,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Mark Dever',
     url: 'https://www.google.com/search?q=Nine+Marks+of+a+Healthy+Church+Mark+Dever&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['church'],
     description:
       'This foundational text is ideal for understanding what a biblical church should look like and how you can actively participate in our church family.',
   },
@@ -661,6 +718,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonty Rhodes',
     url: 'https://www.google.com/search?q=Reformed+Worship+Jonty+Rhodes&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['church'],
     description:
       'A helpful book that explains why we worship the way we do. It will show you how biblical principles shape our Sunday gatherings.',
   },
@@ -669,6 +727,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Jonathan Master',
     url: 'https://www.google.com/search?q=Reformed+Theology+Jonathan+Master&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology'],
     description:
       "An excellent, short introduction to the Reformed tradition. It will help you grasp the rich, biblical framework of theology that shapes our church's teaching.",
   },
@@ -677,6 +736,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Gavin Ortlund',
     url: 'https://www.google.com/search?q=Finding+the+Right+Hills+to+Die+On+Gavin+Ortlund&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology'],
     description:
       'An incredibly helpful guide to "theological triage." It will teach you how to carefully discern the difference between core gospel essentials, important secondary issues, and minor disagreements, helping you know when to stand firm and when to show grace.',
   },
@@ -685,6 +745,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Timothy Keller',
     url: 'https://www.google.com/search?q=The+Reason+for+God+Timothy+Keller&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology'],
     description:
       'A modern apologetics classic that thoughtfully addresses the most common cultural and intellectual objections to the Christian faith. It will equip you to answer the hard questions your secular neighbours and friends might ask.',
   },
@@ -693,6 +754,7 @@ export const books: ResourceItem[] = [
     subtitle: 'J.I. Packer',
     url: 'https://www.google.com/search?q=Evangelism+and+the+Sovereignty+of+God+J.I.+Packer&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['theology'],
     description:
       "This book perfectly resolves the tension between God's absolute control over salvation and our human responsibility to share the gospel with others.",
   },
@@ -701,6 +763,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Guy Richard',
     url: 'https://www.google.com/search?q=Persistent+Prayer+Guy+Richard&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       'A concise and encouraging look at why we should keep praying even when God seems silent. It will bolster your faith to persevere in your prayer life.',
   },
@@ -709,6 +772,7 @@ export const books: ResourceItem[] = [
     subtitle: 'J.C. Ryle',
     url: 'https://www.google.com/search?q=Holiness+J.C.+Ryle&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['knowing-god'],
     description:
       'A 19th-century classic that rigorously but warmly calls you to pursue a holy life, relying entirely on the grace of God. It will challenge and deeply enrich your daily walk with Christ.',
   },
@@ -717,6 +781,7 @@ export const books: ResourceItem[] = [
     subtitle: 'Edited by Arthur Bennett',
     url: 'https://www.google.com/search?q=The+Valley+of+Vision+Arthur+Bennett&udm=28',
     ctaLabel: 'Find Book',
+    tags: ['prayer-daily'],
     description:
       'A beautiful collection of prayers and devotions from some of the most devoted Christians of history. It will help you learn how to pray rich, theologically deep prayers when you struggle to find your own words.',
   },
@@ -1159,6 +1224,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 1,
     title: 'The "Seashells" Sermon (Don’t Waste Your Life)',
+    theme: 'gospel',
     url: 'https://www.youtube.com/watch?v=OJuvUGXb4Cg',
     preacher: 'John Piper',
     scripture: {
@@ -1171,6 +1237,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 2,
     title: 'The Shocking Youth Message (not just for youth)',
+    theme: 'holiness',
     url: 'https://www.youtube.com/watch?v=HkPFv7v9CkY',
     preacher: 'Paul Washer',
     scripture: {
@@ -1183,6 +1250,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 3,
     title: 'A Christian Manifesto',
+    theme: 'culture',
     url: 'https://www.youtube.com/watch?v=8F8j4Vg5cyg',
     preacher: 'Francis Schaeffer',
     scripture: {
@@ -1195,6 +1263,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 4,
     title: 'Brokenness',
+    theme: 'holiness',
     url: 'https://www.youtube.com/watch?v=GVow8rSQwiA',
     preacher: 'Voddie Baucham',
     scripture: {
@@ -1207,6 +1276,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 5,
     title: 'The Holiness of God: The Trauma of Holiness',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=vLhykZY3v3U&t=1207s',
     preacher: 'R.C. Sproul',
     scripture: {
@@ -1219,6 +1289,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 6,
     title: 'That’s My King! (Do You Know Him?)',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=yzqTFNfeDnE',
     preacher: 'S.M. Lockridge',
     reason:
@@ -1227,6 +1298,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 7,
     title: 'The Power and Message of the Cross',
+    theme: 'gospel',
     url: 'https://www.youtube.com/watch?v=SL8mJQ39zjw',
     preacher: 'Alistair Begg',
     scripture: {
@@ -1239,6 +1311,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 8,
     title: 'The Rope Sermon (Eternity)',
+    theme: 'gospel',
     url: 'https://www.youtube.com/watch?v=bfvbH4Ugj7M',
     preacher: 'Francis Chan',
     scripture: {
@@ -1251,6 +1324,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 9,
     title: 'Why You Can Believe the Bible',
+    theme: 'culture',
     url: 'https://www.youtube.com/watch?v=G1XJ7DeR5fc',
     preacher: 'Voddie Baucham',
     scripture: {
@@ -1263,6 +1337,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 10,
     title: 'Hell’s Best Kept Secret',
+    theme: 'culture',
     url: 'https://www.youtube.com/watch?v=I5PvF9B4geY',
     preacher: 'Ray Comfort',
     scripture: {
@@ -1275,6 +1350,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 11,
     title: 'Ten Indictments against the Modern Church',
+    theme: 'holiness',
     url: 'https://www.youtube.com/watch?v=Oul-9fbp1Ak',
     preacher: 'Paul Washer',
     scripture: {
@@ -1287,6 +1363,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 12,
     title: 'God Is For God',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=9yqQuTT1S40',
     preacher: 'Matt Chandler',
     scripture: {
@@ -1299,6 +1376,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 13,
     title: 'The Sovereignty of God in Salvation',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=JuCliDs7uZ8',
     preacher: 'John MacArthur',
     scripture: {
@@ -1311,6 +1389,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 14,
     title: 'The Prodigal God (The Elder Brother)',
+    theme: 'gospel',
     url: 'https://www.youtube.com/watch?v=OasF7lWlX_M',
     preacher: 'Tim Keller',
     scripture: {
@@ -1323,6 +1402,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 15,
     title: 'The Wrath of God',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=10Tqmajjep8&t=565s',
     preacher: 'Martyn Lloyd-Jones (Audio Recording)',
     scripture: {
@@ -1335,6 +1415,7 @@ export const recommendedSermons: SermonRecommendation[] = [
   {
     number: 16,
     title: 'The Immutability of God',
+    theme: 'god',
     url: 'https://www.youtube.com/watch?v=urU7cKz6600&t=800s',
     preacher: 'Charles Spurgeon (Recorded Reading)',
     scripture: {
