@@ -1,0 +1,69 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const entry = await getEntry('resources', 'recommended-resources');
+if (!entry) {
+  throw new Error('Missing resources/recommended-resources.md content entry');
+}
+
+const { Content, headings } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.subtitle}
+  noindex={true}
+>
+  <PageHero
+    eyebrow={entry.data.eyebrow}
+    title={entry.data.title}
+    subtitle={entry.data.subtitle}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <aside class="lg:col-span-4 xl:col-span-3">
+        <div class="sticky top-24 rounded-2xl bg-sand p-5 ring-1 ring-amber-200/80">
+          <details open class="lg:open">
+            <summary class="cursor-pointer font-serif text-base font-semibold text-brand-dark">
+              Jump to Section
+            </summary>
+            <nav aria-label="Resource sections" class="mt-3 max-h-[65vh] overflow-y-auto pr-2">
+              <ul class="space-y-1.5 text-xs">
+                {
+                  tocHeadings.map((h) => (
+                    <li class={h.depth === 3 ? 'pl-3' : 'font-semibold'}>
+                      <a
+                        href={`#${h.slug}`}
+                        class="block rounded-md py-1 text-ink-muted transition hover:text-brand-dark"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </aside>
+
+      <article class="resource-prose rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-10 lg:col-span-8 xl:col-span-9">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const prose = document.querySelector('.resource-prose');
+    if (prose) {
+      prose.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+    }
+  </script>
+</BaseLayout>

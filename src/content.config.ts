@@ -40,4 +40,13 @@ const beliefs = defineCollection({
   }),
 });
 
-export const collections = { ministries, sermons, beliefs };
+const resources = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/resources' }),
+  schema: z.object({
+    title: z.string(),
+    eyebrow: z.string().optional(),
+    subtitle: z.string(),
+  }),
+});
+
+export const collections = { ministries, sermons, beliefs, resources };

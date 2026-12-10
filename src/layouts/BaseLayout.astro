@@ -8,11 +8,13 @@ import { withBase } from '../utils/paths';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = `${siteConfig.name} in St Marys, NSW — ${siteConfig.tagline} Join us every Sunday at 9:30 AM.`,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
@@ -25,6 +27,7 @@ const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.n
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={withBase('/images/hope-logo-color.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
