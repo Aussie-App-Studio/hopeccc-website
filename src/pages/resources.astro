@@ -1,69 +1,1156 @@
 ---
-import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import {
+  preachers,
+  musicians,
+  apologists,
+  books,
+  bookDevotionals,
+  digitalDevotionals,
+  purityResources,
+  theologyVideos,
+  newspapers,
+  studyTools,
+  bibleReliability,
+  recommendedSermons,
+  falseTeacherWarnings,
+  aiGuidelines,
+  type ResourceItem,
+} from '../data/resources';
 
-const entry = await getEntry('resources', 'recommended-resources');
-if (!entry) {
-  throw new Error('Missing resources/recommended-resources.md content entry');
+const categories = [
+  { id: 'all', label: 'All Resources', count: null },
+  { id: 'preachers', label: 'Preachers', count: preachers.length },
+  { id: 'musicians', label: 'Musicians', count: musicians.length },
+  { id: 'apologists', label: 'Apologists', count: apologists.length },
+  { id: 'books', label: 'Books', count: books.length },
+  { id: 'devotionals', label: 'Devotionals', count: bookDevotionals.length + digitalDevotionals.length },
+  { id: 'purity', label: 'Freedom from Pornography', count: purityResources.length },
+  { id: 'videos', label: 'Theology Videos', count: theologyVideos.length },
+  { id: 'newspapers', label: 'Christian News', count: newspapers.length },
+  { id: 'tools', label: 'Study Tools', count: studyTools.length },
+  { id: 'reliability', label: 'Bible Reliability', count: bibleReliability.length },
+  { id: 'sermons', label: 'Sermons to Listen To', count: recommendedSermons.length },
+  { id: 'warnings', label: 'Warnings & AI', count: falseTeacherWarnings.length + aiGuidelines.length },
+];
+
+function cardSearchText(item: ResourceItem) {
+  return `${item.title} ${item.subtitle ?? ''} ${item.description}`.toLowerCase();
 }
-
-const { Content, headings } = await render(entry);
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout
-  title={entry.data.title}
-  description={entry.data.subtitle}
+  title="HOPECCC Recommended Resources"
+  description="A curated primer of trustworthy preachers, musicians, apologists, books, devotionals, videos, and study tools for members of Hope Christian Community Church."
   noindex={true}
 >
   <PageHero
-    eyebrow={entry.data.eyebrow}
-    title={entry.data.title}
-    subtitle={entry.data.subtitle}
+    eyebrow="Member Resources"
+    title="HOPECCC Recommended Resources"
+    subtitle="A curated primer of trustworthy Christian preachers, music, books, devotionals, videos, and study tools to help you grow in Christ throughout the week."
   />
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <aside class="lg:col-span-4 xl:col-span-3">
-        <div class="sticky top-24 rounded-2xl bg-sand p-5 ring-1 ring-amber-200/80">
-          <details open class="lg:open">
-            <summary class="cursor-pointer font-serif text-base font-semibold text-brand-dark">
-              Jump to Section
-            </summary>
-            <nav aria-label="Resource sections" class="mt-3 max-h-[65vh] overflow-y-auto pr-2">
-              <ul class="space-y-1.5 text-xs">
-                {
-                  tocHeadings.map((h) => (
-                    <li class={h.depth === 3 ? 'pl-3' : 'font-semibold'}>
-                      <a
-                        href={`#${h.slug}`}
-                        class="block rounded-md py-1 text-ink-muted transition hover:text-brand-dark"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
-          </details>
-        </div>
-      </aside>
+  <!-- Compact Intro + Expandable Full Pastoral Note -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
+      <p class="text-base leading-relaxed text-ink">
+        This is a list of recommended resources for the members of our church. It is not exhaustive,
+        but is designed as a primer to help you pursue Christ beyond Sunday sermons and Growth Groups
+        with a steady diet of trustworthy biblical teaching throughout the week.
+      </p>
 
-      <article class="resource-prose rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-10 lg:col-span-8 xl:col-span-9">
-        <Content />
-      </article>
+      <details class="faq-item mt-4 rounded-2xl bg-sand/70 p-4 ring-1 ring-amber-200/70">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+          <span>Read our full introduction &amp; theological approach (Whitfield &amp; Wesley)</span>
+          <svg
+            class="faq-chevron h-5 w-5 shrink-0 text-accent-dark transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+
+        <div class="mt-4 space-y-3 border-t border-amber-200/70 pt-4 text-sm leading-relaxed text-ink-muted">
+          <p>
+            We are committed to being a church that raises up spiritually mature, kingdom-minded,
+            gospel-proclaiming men and women, and one way we do that across the whole congregation
+            is by encouraging our members to engage with trustworthy Christian resources through the
+            week.
+          </p>
+          <p>
+            We do not necessarily agree with every single theological stance of every person or
+            resource on this list. We are reformed evangelicals who hold to{' '}
+            <a
+              href="https://www.crcna.org/welcome/beliefs/confessions"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+            >
+              the three forms of unity &nearr;
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://www.crcna.org/welcome/beliefs/creeds"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+            >
+              the three ecumenical creeds &nearr;
+            </a>
+            , and where individuals or resources diverge from our beliefs, we simply believe that
+            they are mistaken. It is possible for a person to be mistaken about one issue while
+            still having a valuable, reliable, and true contribution in another area.
+          </p>
+          <blockquote class="rounded-r-xl border-l-3 border-sun bg-white px-4 py-3 text-ink italic">
+            “One of Whitfield’s followers (who obviously still held great animosity against Wesley)
+            said to Whitfield, ‘We won’t see John Wesley in Heaven, will we?’ Whitfield humbly
+            replied, ‘Yes, you’re right, we won’t see him in heaven. He will be so close to the
+            Throne of God and we will be so far away, that we won’t be able to see him!’”
+          </blockquote>
+          <p class="text-xs italic">
+            (Both Wesley and Whitfield were famous revival preachers, and while both had radically
+            different theology, they understood that their differences were not gospel differences,
+            but were rather issues “about which it was ok for the other to be mistaken.”)
+          </p>
+          <p>
+            As always, the Scriptures are our rule for beliefs, life, and practice. Where any person
+            strays from the Scriptures, we do not follow. Where any person accurately and helpfully
+            applies or explains the Scriptures, we rejoice.
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 
+  <!-- Sticky Category Filter Tabs & Search -->
+  <div class="sticky top-16 z-20 mt-8 border-y border-amber-200/80 bg-cream/95 backdrop-blur-sm">
+    <div class="mx-auto max-w-6xl px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative max-w-sm flex-1">
+          <label for="resource-search" class="sr-only">Filter resources</label>
+          <svg
+            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <input
+            id="resource-search"
+            type="search"
+            placeholder="Search by name, author, or topic..."
+            class="w-full rounded-full bg-white py-2 pr-4 pl-10 text-sm text-ink ring-1 ring-amber-300/80 placeholder:text-ink-muted/70 focus:ring-2 focus:ring-brand focus:outline-none"
+          />
+        </div>
+        <p id="filter-status" class="text-xs font-medium text-ink-muted">
+          Select a category below to focus, or browse all sections
+        </p>
+      </div>
+
+      <nav
+        aria-label="Resource categories"
+        class="mt-3 flex gap-2 overflow-x-auto pb-1"
+      >
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-cat-btn={cat.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'cat-pill inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                idx === 0
+                  ? 'bg-brand text-white shadow-xs'
+                  : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sand hover:text-brand-dark',
+              ]}
+            >
+              <span>{cat.label}</span>
+              {cat.count !== null && (
+                <span class="cat-count rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">
+                  {cat.count}
+                </span>
+              )}
+            </button>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Resource Sections -->
+  <div id="resources-container" class="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
+    <div id="empty-search" class="hidden rounded-3xl bg-sand p-10 text-center ring-1 ring-amber-200/80">
+      <p class="font-serif text-xl font-semibold text-brand-dark">No matching resources found</p>
+      <p class="mt-2 text-sm text-ink-muted">Try a different search term or switch back to All Resources.</p>
+    </div>
+
+    <!-- 1. Recommended Preachers -->
+    <section data-section="preachers" id="preachers" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Podcasts or YouTube</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Preachers</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {preachers.length} preachers
+        </span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          preachers.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-lg font-semibold text-brand-dark">{item.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 2. Recommended Musicians -->
+    <section data-section="musicians" id="musicians" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Spotify, YouTube Music &amp; More</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Musicians</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {musicians.length} artists &amp; lists
+        </span>
+      </div>
+
+      <details class="faq-item mb-6 rounded-2xl bg-sand p-5 ring-1 ring-amber-300/70">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+          <span>A Pastoral Note on Discerning Christian Music (Why lyrics matter)</span>
+          <svg
+            class="faq-chevron h-5 w-5 shrink-0 text-accent-dark transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-4 space-y-3 border-t border-amber-300/60 pt-4 text-sm leading-relaxed text-ink-muted">
+          <p>
+            We encourage you to listen to all kinds of different Christian music, and there are many
+            wonderful musicians on the list below who we think are useful and “safe.” However, we
+            also want to offer a serious warning: you need to be a careful and discerning listener.
+            Not everyone labelled a “Christian musician” holds to sound theology, and sadly, some
+            live lives that show no evidence of genuine faith. Music is incredibly powerful; it acts
+            as a shortcut to the heart.
+          </p>
+          <p>
+            For example, take Hillsong Music. They have produced wonderful, God-glorifying songs
+            like “Cornerstone,” which beautifully places all our hope in Christ. Yet they have also
+            released songs like “What a Beautiful Name,” which contains the lyric,{' '}
+            <em>“You didn't want heaven without us / So Jesus, You brought heaven down.”</em> While
+            the melody is beautiful, this line subtly attacks God's self-sufficiency—a contradiction
+            to passages like{' '}
+            <a
+              href="https://www.biblegateway.com/passage/?search=Ephesians+1:4-6&version=ESVUK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+            >
+              Ephesians 1:4–6 &nearr;
+            </a>
+            , which show God saves us purely out of His unmerited grace for His own glory, not
+            because He “needed” us.
+          </p>
+          <p class="font-medium text-brand-dark">
+            God wants you to enjoy the gift of music, but not blindly. He wants biblical truth to be
+            the filter for what you sing and absorb!
+          </p>
+        </div>
+      </details>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          musicians.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  item.title
+                )}
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Open Link'} &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 3. Recommended Apologists -->
+    <section data-section="apologists" id="apologists" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Defending the Faith</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Apologists</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {apologists.length} apologists
+        </span>
+      </div>
+
+      <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
+        When it comes to apologetics (defending the Christian faith), we often look to people who
+        excel at tackling philosophical, historical, and cultural objections. While the apologists
+        below are great at defending the faith, they do not all necessarily hold to our church’s
+        Reformed convictions in other areas—we highly recommend their apologetic work while
+        encouraging discernment in their broader theology.
+      </p>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          apologists.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-xl font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
+                {item.url && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                  </a>
+                )}
+                {item.extraLinks?.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                  >
+                    {link.label} &nearr;
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 4. Recommended Books -->
+    <section data-section="books" id="books" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Reading List</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Books</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {books.length} books
+        </span>
+      </div>
+
+      <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+        There are thousands of truly useful Christian books—this is a starter selection that we are
+        confident will be of great benefit to your walk with the Lord.
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          books.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              {item.subtitle && (
+                <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                  {item.subtitle}
+                </p>
+              )}
+              <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    Find Book &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 5. Recommended Daily/Weekly Devotionals -->
+    <section data-section="devotionals" id="devotionals" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Daily &amp; Weekly Habits</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Devotionals</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {bookDevotionals.length + digitalDevotionals.length} devotionals
+        </span>
+      </div>
+
+      <p class="mb-8 text-sm leading-relaxed text-ink-muted">
+        While nothing replaces direct Bible reading, bite-sized daily or weekly devotionals provide
+        helpful meditation and application to keep your heart warm toward Christ throughout the week.
+      </p>
+
+      <h3 class="mb-4 font-serif text-xl font-semibold text-brand-dark">Book-Based Devotionals</h3>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          bookDevotionals.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              {item.subtitle && (
+                <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                  {item.subtitle}
+                </p>
+              )}
+              <h4 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h4>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Find Book'} &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <h3 class="mt-10 mb-4 font-serif text-xl font-semibold text-brand-dark">
+        Email &amp; Digital Devotionals
+      </h3>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          digitalDevotionals.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h4 class="font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h4>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Open Devotional'} &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 6. Finding Freedom from Pornography -->
+    <section data-section="purity" id="purity" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Grace &amp; Holiness</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">
+            Finding Freedom from Pornography
+          </h2>
+        </div>
+      </div>
+
+      <div class="mb-6 rounded-3xl bg-sand p-6 ring-1 ring-amber-300/80 sm:p-8">
+        <p class="text-sm leading-relaxed text-ink sm:text-base">
+          We want to be super clear: if you are struggling with pornography, you are not alone, and
+          there is immense hope and freedom to be found in the gospel of Jesus Christ. Sin loves the
+          dark, so the first and most important step is bringing it into the light by confessing it
+          to a trusted elder, pastor, or mature Christian friend so they can pray with you and help
+          you live in freedom.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          The resources below apply the deep, transformative grace of the cross to the root idols of
+          the heart rather than offering empty “try harder” behaviour modification. If you are
+          serious about pursuing honour and holiness in this area, we strongly recommend starting
+          with our dedicated guide:
+        </p>
+        <div class="mt-5">
+          <a
+            href="https://tinyurl.com/PursuingHolinessandHonor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
+          >
+            Open “Pursuing Holiness &amp; Honor” Guide &nearr;
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          purityResources.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              {item.subtitle && (
+                <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                  {item.subtitle}
+                </p>
+              )}
+              <h3 class="mt-1 font-serif text-xl font-semibold text-brand-dark">
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  item.title
+                )}
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
+                {item.url && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Open Resource'} &nearr;
+                  </a>
+                )}
+                {item.extraLinks?.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {link.label} &nearr;
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 7. Top 10 Theology Videos/Playlists on YouTube -->
+    <section data-section="videos" id="videos" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Watch &amp; Learn</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">
+            Top 10 Theology Videos &amp; Playlists on YouTube
+          </h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {theologyVideos.length} videos &amp; series
+        </span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          theologyVideos.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  item.title
+                )}
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
+                {item.url && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                  </a>
+                )}
+                {item.extraLinks?.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    &#9654; {link.label} &nearr;
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 8. Online Christian Newspapers -->
+    <section data-section="newspapers" id="newspapers" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Articles &amp; Commentary</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">
+            Recommended Online Christian Newspapers
+          </h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {newspapers.length} sites
+        </span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          newspapers.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              {item.subtitle && (
+                <p class="text-xs font-bold tracking-wide text-accent-dark">{item.subtitle}</p>
+              )}
+              <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    Visit Website &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 9. Recommended Study Tools & "Resources" -->
+    <section data-section="tools" id="tools" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Apps, Channels &amp; Study Hubs</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended “Resources”</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {studyTools.length} tools
+        </span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          studyTools.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel ?? 'Open Resource'} &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 10. Biblical Reliability & Readability -->
+    <section data-section="reliability" id="reliability" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Trusting &amp; Reading Scripture</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">
+            Biblical Reliability &amp; Readability
+          </h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {bibleReliability.length} videos
+        </span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          bibleReliability.map((item) => (
+            <article
+              data-item
+              data-search={cardSearchText(item)}
+              class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {item.title}
+                </a>
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              {item.url && (
+                <div class="mt-4 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 11. Recommended Sermons to Listen to -->
+    <section data-section="sermons" id="sermons" class="scroll-mt-44">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">For the Car or Housework</p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Recommended Sermons to Listen To</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          {recommendedSermons.length} sermons
+        </span>
+      </div>
+
+      <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+        Not an exhaustive list of all the good sermons in the world—instead, a great starter list to
+        help you build a habit of listening to biblical preaching throughout the week.
+      </p>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {
+          recommendedSermons.map((sermon) => (
+            <article
+              data-item
+              data-search={`${sermon.title} ${sermon.preacher} ${sermon.scripture?.reference ?? ''} ${sermon.reason}`.toLowerCase()}
+              class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="flex items-start gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sun-soft font-serif text-sm font-bold text-brand-dark ring-1 ring-sun/50">
+                  {sermon.number}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                    <a
+                      href={sermon.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                    >
+                      {sermon.title}
+                    </a>
+                  </h3>
+                  <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-ink">{sermon.preacher}</span>
+                    {sermon.scripture && (
+                      <a
+                        href={sermon.scripture.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-0.5 font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                      >
+                        {sermon.scripture.reference} &nearr;
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{sermon.reason}</p>
+
+              <div class="mt-4 border-t border-amber-100 pt-3">
+                <a
+                  href={sermon.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                >
+                  &#9654; Watch / Listen on YouTube &nearr;
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 12. Warnings: False Teachers & AI Chatbots -->
+    <section data-section="warnings" id="warnings" class="scroll-mt-44 space-y-12">
+      <!-- False Teachers -->
+      <div>
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-terracotta/30 pb-4">
+          <div>
+            <p class="text-xs font-bold tracking-wider text-terracotta uppercase">Biblical Discernment</p>
+            <h2 class="mt-1 text-3xl font-semibold text-brand-dark">A Warning about False Teachers</h2>
+          </div>
+        </div>
+
+        <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+          The Bible provides clear and frequent warnings that false teachers will arise from within
+          the visible church to lead many astray. Discernment is not merely telling right from
+          wrong, but telling right from <em>almost</em> right. We must be like the Bereans, who
+          examined the Scriptures daily to see if what they were being told was actually true (
+          <a
+            href="https://www.biblegateway.com/passage/?search=Acts+17:11&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+          >
+            Acts 17:11 &nearr;
+          </a>
+          ).
+        </p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            falseTeacherWarnings.map((item) => (
+              <article
+                data-item
+                data-search={`${item.title} ${item.description} ${item.subItems?.map((s) => `${s.title} ${s.description}`).join(' ') ?? ''}`.toLowerCase()}
+                class:list={[
+                  'flex flex-col rounded-2xl border-l-4 border-l-terracotta/70 bg-white p-6 shadow-xs ring-1 ring-amber-200/80',
+                  item.subItems ? 'md:col-span-2' : '',
+                ]}
+              >
+                <h3 class="font-serif text-lg font-semibold text-brand-dark">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+
+                {item.scriptureLinks && (
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    {item.scriptureLinks.map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                      >
+                        {link.label} &nearr;
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {item.subItems && (
+                  <div class="mt-4 grid gap-4 border-t border-amber-100 pt-4 md:grid-cols-2">
+                    {item.subItems.map((sub) => (
+                      <div class="rounded-xl bg-sand/60 p-4 ring-1 ring-amber-200/70">
+                        <h4 class="font-serif text-base font-semibold text-brand-dark">
+                          {sub.title}
+                        </h4>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                          {sub.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-brand p-6 text-white shadow-xs">
+          <h3 class="font-serif text-lg font-semibold text-sun">How to Discriminate</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/90">
+            Always ask: Is this teaching God-centred or man-centred? Does it elevate the Word of God
+            or the word of the preacher? Does it focus on the finished work of Christ on the cross,
+            or on my own performance and “breakthrough”? As{' '}
+            <a
+              href="https://www.biblegateway.com/passage/?search=1+John+4:1&version=ESVUK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-sun underline underline-offset-2 hover:text-white"
+            >
+              1 John 4:1 &nearr;
+            </a>{' '}
+            says: <em>“Beloved, do not believe every spirit, but test the spirits to see whether they are from God.”</em>{' '}
+            If you are not sure about someone, ask a pastor or elder if they are biblical or helpful.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Chatbots -->
+      <div>
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-300/80 pb-4">
+          <div>
+            <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">Technology &amp; Wisdom</p>
+            <h2 class="mt-1 text-3xl font-semibold text-brand-dark">A Warning on AI Chatbots</h2>
+          </div>
+        </div>
+
+        <p class="mb-6 rounded-2xl bg-sand p-5 text-sm leading-relaxed text-ink ring-1 ring-amber-200/80">
+          AI is an amazing tool and can be used profitably by Christians when researching biblical
+          topics—but it is also dangerous and needs to be used carefully. Think of a table-saw in a
+          wood factory: it is a great tool used for many purposes, but it regularly chops people’s
+          fingers off, and it is not the right tool for every task.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            aiGuidelines.map((item) => (
+              <article
+                data-item
+                data-search={`${item.title} ${item.description}`.toLowerCase()}
+                class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
+                    {item.number}
+                  </span>
+                  <h3 class="font-serif text-base font-semibold text-brand-dark">{item.title}</h3>
+                </div>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
   <script>
-    const prose = document.querySelector('.resource-prose');
-    if (prose) {
-      prose.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+    const searchInput = document.getElementById('resource-search') as HTMLInputElement | null;
+    const statusEl = document.getElementById('filter-status');
+    const emptyEl = document.getElementById('empty-search');
+
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      let totalVisibleItems = 0;
+
+      sections.forEach((section) => {
+        const secId = section.dataset.section;
+        const categoryMatches = activeCategory === 'all' || secId === activeCategory;
+
+        if (!categoryMatches) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        const items = section.querySelectorAll<HTMLElement>('[data-item]');
+        let sectionVisibleCount = 0;
+
+        items.forEach((item) => {
+          const text = item.dataset.search ?? '';
+          const matchesQuery = !query || text.includes(query);
+          item.classList.toggle('hidden', !matchesQuery);
+          if (matchesQuery) {
+            sectionVisibleCount += 1;
+            totalVisibleItems += 1;
+          }
+        });
+
+        section.classList.toggle('hidden', Boolean(query) && sectionVisibleCount === 0);
       });
+
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', !(query && totalVisibleItems === 0));
+      }
+
+      if (statusEl) {
+        if (query) {
+          statusEl.textContent = `Showing ${totalVisibleItems} matching ${totalVisibleItems === 1 ? 'item' : 'items'}`;
+        } else if (activeCategory === 'all') {
+          statusEl.textContent = 'Select a category below to focus, or browse all sections';
+        } else {
+          const activeBtn = document.querySelector<HTMLButtonElement>(
+            `[data-cat-btn="${activeCategory}"]`,
+          );
+          const label = activeBtn?.querySelector('span')?.textContent ?? '';
+          statusEl.textContent = `Viewing: ${label}`;
+        }
+      }
     }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.catBtn ?? 'all';
+        buttons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', String(isActive));
+          b.classList.toggle('bg-brand', isActive);
+          b.classList.toggle('text-white', isActive);
+          b.classList.toggle('shadow-xs', isActive);
+          b.classList.toggle('bg-white', !isActive);
+          b.classList.toggle('text-ink-muted', !isActive);
+          b.classList.toggle('ring-1', !isActive);
+          b.classList.toggle('ring-amber-200/90', !isActive);
+        });
+        applyFilters();
+        const container = document.getElementById('resources-container');
+        if (container && activeCategory !== 'all') {
+          container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
   </script>
 </BaseLayout>
