@@ -1,0 +1,443 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { withBase } from '../../utils/paths';
+import {
+  memoryPassages,
+  topBooks,
+  youtubeSermons,
+  topArticles,
+  topSermons,
+  courses,
+  classicResources,
+  accountabilityTools,
+  thingsToDoNow,
+  type HolinessResource,
+} from '../../data/pursuing-holiness';
+
+const navLinks = [
+  { href: '#primary-hub', label: 'Primary Hub' },
+  { href: '#scripture-memory', label: 'Scripture Memory' },
+  { href: '#books', label: 'Top 5 Books' },
+  { href: '#youtube-sermons', label: 'YouTube Sermons' },
+  { href: '#articles', label: 'Articles' },
+  { href: '#sermons', label: 'Sermons' },
+  { href: '#courses', label: 'Courses' },
+  { href: '#classics', label: 'Classics' },
+  { href: '#tools', label: 'Accountability Tools' },
+  { href: '#action-steps', label: 'Things to Do NOW' },
+];
+
+const resourceGroups: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  items: HolinessResource[];
+}[] = [
+  { id: 'books', eyebrow: 'Reading', title: 'Top 5 Books', items: topBooks },
+  { id: 'youtube-sermons', eyebrow: 'Watch', title: 'Top 5 YouTube Sermons', items: youtubeSermons },
+  { id: 'articles', eyebrow: 'Read', title: 'Top 5 Articles', items: topArticles },
+  { id: 'sermons', eyebrow: 'Listen', title: 'Top 5 Sermons', items: topSermons },
+  {
+    id: 'courses',
+    eyebrow: 'Structured Discipleship',
+    title: 'Top 5 Courses & Discipleship Programmes',
+    items: courses,
+  },
+  {
+    id: 'classics',
+    eyebrow: 'Further Reading',
+    title: 'Supplemental & Classic Resources',
+    items: classicResources,
+  },
+];
+---
+
+<BaseLayout
+  title="Pursuing Holiness and Honour"
+  description="Resources for men seeking freedom from slavery to pornography — Hope Christian Community Church."
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Member Resources"
+    title="Pursuing Holiness & Honour"
+    subtitle="Resources for men seeking freedom from slavery to pornography through the grace of Jesus Christ."
+  />
+
+  <!-- Sticky Jump Bar -->
+  <div class="sticky top-16 z-20 border-b border-amber-200/80 bg-cream/95 backdrop-blur-sm">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={withBase('/resources')}
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-terracotta"
+        >
+          &larr; Back to Recommended Resources
+        </a>
+        <nav aria-label="Page sections" class="flex gap-1.5 overflow-x-auto pb-0.5">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-muted ring-1 ring-amber-200/90 transition hover:bg-sand hover:text-brand-dark"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Pastoral Introduction -->
+    <section class="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
+      <div class="space-y-4 text-sm leading-relaxed text-ink sm:text-base">
+        <p>
+          As men called to follow Christ, we are commanded to flee sexual immorality (
+          <a
+            href="https://www.biblegateway.com/passage/?search=1+Thessalonians+4:3&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand underline decoration-sun underline-offset-2 hover:text-terracotta"
+          >
+            1 Thessalonians 4:3 &nearr;
+          </a>
+          ). True freedom requires mortifying the flesh (
+          <a
+            href="https://www.biblegateway.com/passage/?search=Romans+8:12-13&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand underline decoration-sun underline-offset-2 hover:text-terracotta"
+          >
+            Romans 8:12–13 &nearr;
+          </a>
+          ) and finding superior satisfaction in Jesus Christ.
+        </p>
+        <p class="text-ink-muted">
+          Passive resistance is not a strategy; you will not drift into holiness. Freedom from
+          pornography requires an intentional, aggressive pursuit of purity. While tools and
+          accountability partners are useful reinforcements, they are ultimately powerless if the
+          heart remains unchanged. The battle is not won by external mechanics, but by the internal
+          transformation that comes from saturating your mind with the Word of God and the supreme
+          desirability of Christ. You must out-feast the flesh on the glories of the Gospel.
+        </p>
+        <div class="rounded-2xl bg-sand p-4 text-sm text-ink ring-1 ring-amber-200/80">
+          <p class="font-semibold text-brand-dark">Don’t fight alone</p>
+          <p class="mt-1 text-ink-muted">
+            Christians are called to “bear one another’s burdens” (
+            <a
+              href="https://www.biblegateway.com/passage/?search=Galatians+6:1-2&version=ESVUK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+            >
+              Galatians 6:1–2 &nearr;
+            </a>
+            ). If you are serious about finding freedom, speak with the pastor or one of the elders,
+            and they will connect you with another brother in the church who is fighting the good
+            fight so that you are not alone in your struggle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Resource Hub -->
+    <section id="primary-hub" class="scroll-mt-36">
+      <div class="rounded-3xl bg-brand p-6 text-white shadow-sm sm:p-8">
+        <p class="text-xs font-bold tracking-wider text-sun uppercase">Start Here — Primary Resource Hub</p>
+        <h2 class="mt-2 font-serif text-2xl font-semibold text-white sm:text-3xl">
+          Desiring God: All Resources on Pornography
+        </h2>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/90 sm:text-base">
+          <strong class="text-sun">Pastor’s Endorsement:</strong> This is the most comprehensive and
+          helpful collection of Christian resources I know of on this subject. It contains articles,
+          podcasts, and sermons tackling the issue from theological, practical, and pastoral angles—an
+          indispensable library for any man serious about saturating his mind with the truth of God
+          to defeat the lies of lust.
+        </p>
+        <p class="mt-2 text-sm text-white/80">
+          I highly recommend checking this out before looking at any of the resources below.
+        </p>
+        <div class="mt-5">
+          <a
+            href="https://www.desiringgod.org/topics/pornography/all"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-brand-dark shadow-xs transition hover:bg-amber-300"
+          >
+            Open Desiring God Pornography Library &nearr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Passages to Memorise -->
+    <section id="scripture-memory" class="scroll-mt-36">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+            Sword of the Spirit
+          </p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Passages to Memorise</h2>
+        </div>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+          Choose 15 of {memoryPassages.length}
+        </span>
+      </div>
+
+      <div class="mb-6 rounded-2xl bg-sand/70 p-5 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/80">
+        <p class="font-semibold text-brand-dark">Why Scripture Memory?</p>
+        <p class="mt-1.5">
+          In the Armour of God, the only offensive weapon mentioned is the “Sword of the Spirit,
+          which is the word of God” (
+          <a
+            href="https://www.biblegateway.com/passage/?search=Ephesians+6:17&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+          >
+            Ephesians 6:17 &nearr;
+          </a>
+          ). When temptation strikes, you need a ready word from the Lord to strike down the lies of
+          the enemy, just like Christ in the desert. Memorising verses about the goodness, glory,
+          and future hope of God also utilises what Thomas Chalmers called “the expulsive power of a
+          new affection”—helping you out-treasure the fleeting pleasure of sin with the eternal
+          pleasure of Christ.
+        </p>
+        <p class="mt-2 font-medium text-brand-dark">
+          Below are 20 passages. Choose 15 to commit to memory over the coming months.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          memoryPassages.map((passage) => (
+            <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              <div class="flex items-center justify-between gap-2">
+                <a
+                  href={passage.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-serif text-lg font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {passage.reference}
+                </a>
+                <a
+                  href={passage.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full bg-brand-light px-2.5 py-1 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white"
+                >
+                  Read ESV &nearr;
+                </a>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted italic">
+                “{passage.text}”
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Resource Card Groups (Books, YouTube Sermons, Articles, Sermons, Courses, Classics) -->
+    {
+      resourceGroups.map((group) => (
+        <section id={group.id} class="scroll-mt-36">
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+            <div>
+              <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+                {group.eyebrow}
+              </p>
+              <h2 class="mt-1 text-3xl font-semibold text-brand-dark">{group.title}</h2>
+            </div>
+            <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+              {group.items.length} resources
+            </span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {group.items.map((item) => (
+              <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                {item.author && (
+                  <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                    {item.author}
+                  </p>
+                )}
+                <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                  >
+                    {item.title}
+                  </a>
+                </h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                  >
+                    {item.ctaLabel} &nearr;
+                  </a>
+                  {item.scripture && (
+                    <a
+                      href={item.scripture.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                    >
+                      {item.scripture.reference} &nearr;
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <!-- Top 3 Accountability Tools -->
+    <section id="tools" class="scroll-mt-36">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-amber-200/80 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+            Accountability Software
+          </p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Top 3 Tools</h2>
+        </div>
+      </div>
+
+      <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
+        <em>
+          Note: Technology cannot change a wicked heart, but helps us to “make no provision for the
+          flesh” (
+          <a
+            href="https://www.biblegateway.com/passage/?search=Romans+13:14&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+          >
+            Romans 13:14 &nearr;
+          </a>
+          ).
+        </em>{' '}
+        These technologies cost money, but if you are seriously struggling with this sin, they are
+        well worth it to help you transition to freedom.
+      </p>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          accountabilityTools.map((tool) => (
+            <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+              <h3 class="font-serif text-xl font-semibold text-brand-dark">
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                >
+                  {tool.name}
+                </a>
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                <strong class="text-brand-dark">Strength:</strong> {tool.strength}
+              </p>
+              <div class="mt-4 border-t border-amber-100 pt-3">
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                >
+                  Visit {tool.name} &nearr;
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <blockquote class="mt-8 rounded-2xl border-l-4 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
+        “How can a young man keep his way pure? By guarding it according to your word.”
+        <span class="mt-1 block font-sans text-xs font-bold not-italic">
+          —{' '}
+          <a
+            href="https://www.biblegateway.com/passage/?search=Psalm+119:9&version=ESVUK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+          >
+            Psalm 119:9 &nearr;
+          </a>
+        </span>
+      </blockquote>
+    </section>
+
+    <!-- Things to Do NOW -->
+    <section id="action-steps" class="scroll-mt-36">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-terracotta/30 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-wider text-terracotta uppercase">
+            Immediate Practical Steps
+          </p>
+          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Things to Do NOW</h2>
+        </div>
+      </div>
+
+      <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+        According to the Scriptures, we are to make no provision for the flesh (
+        <a
+          href="https://www.biblegateway.com/passage/?search=Romans%2013%3A11-14&version=ESVUK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+        >
+          Romans 13:11–14 &nearr;
+        </a>
+        ). That means taking major steps to increase the friction required to sin (for example,
+        don’t walk home past the bar if you are struggling with alcohol).
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          thingsToDoNow.map((step) => (
+            <article class="flex gap-4 rounded-2xl border-l-4 border-l-terracotta/70 bg-white p-5 shadow-xs ring-1 ring-amber-200/80">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">
+                {step.number}
+              </span>
+              <div>
+                <h3 class="font-serif text-base font-semibold text-brand-dark">{step.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-brand p-6 text-white shadow-xs">
+        <p class="text-sm leading-relaxed text-white/95 sm:text-base">
+          The road towards recovery includes using your <strong>“strong” moments</strong> to make it
+          easier to resist temptation in your <strong>weak moments</strong>—that’s what “making no
+          provision for sin” means.
+        </p>
+      </div>
+    </section>
+
+    <div class="border-t border-amber-200/80 pt-6">
+      <a
+        href={withBase('/resources')}
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-terracotta"
+      >
+        &larr; Back to HOPECCC Recommended Resources
+      </a>
+    </div>
+  </div>
+</BaseLayout>

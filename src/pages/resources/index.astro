@@ -1,6 +1,7 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { withBase } from '../../utils/paths';
 import {
   preachers,
   musicians,
@@ -18,7 +19,7 @@ import {
   falseTeacherWarnings,
   aiGuidelines,
   type ResourceItem,
-} from '../data/resources';
+} from '../../data/resources';
 
 const categories = [
   { id: 'all', label: 'All Resources', count: null },
@@ -652,12 +653,10 @@ function cardSearchText(item: ResourceItem) {
         </p>
         <div class="mt-5">
           <a
-            href="https://tinyurl.com/PursuingHolinessandHonor"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={withBase('/resources/pursuing-holiness-and-honour')}
             class="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
           >
-            Open “Pursuing Holiness &amp; Honor” Guide &nearr;
+            Open “Pursuing Holiness &amp; Honour” Guide &rarr;
           </a>
         </div>
       </div>
