@@ -41,6 +41,132 @@ export interface AiGuideline {
   description: string;
 }
 
+export interface ResourceCategoryMeta {
+  slug: string;
+  href: string;
+  eyebrow: string;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  countLabel: string;
+  icon:
+    | 'mic'
+    | 'music'
+    | 'book'
+    | 'sun'
+    | 'headphones'
+    | 'video'
+    | 'shield'
+    | 'compass'
+    | 'heart'
+    | 'alert';
+  accent?: 'default' | 'warning';
+}
+
+export const resourceCategories: ResourceCategoryMeta[] = [
+  {
+    slug: 'preachers',
+    href: '/resources/preachers',
+    eyebrow: 'Podcasts & YouTube',
+    title: 'Recommended Preachers',
+    shortTitle: 'Preachers',
+    summary: 'Faithful local Australian and international preachers to feed your soul through the week.',
+    countLabel: '13 preachers',
+    icon: 'mic',
+  },
+  {
+    slug: 'musicians',
+    href: '/resources/musicians',
+    eyebrow: 'Spotify & YouTube Music',
+    title: 'Recommended Musicians',
+    shortTitle: 'Musicians',
+    summary: 'Gospel-centred hymns, folk, indie, and kids music—plus a pastoral note on discerning lyrics.',
+    countLabel: '30 artists',
+    icon: 'music',
+  },
+  {
+    slug: 'books',
+    href: '/resources/books',
+    eyebrow: 'Reading List',
+    title: 'Recommended Books',
+    shortTitle: 'Books',
+    summary: 'Foundational Christian classics and practical reads on the gospel, prayer, holiness, and the church.',
+    countLabel: '27 books',
+    icon: 'book',
+  },
+  {
+    slug: 'devotionals',
+    href: '/resources/devotionals',
+    eyebrow: 'Daily & Weekly Habits',
+    title: 'Daily & Weekly Devotionals',
+    shortTitle: 'Devotionals',
+    summary: 'Bite-sized book devotionals, daily emails, reading plans, and prayer guides.',
+    countLabel: '14 devotionals',
+    icon: 'sun',
+  },
+  {
+    slug: 'sermons',
+    href: '/resources/sermons',
+    eyebrow: 'For the Car or Housework',
+    title: 'Recommended Sermons to Listen To',
+    shortTitle: 'Sermons',
+    summary: '16 standout sermons with direct YouTube links and key Scripture passages.',
+    countLabel: '16 sermons',
+    icon: 'headphones',
+  },
+  {
+    slug: 'theology-videos',
+    href: '/resources/theology-videos',
+    eyebrow: 'Watch & Learn',
+    title: 'Top 10 Theology Videos & Playlists',
+    shortTitle: 'Theology Videos',
+    summary: 'Curated YouTube series covering Reformed theology, cultural questions, Revelation, and worship.',
+    countLabel: '12 videos & series',
+    icon: 'video',
+  },
+  {
+    slug: 'apologists',
+    href: '/resources/apologists',
+    eyebrow: 'Defending & Trusting Scripture',
+    title: 'Apologists & Bible Reliability',
+    shortTitle: 'Apologists & Bible',
+    summary: 'Thoughtful defenders of the Christian faith and primers on Bible translations and trustworthiness.',
+    countLabel: '10 resources',
+    icon: 'shield',
+  },
+  {
+    slug: 'study-tools',
+    href: '/resources/study-tools',
+    eyebrow: 'Articles, Apps & Study Hubs',
+    title: 'Study Tools & Christian News',
+    shortTitle: 'Study Tools & News',
+    summary: 'Trusted online Christian newspapers, Bible study apps, catechisms, and Q&A podcasts.',
+    countLabel: '20 sites & tools',
+    icon: 'compass',
+  },
+  {
+    slug: 'pursuing-holiness-and-honour',
+    href: '/resources/pursuing-holiness-and-honour',
+    eyebrow: 'Grace & Freedom',
+    title: 'Finding Freedom from Pornography',
+    shortTitle: 'Freedom & Purity',
+    summary: 'Pastoral encouragement, 20 Scripture memory passages, books, sermons, accountability tools, and immediate steps.',
+    countLabel: 'Full guide',
+    icon: 'heart',
+  },
+  {
+    slug: 'warnings',
+    href: '/resources/warnings',
+    eyebrow: 'Biblical Discernment',
+    title: 'Warnings: False Teachers & AI Chatbots',
+    shortTitle: 'Warnings & AI',
+    summary: 'How to discern unbiblical movements and use AI chatbots wisely as a Christian.',
+    countLabel: '2 guides',
+    icon: 'alert',
+    accent: 'warning',
+  },
+];
+
 export const preachers: ResourceItem[] = [
   {
     title: 'John Piper',
