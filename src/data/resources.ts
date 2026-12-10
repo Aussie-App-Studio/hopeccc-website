@@ -506,11 +506,11 @@ export const apologists: ResourceItem[] = [
 export const books: ResourceItem[] = [
   {
     title: 'Pilgrim’s Progress',
-    subtitle: 'John Bunyan (modern English translation)',
+    subtitle: 'John Bunyan (read a modern English translation, the original uses ancient English from the medieval age)',
     url: 'https://www.google.com/search?q=Pilgrims+Progress+John+Bunyan&udm=28',
     ctaLabel: 'Find Book',
     description:
-      'Read a modern English translation (the original uses ancient English). An allegorical tale of the Christian life that brilliantly illustrates the trials, temptations, and joys Christians encounter on our journey toward heaven. It will equip you with a biblical framework to interpret the highs and lows in your life, as well as recognize common temptations of the enemy.',
+      'An allegorical tale of the Christian life. It brilliantly illustrates the trials, temptations, and joys Christians encounter on our journey toward heaven. It will equip you with a biblical framework to interpret the highs and the lows in your life, as well as recognize some of the most common temptations of the enemy.',
   },
   {
     title: 'What Is the Gospel?',
@@ -590,7 +590,7 @@ export const books: ResourceItem[] = [
     url: 'https://www.google.com/search?q=You+can+change+by+tim+chester&udm=28&sxsrf=APpeQntpsmCMxytC2xuz2PmotyseHVyfvg%3A1782185168303&shopmd=1',
     ctaLabel: 'Find Book',
     description:
-      'It\'s about heart change, not behavior change. Tim Chester seeks to help everyday Christians "connect the truth about God with our Monday-morning struggles." Laid out in workbook fashion for newer Christians struggling with sin and more mature Christians seeking victory over sin.',
+      'It\'s about heart change, not behavior change. That\'s the conviction of Tim Chester as he seeks to help everyday Christians "connect the truth about God with our Monday-morning struggles." This interactive book, laid out in workbook fashion, is for newer Christians struggling with sin and for more mature Christians who have plateaued in their faith as they seek to find victory over sin in their lives.',
   },
   {
     title: 'The Holiness of God',
@@ -598,7 +598,7 @@ export const books: ResourceItem[] = [
     url: 'https://www.google.com/search?q=The+Holiness+of+God+R.C.+Sproul&udm=28',
     ctaLabel: 'Find Book',
     description:
-      'An excellent book that explores the absolute purity and awe-inspiring majesty of God. Grasping His holiness will deeply humble you, cause the grace of the cross to shine even more brightly, and help you understand what it means to be made (and reborn) “in the image of God.”',
+      'An excellent book that explores the absolute purity and awe-inspiring majesty of God. Grasping His holiness will deeply humble you and cause the incredible grace of the cross to shine even more brightly in your life - and it will also help you to understand even more what it means to be made (and reborn) “in the image of God,” and to “be holy like your Heavenly Father is holy.”',
   },
   {
     title: 'Christian Beliefs: Twenty Basics Every Christian Should Know',
@@ -953,7 +953,7 @@ export const theologyVideos: ResourceItem[] = [
     url: 'https://www.youtube.com/@bibleproject/playlists',
     ctaLabel: 'Watch Playlists',
     description:
-      'This playlist explores recurring themes like "The Covenants," "Holiness," and "The Image of God" across the whole story of the Bible, helping you see the beautiful unity of the Scriptures. The Bible Project is generally safe and orthodox, but are known to have certain non-disqualifying weaknesses. Chat with your pastor so that he can equip you to get value from them “with your eyes wide open.”',
+      'This playlist explores recurring themes like "The Covenants," "Holiness," and "The Image of God" across the whole story of the Bible, helping you see the beautiful unity of the Scriptures. It is one of the easiest and most accessible theology resources in existence today. The Bible Project is generally safe and orthodox, but are known to have certain non-disqualifying weaknesses. Chat with your pastor so that he can equip you to get value from them “with your eyes wide open.”',
   },
   {
     title: 'Why do Our Services Look the Way that they do? (Regulative Principle of Worship)',
@@ -1050,7 +1050,7 @@ export const studyTools: ResourceItem[] = [
     url: 'https://reformedcompanion.com/',
     ctaLabel: 'Open Resource',
     description:
-      'A fantastic app that puts historic creeds, confessions, and catechisms (such as the Westminster Standards and the Three Forms of Unity) directly into your pocket. The Creeds, Confessions, and Catechisms are the most valuable things handed down to us from previous generations of Christians, and are generally very accessible and readable.',
+      'A fantastic app that puts historic creeds, confessions, and catechisms (such as the Westminster Standards and the Three Forms of Unity) directly into your pocket. It is an invaluable tool for studying the rich heritage of our faith on the go. If you have never engaged with these historic documents, you are abandoning the treasury of the church to history. The Creeds, Confessions, and Catechisms are the most valuable things handed down to us from the previous generations of Christians, and are generally very accessible and readable.',
   },
   {
     title: 'New City Catechism App',
@@ -1222,7 +1222,7 @@ export const recommendedSermons: SermonRecommendation[] = [
     url: 'https://www.youtube.com/watch?v=yzqTFNfeDnE',
     preacher: 'S.M. Lockridge',
     reason:
-      'A powerful meditation on the character and majesty of Christ, stirring your affections for the Lord and reminding you of the infinite worth and power of the King we serve. This link is a short extract from one of S.M. Lockridge’s sermons, and his delivery strongly stirs the heart.',
+      'This is a powerful meditation on the character and majesty of Christ. It is incredibly useful for stirring your affections for the Lord and reminding you of the infinite worth and power of the King we serve. This link is only to a short extract from one of S.M. Lockridge’s sermons, but it is a spectacular extract, and the beautiful African-American accent of Lockridge strongly stirs the heart.',
   },
   {
     number: 7,
@@ -1370,12 +1370,12 @@ export const falseTeacherWarnings: WarningItem[] = [
   {
     title: 'Corrupt and Unreliable Bible Translations',
     description:
-      'Not every book with "Bible" on the cover is a faithful translation. Be extremely wary of "translations" that are actually highly biased paraphrases, such as The Passion Translation or The Message. Always prioritise Bible translations committed to faithfully translating the original text into English (ESV, NIV, NASB, NLT, and CSB are highly recommended).',
+      'Not every book with "Bible" on the cover is a faithful translation. Be extremely wary of "translations" that are actually highly biased paraphrases, such as The Passion Translation or The Message. These often insert the personal theology of the author directly into the text, obscuring God\'s actual words. Always prioritise Bible translations which are committed to faithfully translating the original text into the English language (ESV, NIV, NASB, NLT, and CSB are highly recommended and are attempting to accurately and faithfully translate the Bible into English at various levels of reader competency).',
   },
   {
     title: 'The "Christian" Industry and Marketed Personalities',
     description:
-      'There are many individuals who brand themselves as Christians primarily as a marketing strategy to sell books, promote podcasts, or increase social media followers. While their content may sound positive, their primary goal is financial gain or personal fame rather than the glory of Christ. Not everything branded as “Christian” will be genuinely helpful for your faith, and much of it will lead you astray.',
+      'There are many individuals who brand themselves as Christians primarily as a marketing strategy to sell books, promote podcasts, or increase social media followers. While their content may sound positive, their primary goal is financial gain or personal fame rather than the glory of Christ. Discernment is required to distinguish between a faithful servant of the Gospel and a commercial "influencer" using the cross as a brand. Not everything branded as “Christian” will be genuinely helpful for your faith, and much of it will lead you astray.',
     scriptureLinks: [
       {
         label: '1 Timothy 6:5',
@@ -1386,7 +1386,7 @@ export const falseTeacherWarnings: WarningItem[] = [
   {
     title: 'Politicians',
     description:
-      'Christians must be very careful of politicians who claim to be Christians without evidencing a transformed and regenerate life. Our ultimate citizenship is in heaven, and we must never put our primary hope in earthly leaders to bring about "heaven on earth." Even (rare) genuine Christian leaders will fall short and fail us, just as King David did. Trust in the Lord, not in princes. Even genuine Christians can be mistaken when it comes to tax policy, foreign policy, or other policies.',
+      'Christians must be very careful of politicians who claim to be Christians without evidencing a transformed and regenerate life. Our ultimate citizenship is in heaven, and we must never put our primary hope in earthly leaders to bring about "heaven on earth." Even (rare) genuine Christian leaders will fall short and fail us, just as King David did. Trust in the Lord, not in princes. It must also be remembered that even genuine Christians can be mistaken when it comes to tax policy, foreign policy, or other policies.',
     scriptureLinks: [
       {
         label: 'Philippians 3:20',
@@ -1401,17 +1401,17 @@ export const falseTeacherWarnings: WarningItem[] = [
   {
     title: 'Roman Catholic and Eastern Orthodox Influencers',
     description:
-      'These voices can often be helpful allies on moral, social, and cultural issues because their worldviews are heavily shaped by the Bible, and some individuals within these movements may indeed be regenerate, saved believers. However, great caution is required because neither tradition recognises the Bible as sole infallible authority for faith and practice, and both have as a matter of official church position denied salvation by grace alone through faith alone through Christ alone.',
+      'These voices can often be helpful allies on moral, social, and cultural issues because their worldviews are heavily shaped by the Bible. Some individuals within these movements may indeed be regenerate, saved believers despite belonging to churches which deny essential truths of the gospel. However, great caution is required because neither tradition recognises the Bible as sole infallible authority for faith and practice, instead elevating human tradition and church hierarchy to the same level as the Word of God, and they have as a matter of official church position denied the gospel of salvation by grace alone through faith alone through Christ alone (as well as added many other practices and beliefs which are contrary to the clear teaching of the Scriptures).',
     subItems: [
       {
         title: 'The Roman Catholic Church',
         description:
-          'Officially denied the Gospel of Faith Alone at the Council of Trent in the 16th century, issuing anathemas specifically stating: "If any one saith, that by faith alone the sinner is justified... let him be anathema." Because the Scriptures clearly teach that we are justified by faith apart from works (Romans 3:28), Reformed believers consider this a formal denial of the Gospel, and under their official (unrescinded) position Reformed Christians are proclaimed “accursed.”',
+          'Officially denied the Gospel of Faith Alone at the Council of Trent in the 16th century. Trent issued several "anathemas" (basically formal curses claiming that a person is destined for Hell), specifically stating: "If any one saith, that by faith alone the sinner is justified... let him be anathema." Because the Scriptures clearly teach that we are justified by faith apart from works (Romans 3:28), Reformed believers consider this a formal denial of the Gospel, and it is worth noting that according to the official (and unrescinded) decision of the Catholic Church, they proclaim that reformed Christians such as ourselves are “accursed,” meaning that we are destined for Hell.',
       },
       {
         title: 'The Eastern Orthodox Church',
         description:
-          'They reject the biblical teaching that we are saved and made right with God by faith alone, teaching instead that salvation requires cooperation or "teamwork" between human effort and God\'s grace. Furthermore, at Nicaea 2 they formally anathematized anyone who refuses to physically honour religious icons (such as bowing to or kissing them), declaring Protestant believers like ourselves bound for Hell.',
+          'They reject the biblical teaching that we are saved and made right with God by faith alone. Instead, they believe salvation requires a cooperation or "teamwork" between human effort and God\'s grace. Because they make human works a necessary part of being saved, they depart from the Gospel of free grace found in the Bible. Furthermore, at a historic church council called Nicaea 2, they formally declared that anyone who refuses to physically honour religious paintings or statues (such as by bowing to or kissing icons) is anathematized. Because we reject this practice as being unbiblical, their official teaching declares that Protestant believers like ourselves are bound for Hell.',
       },
     ],
   },
@@ -1422,30 +1422,30 @@ export const aiGuidelines: AiGuideline[] = [
     number: 1,
     title: 'Set Your Theological Priors',
     description:
-      'Most AI models default to "cultural Christianity." Explicitly define your perspective with a prompt like: "I am a Reformed Evangelical Christian committed to the supremacy and truthfulness of the Bible for all of life. Answer my questions accordingly." (You can often save a version of this in your AI settings as a constant custom instruction.)',
+      'Most AI models default to "cultural Christianity". To get useful results, you should explicitly define your perspective. Use a prompt like: "I am a Reformed Evangelical Christian committed to the supremacy and truthfulness of the Bible for all of life. Answer my questions accordingly." This forces the AI to draw from trusted theological streams and writings rather than secular or “cultural Christianity” ones (a version of this can often be inputted in the settings as a “constant prompt” so that you don’t need to re-type it every time).',
   },
   {
     number: 2,
     title: 'Skill is not Truth',
     description:
-      'AI is designed to be belief-neutral and is often better at arguing than most humans. It can craft a highly persuasive, Scripture-backed argument for a wicked or untrue position if prompted. Never mistake verbal fluency for biblical authority—remember that the devil twisted Scripture when tempting both Eve and Jesus.',
+      'AI is designed to be belief-neutral and is often better at arguing than most humans. It can craft a highly persuasive, Scripture-backed argument for a wicked or untrue position if prompted. Never mistake verbal fluency for biblical authority, and always remember that the devil famously twisted Scripture when he tempted both Eve and Jesus.',
   },
   {
     number: 3,
     title: 'Beware the Echo Chamber',
     description:
-      'AI is designed to be an obedient assistant. If you ask it to justify a specific position—even a biblically unsound one—it will often comply with persuasive reasoning. Be wary of using it to confirm your own biases or "prove" a point you have already decided on.',
+      'AI is designed to be an obedient assistant. If you ask it to justify a specific position—even a biblically unsound one—it will often comply with sophisticated and persuasive reasoning. Be wary of using it to simply confirm your own biases or "prove" a point you have already decided on. AI can make you prideful and unteachable. Be careful that it is not used by the enemy to “freeze” you into unhelpful or untruthful beliefs.',
   },
   {
     number: 4,
     title: 'Beware of "Strategic Silence"',
     description:
-      'Because AI is mostly programmed by secular developers, it may omit the central point of a passage or avoid topics that conflict with modern secular values, sometimes framing biblical truths as harmful to human flourishing.',
+      'Because AI is mostly programmed by secular, sinful, and hyper-modernistic developers, it may omit the central point of a passage or avoid topics that conflict with modern secular values. It is often programmed to view certain biblical truths as harmful to human flourishing, because the programmers themselves are walking in the darkness rather than in the light.',
   },
   {
     number: 5,
     title: 'Exercise Constant Discernment',
     description:
-      'Treat AI like a fallible author or preacher. It can be a profitable tool, but you must remain "theologically awake," testing every output against the absolute standard of the Scriptures and against the wisdom of mature believers in your church.',
+      'Treat AI like a fallible author or preacher. It can be a profitable tool, but you must remain "theologically awake," testing every output against the absolute standard of the Scriptures, and (especially if you are a new believer), against the accumulated biblical wisdom of wise people from your church whom you trust as being mature believers.',
   },
 ];

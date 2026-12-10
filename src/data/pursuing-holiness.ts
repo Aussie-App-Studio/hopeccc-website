@@ -401,27 +401,27 @@ export const accountabilityTools: AccountabilityTool[] = [
 export const thingsToDoNow: ActionStep[] = [
   {
     number: 1,
-    title: 'Switch to a dumb phone for a season',
+    title: 'Switch to a dumb phone for a time',
     description:
-      'If you cannot control yourself, then when you are in your right mind and the fever of sinful desire is not on you, consider getting a dumb phone with no screen for a time. This will involve inconvenience—like a physical alarm clock and a GPS navigator for your car—but victory in this area is worth far more than the cost or inconvenience.',
+      'If you cannot control yourself, then when you are in your right mind and the fever of sinful desire is not on yourself, consider getting a dumb-phone with no screen for a time. This will involve inconvenience, and getting a physical alarm to wake you up, and a physical GPS navigator for your car, etc, but victory in this area is worth much more than the cost or inconvenience.',
   },
   {
     number: 2,
     title: 'Move (or remove) your home computer',
     description:
-      'When you are in your right mind, move your computer into the lounge room of your house—or, if you live alone, get rid of your computer until you are able to have one without sinning.',
+      'If you cannot control yourself, then when you are in your right mind and the fever of sinful desire is not on yourself, move your computer into the lounge room of your house, or, if you live alone, get rid of your computer until you are able to have one without sinning.',
   },
   {
     number: 3,
     title: 'Remove privacy at work',
     description:
-      'If you must use a computer at work and it results in sexual sin, ensure your screen faces the door of your office and that the door is always kept open—and if that is not possible, look for a new job.',
+      'If you must use a computer at work but that results in sexual sin, ensure that it is facing the door of your office and that the door is always kept open, and if that is not possible, get a new job.',
   },
   {
     number: 4,
     title: 'Permanently delete tempting accounts & apps',
     description:
-      'When you are in your right mind, permanently delete all of your pornography accounts and subscriptions—including OnlyFans, Pornhub, Reddit, Instagram, Facebook, or any other site that leads you into sexual sin.',
+      'If you cannot control yourself, then when you are in your right mind and the fever of sinful desire is not on yourself, permanently delete all of your pornography accounts/subscriptions, including OnlyFans and Pornhub and Reddit and Instagram and Facebook and any other site that leads you into sexual sin.',
   },
   {
     number: 5,

@@ -102,19 +102,22 @@ const slug = category.slug;
             <div class="mt-4 space-y-3 border-t border-amber-300/60 pt-4 text-sm leading-relaxed text-ink-muted">
               <p>
                 We encourage you to listen to all kinds of different Christian music, and there are
-                many wonderful musicians on the list below who we think are useful and “safe.”
-                However, we also want to offer a serious warning: you need to be a careful and
-                discerning listener. Not everyone labelled a “Christian musician” holds to sound
-                theology, and sadly, some live lives that show no evidence of genuine faith. Music
-                is incredibly powerful; it acts as a shortcut to the heart.
+                many wonderful musicians on the list below to help you do just that who we think are
+                useful and “safe.” However, we also want to offer a serious warning: you need to be
+                a careful and discerning listener. Not everyone labelled a "Christian musician"
+                holds to sound theology, and sadly, some live lives that show no evidence of genuine
+                faith. Music is incredibly powerful; it acts as a shortcut to the heart. If you are
+                regularly listening to music that shapes your beliefs, worldview, desires, and
+                theology in unbiblical ways, it will harm you rather than help you.
               </p>
               <p>
                 For example, take Hillsong Music. They have produced wonderful, God-glorifying songs
-                like “Cornerstone,” which beautifully places all our hope in Christ. Yet they have
-                also released songs like “What a Beautiful Name,” which contains the lyric,{' '}
+                like "Cornerstone," which beautifully places all our hope in Christ. Yet, they have
+                also released songs like "What a Beautiful Name," which contains the lyric,{' '}
                 <em>“You didn't want heaven without us / So Jesus, You brought heaven down.”</em>{' '}
-                While the melody is beautiful, this line subtly attacks God's self-sufficiency—a
-                contradiction to passages like{' '}
+                While the melody is beautiful, this line is unhelpful. It subtly attacks God's
+                self-sufficiency, implying He was lonely or incomplete without us—a contradiction to
+                passages like{' '}
                 <a
                   href="https://www.biblegateway.com/passage/?search=Ephesians+1:4-6&version=ESVUK"
                   target="_blank"
@@ -124,7 +127,12 @@ const slug = category.slug;
                   Ephesians 1:4–6 &nearr;
                 </a>
                 , which show God saves us purely out of His unmerited grace for His own glory, not
-                because He “needed” us.
+                because He "needed" us. When a song tells us that God couldn't bear heaven without
+                us, it flatters the human ego and subtly shifts the focus of the cross away from the
+                unbelievable mercy of God, making it about how special and desirable <em>we</em> are
+                instead. It is doubtful that Hillsong were intentionally meaning to teach a
+                man-centred theology in this song, but it is the unintended consequence of their
+                lyric.
               </p>
               <p class="font-medium text-brand-dark">
                 God wants you to enjoy the gift of music, but not blindly. He wants biblical truth to
@@ -233,8 +241,11 @@ const slug = category.slug;
       slug === 'books' && (
         <div class="space-y-6">
           <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
-            There are thousands of truly useful Christian books—this is a starter selection that we
-            are confident will be of great benefit to your walk with the Lord.
+            There are literally thousands of truly useful Christian books. The following list is
+            designed to recommend only a few of them to you. It is not meant to be exhaustive or
+            comprehensive, or even necessarily a list of the “best.” However, if you read some or
+            all of these books, we are confident that it will be for the great benefit to your walk
+            with the Lord.
           </p>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {books.map((item) => (
@@ -279,9 +290,12 @@ const slug = category.slug;
       slug === 'devotionals' && (
         <div class="space-y-12">
           <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
-            While nothing replaces direct Bible reading, bite-sized daily or weekly devotionals
-            provide helpful meditation and application to keep your heart warm toward Christ
-            throughout the week.
+            A devotional is a wonderful tool to help you consistently feed your soul on the truths
+            of God's Word. While nothing replaces direct Bible reading, these resources provide
+            helpful meditation and application to keep your heart warm toward Christ. Devotional
+            books/emails/podcasts are designed to be “bite sized” so that believers can engage with
+            the Scriptures every day. Many mature Christians have profitably read or listened to
+            various “daily devotion” resources many times over the course of their walk with Christ.
           </p>
 
           <div>
@@ -371,9 +385,9 @@ const slug = category.slug;
       slug === 'sermons' && (
         <div class="space-y-6">
           <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
-            Not an exhaustive list of all the good sermons in the world—instead, a great starter
-            list to help you build a habit of listening to biblical preaching while driving or doing
-            housework.
+            This is not an exhaustive list of all the good sermons in the world. It is instead
+            intended to “help you get started” in your journey of listening to sermons through the
+            week as you drive around in the car or do housework.
           </p>
           <div class="grid gap-5 md:grid-cols-2">
             {recommendedSermons.map((sermon) => (
@@ -484,10 +498,13 @@ const slug = category.slug;
               Recommended Apologists
             </h2>
             <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
-              While the apologists below are great at defending the faith, they do not all
-              necessarily hold to our church’s Reformed convictions in other areas—we highly
-              recommend their apologetic work while encouraging discernment in their broader
-              theology.
+              When it comes to apologetics (defending the Christian faith), we often look to people
+              who excel at tackling philosophical, historical, and cultural objections. It is worth
+              noting that while the apologists on this list are pretty great at defending the faith,
+              they do not all necessarily hold to our church's Reformed theological convictions in
+              other areas. We highly recommend their apologetic work, but encourage you to listen to
+              them with the understanding that we consider that some of their broader theology could
+              be more biblical.
             </p>
             <div class="grid gap-5 md:grid-cols-2">
               {apologists.map((item) => (
@@ -666,10 +683,10 @@ const slug = category.slug;
             </h2>
             <p class="mb-6 text-sm leading-relaxed text-ink-muted">
               The Bible provides clear and frequent warnings that false teachers will arise from
-              within the visible church to lead many astray. Discernment is not merely telling right
-              from wrong, but telling right from <em>almost</em> right. We must be like the Bereans,
-              who examined the Scriptures daily to see if what they were being told was actually
-              true (
+              within the visible church to lead many astray. Discernment is not merely the ability
+              to tell the difference between right and wrong, but the ability to tell the difference
+              between right and <em>almost</em> right. We must be like the Bereans, who examined the
+              Scriptures daily to see if what they were being told was actually true (
               <a
                 href="https://www.biblegateway.com/passage/?search=Acts+17:11&version=ESVUK"
                 target="_blank"
@@ -678,7 +695,8 @@ const slug = category.slug;
               >
                 Acts 17:11 &nearr;
               </a>
-              ).
+              ). Below are a few broad examples of modern movements and teachers that we consider to
+              be spiritually dangerous.
             </p>
 
             <div class="grid gap-5 md:grid-cols-2">
@@ -744,8 +762,8 @@ const slug = category.slug;
                   “Beloved, do not believe every spirit, but test the spirits to see whether they
                   are from God.”
                 </em>{' '}
-                If you are not sure about someone, ask a pastor or elder if they are biblical or
-                helpful.
+                If you are not sure about someone, it is worth asking a pastor or elder if they are
+                biblical or helpful.
               </p>
             </div>
           </div>
@@ -755,10 +773,12 @@ const slug = category.slug;
               A Warning on AI Chatbots
             </h2>
             <p class="mb-6 rounded-2xl bg-sand p-5 text-sm leading-relaxed text-ink ring-1 ring-amber-200/80">
-              AI is an amazing tool and can be used profitably by Christians when researching
-              biblical topics—but it is also dangerous and needs to be used carefully. Think of a
-              table-saw in a wood factory: it is a great tool used for many purposes, but it
-              regularly chops people’s fingers off, and it is not the right tool for every task.
+              AI is an amazing tool, and can and should be used profitably by Christians today when
+              they are researching biblical topics. However, it can also be a very dangerous tool,
+              and needs to be used carefully and appropriately. Think of a table-saw in a wood
+              factory. It is a great tool that is used for a lot of different purposes - but it is
+              also very dangerous (regularly chops people’s fingers off), and it is also not the
+              right tool for every task (sometimes you need a drill, or a sander, or even a chisel).
             </p>
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {aiGuidelines.map((item) => (
