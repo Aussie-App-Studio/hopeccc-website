@@ -45,6 +45,17 @@ for (const [path, mod] of Object.entries(musicianAvatarModules)) {
   if (filename) musicianAvatars[filename] = mod.default;
 }
 
+const preacherAvatarModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/preachers/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+const preacherAvatars: Record<string, ImageMetadata> = {};
+for (const [path, mod] of Object.entries(preacherAvatarModules)) {
+  const filename = path.split('/').pop()?.replace(/\.[^.]+$/, '');
+  if (filename) preacherAvatars[filename] = mod.default;
+}
+
 export function getStaticPaths() {
   return resourceCategories
     .filter((cat) => cat.slug !== 'pursuing-holiness-and-honour')
@@ -123,12 +134,59 @@ const sermonFilters = [
     {
       slug === 'preachers' && (
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {preachers.map((item) => (
-            <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-              <h2 class="font-serif text-xl font-semibold text-brand-dark">{item.title}</h2>
-              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-            </article>
-          ))}
+          {preachers.map((item) => {
+            const avatar = item.avatarSlug ? preacherAvatars[item.avatarSlug] : undefined;
+            return (
+              <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                <div class="flex items-center gap-3.5">
+                  {avatar && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
+                      aria-label={`Watch sermons by ${item.title}`}
+                    >
+                      <Image
+                        src={avatar}
+                        alt={`Portrait of ${item.title}`}
+                        width={112}
+                        height={112}
+                        class="h-14 w-14 object-cover object-top"
+                      />
+                    </a>
+                  )}
+                  <h2 class="font-serif text-xl font-semibold text-brand-dark">
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </h2>
+                </div>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                {item.url && (
+                  <div class="mt-4 border-t border-amber-100 pt-3">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                    >
+                      &#9654; {item.ctaLabel ?? 'Watch Sermons on YouTube'} &nearr;
+                    </a>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       )
     }

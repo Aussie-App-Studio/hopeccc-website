@@ -34,6 +34,7 @@ const searchIndex: SearchEntry[] = [
   ...preachers.map((i) => ({
     title: i.title,
     description: i.description,
+    url: i.url,
     category: 'Preachers',
     categoryHref: withBase('/resources/preachers'),
   })),

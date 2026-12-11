@@ -175,66 +175,105 @@ export const resourceCategories: ResourceCategoryMeta[] = [
 export const preachers: ResourceItem[] = [
   {
     title: 'John Piper',
+    url: 'https://www.youtube.com/results?search_query=john+piper+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'john-piper',
     description:
       'Known for his passionate preaching and the concept of "Christian Hedonism"—the biblical truth that God is most glorified in us when we are most satisfied in Him. He will deeply ignite your joy in the Lord.',
   },
   {
     title: 'R.C. Sproul',
+    url: 'https://www.youtube.com/results?search_query=r+c+sproul+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'rc-sproul',
     description:
       'A master teacher who had a unique gift for making deep theology accessible to everyday Christians.',
   },
   {
     title: 'Paul Washer',
+    url: 'https://www.youtube.com/results?search_query=paul+washer+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'paul-washer',
     description:
       'Known for his incredibly direct and urgent preaching. He powerfully exposes superficial "cultural Christianity" and calls believers to genuine repentance, holiness, and an awe of God\'s shocking grace.',
   },
   {
     title: 'John MacArthur',
+    url: 'https://www.youtube.com/results?search_query=john+macarthur+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'john-macarthur',
     description:
       'Has spent decades preaching verse-by-verse through the entire New Testament. If you want to go deep in particular passages of the Bible, his sermons are a great resource.',
   },
   {
     title: 'Tim Keller',
+    url: 'https://www.youtube.com/results?search_query=tim+keller+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'tim-keller',
     description:
       'Brilliant at connecting the timeless truths of the gospel to modern culture and the deep idols of the human heart. He did ministry in a highly educated and cosmopolitan church in New York, and is known as a very “intellectual” preacher.',
   },
   {
     title: 'Voddie Baucham',
+    url: 'https://www.youtube.com/results?search_query=voddie+baucham+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'voddie-baucham',
     description:
       'A bold and uncompromising biblical preacher. His “African-American” preaching style is highly engaging.',
   },
   {
     title: 'Alistair Begg',
+    url: 'https://www.youtube.com/results?search_query=alistair+begg+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'alistair-begg',
     description:
       'Combines a warm, pastoral Scottish charm with an unwavering commitment to biblical truth. His expository preaching and clarity of thought make passages “simple to understand.”',
   },
   {
     title: 'Adam Schoenmaker',
+    url: 'https://www.youtube.com/results?search_query=adam+schoenmaker+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'adam-schoenmaker',
     description:
       'A faithful local Australian preacher who excels at making big texts simple. Adam’s particular strength is his clarity, and it often feels like his sermons take a murky or difficult text and make it clear.',
   },
   {
     title: 'Ben Fien',
+    url: 'https://www.youtube.com/results?search_query=ben+fien+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'ben-fien',
     description:
       'Another faithful local Australian preacher who is committed to expository (explaining) preaching. His personal warmth and commitment to the Lord shine through brightly, and his sermons are particularly encouraging.',
   },
   {
     title: 'Murray Capill',
+    url: 'https://www.youtube.com/results?search_query=murray+capill+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'murray-capill',
     description:
       'A deeply experienced Australian pastor and professor of preaching. His sermons are wonderfully structured, practical, and focused on allowing the gospel to thoroughly transform the heart.',
   },
   {
     title: 'Gary Millar',
+    url: 'https://www.youtube.com/results?search_query=gary+millar+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'gary-millar',
     description:
       'The Principal of Queensland Theological Seminary, Gary Millar is deeply biblical and knowledgeable of the Scriptures. Also, he grew up in Ireland and has a voice that is remarkably easy on the ear.',
   },
   {
     title: 'Andrew Heard',
+    url: 'https://www.youtube.com/results?search_query=andrew+heard+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'andrew-heard',
     description:
       'Strong Biblical teaching combined with an unwavering zeal to see the God of the universe more glorified in Australia, both through the way that Christians live, and also in the conversion of more souls to become Christ glorifiers.',
   },
   {
     title: 'Don Carson',
+    url: 'https://www.youtube.com/results?search_query=don+carson+sermon',
+    ctaLabel: 'Watch Sermons on YouTube',
+    avatarSlug: 'don-carson',
     description:
       'One of the most brilliant biblical scholars of our generation. His sermons are deeply analytical and rich, unpacking the complex textures of Scripture with rigorous precision and deep reverence.',
   },
