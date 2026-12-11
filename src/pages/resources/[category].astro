@@ -56,6 +56,17 @@ for (const [path, mod] of Object.entries(preacherAvatarModules)) {
   if (filename) preacherAvatars[filename] = mod.default;
 }
 
+const apologistAvatarModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/apologists/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+const apologistAvatars: Record<string, ImageMetadata> = {};
+for (const [path, mod] of Object.entries(apologistAvatarModules)) {
+  const filename = path.split('/').pop()?.replace(/\.[^.]+$/, '');
+  if (filename) apologistAvatars[filename] = mod.default;
+}
+
 export function getStaticPaths() {
   return resourceCategories
     .filter((cat) => cat.slug !== 'pursuing-holiness-and-honour')
@@ -794,45 +805,67 @@ const sermonFilters = [
               be more biblical.
             </p>
             <div class="grid gap-5 md:grid-cols-2">
-              {apologists.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <h3 class="font-serif text-xl font-semibold text-brand-dark">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                    >
-                      {item.title}
-                    </a>
-                  </h3>
-                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                  <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
-                    {item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
-                      </a>
-                    )}
-                    {item.extraLinks?.map((link) => (
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
-                      >
-                        {link.label} &nearr;
-                      </a>
-                    ))}
-                  </div>
-                </article>
-              ))}
+              {apologists.map((item) => {
+                const avatar = item.avatarSlug ? apologistAvatars[item.avatarSlug] : undefined;
+                return (
+                  <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex items-center gap-3.5">
+                      {avatar && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
+                          aria-label={`Watch ${item.title} on YouTube`}
+                        >
+                          <Image
+                            src={avatar}
+                            alt={`Portrait of ${item.title}`}
+                            width={112}
+                            height={112}
+                            class="h-14 w-14 object-cover object-top"
+                          />
+                        </a>
+                      )}
+                      <h3 class="font-serif text-xl font-semibold text-brand-dark">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        >
+                          {item.title}
+                        </a>
+                      </h3>
+                    </div>
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
+                      {item.url && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        >
+                          &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                        </a>
+                      )}
+                      {item.extraLinks?.map((link) => (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                        >
+                          {link.label} &nearr;
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

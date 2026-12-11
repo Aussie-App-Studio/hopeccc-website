@@ -559,6 +559,7 @@ export const apologists: ResourceItem[] = [
     title: 'Wes Huff',
     url: 'https://www.youtube.com/results?search_query=Wes+Huff',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'wes-huff',
     description:
       'Excellent for understanding how we got the Bible and defending the reliability of the New Testament. He is probably the most famous apologist alive today, and has a plethora of appearances on many of the top podcasts. If you only want to engage with a single apologist, we highly recommend him to you.',
   },
@@ -566,6 +567,7 @@ export const apologists: ResourceItem[] = [
     title: 'John Lennox',
     url: 'https://www.youtube.com/results?search_query=John+Lennox',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'john-lennox',
     description:
       'A brilliant mathematician and scientist from Oxford University. His talks and debates are essential listening for defending the Christian faith against modern atheism and scientific objections.',
   },
@@ -573,6 +575,7 @@ export const apologists: ResourceItem[] = [
     title: 'Mike Winger',
     url: 'https://www.youtube.com/@MikeWinger',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'mike-winger',
     description:
       "The creator of the 'BibleThinker' ministry online. He provides incredibly thorough, long-form video teachings that tackle difficult biblical questions, cultural issues, and apologetics. He also has apologetics videos that are specifically tailored to various religions (Mormonism, Jehovah’s Witnesses, etc).",
   },
@@ -580,6 +583,7 @@ export const apologists: ResourceItem[] = [
     title: 'William Lane Craig',
     url: 'https://www.youtube.com/watch?v=Zr4_X-7hlmo',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'william-lane-craig',
     description:
       "One of the foremost Christian philosophers alive today. He is incredibly helpful for understanding the deep philosophical arguments for God's existence and the historical evidence for the resurrection of Jesus.",
   },
@@ -587,6 +591,7 @@ export const apologists: ResourceItem[] = [
     title: 'Greg Koukl',
     url: 'https://www.youtube.com/results?search_query=Greg+Koukl',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'greg-koukl',
     extraLinks: [{ label: 'Visit str.org', url: 'https://www.str.org/' }],
     description:
       "The founder of 'Stand to Reason'. He is masterful at teaching everyday Christians how to have gracious, thoughtful, and persuasive conversations with non-believers without getting overly emotional or defensive. His website (str.org) has a ton of useful articles on apologetics as well.",
@@ -595,6 +600,7 @@ export const apologists: ResourceItem[] = [
     title: 'Gavin Ortlund (Truth Unites)',
     url: 'https://www.youtube.com/@TruthUnites',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'gavin-ortlund',
     description:
       'He runs an excellent YouTube channel focusing on church history and defending Protestantism (especially against Roman Catholicism and Eastern Orthodoxy). He also literally wrote the book on "theological triage"—helping Christians discern the difference between core gospel essentials, important secondary issues, and minor disagreements.',
   },
@@ -602,6 +608,7 @@ export const apologists: ResourceItem[] = [
     title: 'Glen Scrivener (Speak Life)',
     url: 'https://www.youtube.com/@SpeakLifeMedia',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'glen-scrivener',
     description:
       'An Aussie evangelist and apologist who is brilliant at showing how the good things of the "secular" West are actually deeply rooted in Christianity. His book and video series The Air We Breathe is an outstanding resource for showing non-believers that the things they value most (like human rights and equality) are actually gifts from Christianity. Glen regularly makes YouTube videos responding to cultural issues of our time with the goal of defending the reasonableness and desirability of Christianity.',
   },
