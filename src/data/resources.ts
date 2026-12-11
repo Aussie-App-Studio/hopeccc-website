@@ -14,6 +14,7 @@ export interface ResourceItem {
   tags?: string[];
   startHere?: boolean;
   coverSlug?: string;
+  avatarSlug?: string;
 }
 
 export interface SermonRecommendation {
@@ -244,6 +245,7 @@ export const musicians: ResourceItem[] = [
     title: 'Getty Music',
     url: 'https://www.youtube.com/@KeithAndKristynGetty',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'getty-music',
     tags: ['hymns'],
     description:
       'Modern hymn writers who excel at combining deep theological truths with beautiful, singable Irish melodies. Their music is perfect for grounding your heart in the truths of the gospel.',
@@ -252,6 +254,7 @@ export const musicians: ResourceItem[] = [
     title: 'Vertical Worship',
     url: 'https://www.youtube.com/@VerticalWorship',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'vertical-worship',
     tags: ['upbeat'],
     description:
       'Their songs are deeply orthodox and biblically sound, focusing heavily on God\'s sovereignty, human dependence, and the work of Christ. They offer excellent, truth-filled lyrics set to contemporary music styles.',
@@ -260,6 +263,7 @@ export const musicians: ResourceItem[] = [
     title: 'Rend Collective',
     url: 'https://www.youtube.com/@RendCollective',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'rend-collective',
     tags: ['upbeat'],
     description:
       'Hailing from Northern Ireland, they bring a massive amount of foot-stomping joy and celebration to their music. Their folk-worship style is a brilliant reminder that the Christian life, while serious, is also meant to be deeply joyful and exuberant.',
@@ -268,6 +272,7 @@ export const musicians: ResourceItem[] = [
     title: 'Citizens',
     url: 'https://www.youtube.com/channel/UCgYk2jP5phXc_sAEYAMQa6g',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'citizens',
     tags: ['upbeat', 'hymns'],
     description:
       'If you prefer more upbeat, energetic music, Citizens takes rich theological truths and classic hymns and sets them to lively, driving indie-rock. They are perfect for turning up loud in the car and rejoicing in the Saviour.',
@@ -276,6 +281,7 @@ export const musicians: ResourceItem[] = [
     title: "King's Kaleidoscope",
     url: 'https://www.youtube.com/@KingsKaleidoscope',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'kings-kaleidoscope',
     tags: ['upbeat', 'hymns'],
     description:
       'Known for their vibrant, high-energy arrangements using a massive array of instruments (including brass and strings). Their reimagining of classic hymns feels like a massive, energetic celebration of the gospel.',
@@ -284,6 +290,7 @@ export const musicians: ResourceItem[] = [
     title: 'CityAlight',
     url: 'https://www.youtube.com/@CityAlight',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'cityalight',
     tags: ['hymns', 'australian'],
     description:
       'Based right here in Sydney, they write modern hymns with incredibly deep theology and simple, singable melodies. Their music is joyful, congregational, and perfect for letting the truths of Scripture dwell richly in your heart throughout the week.',
@@ -292,6 +299,7 @@ export const musicians: ResourceItem[] = [
     title: 'Emu Music',
     url: 'https://www.youtube.com/@EmuMusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'emu-music',
     tags: ['australian', 'upbeat'],
     description:
       'Another fantastic Australian group based out of Sydney! They write incredibly joyful, energetic, and theologically rigorous songs that are designed to make you sing out loud with a smile on your face.',
@@ -300,6 +308,7 @@ export const musicians: ResourceItem[] = [
     title: 'Colin Buchanan',
     url: 'https://www.youtube.com/@colinbuchananmusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'colin-buchanan',
     tags: ['australian', 'kids'],
     description:
       'While well-known in Australia for his children\'s music, his albums for adults are profoundly rich and deeply biblical. His music is pure joy, filled with gospel truth, and fantastic for believers of all ages to sing along to with a smile on their faces. If you are a parent, you should definitely check out his kids music.',
@@ -308,6 +317,7 @@ export const musicians: ResourceItem[] = [
     title: 'Cedarmont Kids',
     url: 'https://www.youtube.com/@cedarmontkids/videos',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'cedarmont-kids',
     tags: ['kids'],
     description:
       'Sung by kids for kids, their music is designed to teach and shape young hearts to delight in the Lord. If you are a parent or grandparent to kids under the age of 10, this music is spectacular.',
@@ -316,6 +326,7 @@ export const musicians: ResourceItem[] = [
     title: 'Sovereign Grace Music',
     url: 'https://www.youtube.com/@SovereignGraceMusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'sovereign-grace-music',
     tags: ['hymns'],
     description:
       'Their songs are thoroughly gospel-centred and designed to draw your focus constantly back to the cross of Christ. They strike a wonderful balance between reverence and immense joy, making them excellent for preparing your heart for Sunday worship.',
@@ -324,6 +335,7 @@ export const musicians: ResourceItem[] = [
     title: 'Matt Boswell & Matt Papa',
     url: 'https://www.youtube.com/watch?v=KYGhnbXtqbU&list=PL0ONU3wVC9D2t3rL7jSLyVbhNSE8GAPRR&index=3',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'matt-boswell-matt-papa',
     tags: ['hymns'],
     description:
       'These modern hymn writers craft songs that feel both timeless and fresh. Their music is saturated with biblical truth and will help you sing about the majesty of God with a great sense of triumphant joy.',
@@ -332,6 +344,7 @@ export const musicians: ResourceItem[] = [
     title: 'Shai Linne',
     url: 'https://www.youtube.com/channel/UC2nhpzxan_LZWRAJ9KSjbNw',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'shai-linne',
     tags: ['hip-hop'],
     description:
       'If you enjoy hip-hop, Shai Linne is known for "lyrical theology." He packs complex biblical doctrines and gospel truths into upbeat, driving tracks, proving that deep theology can be highly energetic.',
@@ -340,6 +353,7 @@ export const musicians: ResourceItem[] = [
     title: 'Shane & Shane',
     url: 'https://www.youtube.com/channel/UCpv_jtNqFLtkq9KI6hrtGng',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'shane-and-shane',
     tags: ['acoustic', 'hymns'],
     description:
       'Excellent musicians who often take the Psalms and classic hymns and set them to modern, acoustic-driven music. Their "Worship Initiative" albums are a fantastic, uplifting way to fill your home with Scripture.',
@@ -348,6 +362,7 @@ export const musicians: ResourceItem[] = [
     title: 'The Gray Havens',
     url: 'https://www.youtube.com/@grayhavensmusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'the-gray-havens',
     tags: ['upbeat', 'acoustic'],
     description:
       'A husband-and-wife duo who write incredibly joyful, narrative-driven folk-pop. Heavily inspired by the writings of C.S. Lewis and J.R.R. Tolkien, their music captures the wonder, excitement, and deep joy of the Christian story.',
@@ -356,6 +371,7 @@ export const musicians: ResourceItem[] = [
     title: 'Indelible Grace Music',
     url: 'https://www.youtube.com/channel/UCeMkJKTWDuVTLUb4h5Mir0Q',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'indelible-grace-music',
     tags: ['hymns', 'acoustic'],
     description:
       'They take rich, historical hymns from centuries past—often with lyrics written by the Puritans—and pair them with new, accessible melodies. It is a wonderful way to connect with the faith of Christians who have gone before us.',
@@ -364,6 +380,7 @@ export const musicians: ResourceItem[] = [
     title: 'Norton Hall Band',
     url: 'https://www.youtube.com/watch?v=w3gsNKpPxLU&list=OLAK5uy_kHHCrQmzgd0VdLMhgl6573JZC84moWYxE',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'norton-hall-band',
     tags: ['hymns'],
     description:
       'Coming out of a Reformed theological seminary, this band specialises in recording classic hymns with modern band arrangements without losing the reverence and weight of the original lyrics.',
@@ -372,6 +389,7 @@ export const musicians: ResourceItem[] = [
     title: 'Andrew Peterson',
     url: 'https://www.youtube.com/@AndrewPetersonMusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'andrew-peterson',
     tags: ['acoustic'],
     description:
       'A masterful singer-songwriter who beautifully captures the longing, sorrow, and ultimate hope of the Christian journey. His music is deeply reflective and perfect for quiet moments of contemplation.',
@@ -380,6 +398,7 @@ export const musicians: ResourceItem[] = [
     title: 'Caroline Cobb',
     url: 'https://www.youtube.com/@carolinecobb',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'caroline-cobb',
     tags: ['acoustic'],
     description:
       'She writes songs that tell the grand story of the Bible, from Genesis to Revelation. Listening to her albums is like taking a musical journey through the narrative of Scripture.',
@@ -388,6 +407,7 @@ export const musicians: ResourceItem[] = [
     title: 'Fernando Ortega',
     url: 'https://www.youtube.com/channel/UCYAvnGxkVV0Gkqidc2IhHGA',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'fernando-ortega',
     tags: ['acoustic', 'hymns'],
     description:
       'Known for his gentle, acoustic, and piano-driven arrangements of classic hymns and original songs. His music is incredibly peaceful and provides a wonderful backdrop for your personal prayer and Bible reading.',
@@ -399,6 +419,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'The Sing Team',
     url: 'https://www.youtube.com/@thesingteam1599',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'the-sing-team',
     tags: ['upbeat', 'hymns'],
     description:
       'This band brings a massive, Motown-inspired, choir-led energy to classic hymns and modern worship songs. Listening to their music feels like being at a giant, exuberant family party celebrating the gospel.',
@@ -407,6 +428,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Sojourn Music',
     url: 'https://www.youtube.com/channel/UCF2ChQ66L0BSPalEQTZUq6Q',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'sojourn-music',
     tags: ['upbeat', 'hymns'],
     description:
       'Originating from a church in Louisville, this group takes rich, historical hymn lyrics and pairs them with upbeat, joyful indie-rock and folk melodies. It is a fantastic way to enjoy foot-stomping music with deep biblical truths.',
@@ -415,6 +437,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Stuart Townend',
     url: 'https://www.youtube.com/@stuarttownend',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'stuart-townend',
     tags: ['hymns', 'acoustic'],
     description:
       'A giant in the modern hymn movement, his albums offer profound biblical depth focusing heavily on the grace of God. His music features a wonderful, joyful Celtic and folk sound that makes deep truths incredibly singable.',
@@ -423,6 +446,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Beautiful Eulogy',
     url: 'https://www.youtube.com/channel/UClpkXVIJyqXmUJXnFml5SKw',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'beautiful-eulogy',
     tags: ['hip-hop'],
     description:
       'This group offers incredibly rich, biblical teaching wrapped in experimental hip-hop and spoken word. Their lyrics are brilliantly crafted to explain deep Christian truths with great, worshipful passion.',
@@ -431,6 +455,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Sandra McCracken',
     url: 'https://www.youtube.com/@sandramccracken',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'sandra-mccracken',
     tags: ['acoustic'],
     description:
       'A prolific songwriter whose solo work leans into bright indie-folk. She does an exceptional job of setting the Psalms to music, making her albums perfect for daily encouragement and finding comfort in Scripture.',
@@ -439,6 +464,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Ghost Ship',
     url: 'https://www.youtube.com/@GhostShipMusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'ghost-ship',
     tags: ['upbeat'],
     description:
       'Playing a very joyful, driving style of indie folk-rock, their songs focus heavily on the grace of God, our adoption into His family, and the joy of salvation. It is perfect, upbeat music for weekday listening.',
@@ -447,6 +473,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Austin Stone Worship',
     url: 'https://www.youtube.com/@AustinStoneWorship',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'austin-stone-worship',
     tags: ['upbeat'],
     description:
       'Coming out of a gospel-centred church in Texas, their music is energetic, loud, and incredibly joyful. They write fantastic, triumphant anthems that focus clearly on the finished work of Jesus.',
@@ -455,6 +482,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Trip Lee',
     url: 'https://www.youtube.com/@triplee_116',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'trip-lee',
     tags: ['hip-hop'],
     description:
       "For fans of hip-hop, this artist offers high-energy, exceptionally joyful tracks loaded with biblical truth. His music provides fantastic encouragement for the Christian walk and is driven by a deep love for God's Word.",
@@ -463,6 +491,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Ellie Holcomb',
     url: 'https://www.youtube.com/@ellieholcombmusic',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'ellie-holcomb',
     tags: ['acoustic'],
     description:
       'With a bright, acoustic, and incredibly joyful sound, her music focuses heavily on simply singing the text of Scripture and the promises of God. Her albums are a wonderfully uplifting way to meditate on the Bible throughout the week.',
@@ -471,6 +500,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Rivers & Robots',
     url: 'https://www.youtube.com/@riversandrobots',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'rivers-and-robots',
     tags: ['upbeat'],
     description:
       'An indie-pop worship band from the UK. Their music is highly creative, very upbeat, and strictly tethered to biblical truths. It provides a joyful, synth-driven indie sound that is deeply grounded in the Christian faith.',
@@ -479,6 +509,7 @@ export const expandedMusicians: ResourceItem[] = [
     title: 'Hymns of Grace',
     url: 'https://www.youtube.com/@hymnsofgrace',
     ctaLabel: 'Listen on YouTube',
+    avatarSlug: 'hymns-of-grace',
     tags: ['hymns'],
     description: '',
   },

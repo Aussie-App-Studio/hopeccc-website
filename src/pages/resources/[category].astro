@@ -34,6 +34,17 @@ for (const [path, mod] of Object.entries(bookCoverModules)) {
   if (filename) bookCovers[filename] = mod.default;
 }
 
+const musicianAvatarModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/musicians/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+const musicianAvatars: Record<string, ImageMetadata> = {};
+for (const [path, mod] of Object.entries(musicianAvatarModules)) {
+  const filename = path.split('/').pop()?.replace(/\.[^.]+$/, '');
+  if (filename) musicianAvatars[filename] = mod.default;
+}
+
 export function getStaticPaths() {
   return resourceCategories
     .filter((cat) => cat.slug !== 'pursuing-holiness-and-honour')
@@ -208,37 +219,61 @@ const sermonFilters = [
           </div>
 
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="musicians-core-grid">
-            {musicians.map((item) => (
-              <article
-                data-filter-item
-                data-tags={`core all ${(item.tags ?? []).join(' ')}`}
-                class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <h2 class="font-serif text-lg font-semibold text-brand-dark">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                  >
-                    {item.title}
-                  </a>
-                </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-                {item.url && (
-                  <div class="mt-4 border-t border-amber-100 pt-3">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                    >
-                      {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
-                    </a>
+            {musicians.map((item) => {
+              const avatar = item.avatarSlug ? musicianAvatars[item.avatarSlug] : undefined;
+              return (
+                <article
+                  data-filter-item
+                  data-tags={`core all ${(item.tags ?? []).join(' ')}`}
+                  class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <div class="flex items-center gap-3.5">
+                    {avatar && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
+                        aria-label={`Listen to ${item.title}`}
+                      >
+                        <Image
+                          src={avatar}
+                          alt={`${item.title} artist portrait`}
+                          width={112}
+                          height={112}
+                          class="h-14 w-14 object-cover"
+                        />
+                      </a>
+                    )}
+                    <h2 class="font-serif text-lg font-semibold text-brand-dark">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      >
+                        {item.title}
+                      </a>
+                    </h2>
                   </div>
-                )}
-              </article>
-            ))}
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {item.description}
+                  </p>
+                  {item.url && (
+                    <div class="mt-4 border-t border-amber-100 pt-3">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                      >
+                        {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
+                      </a>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
 
           <details
@@ -272,42 +307,64 @@ const sermonFilters = [
             </summary>
 
             <div class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-              {expandedMusicians.map((item) => (
-                <article
-                  data-filter-item
-                  data-expanded-item
-                  data-tags={`all ${(item.tags ?? []).join(' ')}`}
-                  class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <h3 class="font-serif text-lg font-semibold text-brand-dark">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                    >
-                      {item.title}
-                    </a>
-                  </h3>
-                  {item.description && (
-                    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                  )}
-                  {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
-                      </a>
+              {expandedMusicians.map((item) => {
+                const avatar = item.avatarSlug ? musicianAvatars[item.avatarSlug] : undefined;
+                return (
+                  <article
+                    data-filter-item
+                    data-expanded-item
+                    data-tags={`all ${(item.tags ?? []).join(' ')}`}
+                    class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div class="flex items-center gap-3.5">
+                      {avatar && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
+                          aria-label={`Listen to ${item.title}`}
+                        >
+                          <Image
+                            src={avatar}
+                            alt={`${item.title} artist portrait`}
+                            width={112}
+                            height={112}
+                            class="h-14 w-14 object-cover"
+                          />
+                        </a>
+                      )}
+                      <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        >
+                          {item.title}
+                        </a>
+                      </h3>
                     </div>
-                  )}
-                </article>
-              ))}
+                    {item.description && (
+                      <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                    )}
+                    {item.url && (
+                      <div class="mt-4 border-t border-amber-100 pt-3">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        >
+                          {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
+                        </a>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </details>
         </div>
