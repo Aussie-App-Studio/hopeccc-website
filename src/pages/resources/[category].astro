@@ -67,6 +67,17 @@ for (const [path, mod] of Object.entries(apologistAvatarModules)) {
   if (filename) apologistAvatars[filename] = mod.default;
 }
 
+const toolLogoModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/tools/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+const toolLogos: Record<string, ImageMetadata> = {};
+for (const [path, mod] of Object.entries(toolLogoModules)) {
+  const filename = path.split('/').pop()?.replace(/\.[^.]+$/, '');
+  if (filename) toolLogos[filename] = mod.default;
+}
+
 export function getStaticPaths() {
   return resourceCategories
     .filter((cat) => cat.slug !== 'pursuing-holiness-and-honour')
@@ -918,38 +929,64 @@ const sermonFilters = [
               Recommended Online Christian Newspapers
             </h2>
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {newspapers.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                  {item.subtitle && (
-                    <p class="text-xs font-bold tracking-wide text-accent-dark">{item.subtitle}</p>
-                  )}
-                  <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                    >
-                      {item.title}
-                    </a>
-                  </h3>
-                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                  {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        Visit Website &nearr;
-                      </a>
+              {newspapers.map((item) => {
+                const logo = item.avatarSlug ? toolLogos[item.avatarSlug] : undefined;
+                return (
+                  <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex items-center gap-3.5">
+                      {logo && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream ring-1 ring-amber-200/90 transition hover:ring-brand"
+                          aria-label={`Visit ${item.title}`}
+                        >
+                          <Image
+                            src={logo}
+                            alt={`${item.title} logo`}
+                            width={96}
+                            height={96}
+                            class="h-full w-full object-cover"
+                          />
+                        </a>
+                      )}
+                      <div class="min-w-0">
+                        {item.subtitle && (
+                          <p class="text-xs font-bold tracking-wide text-accent-dark">
+                            {item.subtitle}
+                          </p>
+                        )}
+                        <h3 class="mt-0.5 font-serif text-lg font-semibold text-brand-dark">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                          >
+                            {item.title}
+                          </a>
+                        </h3>
+                      </div>
                     </div>
-                  )}
-                </article>
-              ))}
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
+                    {item.url && (
+                      <div class="mt-4 border-t border-amber-100 pt-3">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        >
+                          Visit Website &nearr;
+                        </a>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
 
@@ -958,35 +995,57 @@ const sermonFilters = [
               Recommended Study Apps, Channels &amp; Tools
             </h2>
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {studyTools.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <h3 class="font-serif text-lg font-semibold text-brand-dark">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                    >
-                      {item.title}
-                    </a>
-                  </h3>
-                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                  {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        {item.ctaLabel ?? 'Open Resource'} &nearr;
-                      </a>
+              {studyTools.map((item) => {
+                const logo = item.avatarSlug ? toolLogos[item.avatarSlug] : undefined;
+                return (
+                  <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex items-center gap-3.5">
+                      {logo && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream ring-1 ring-amber-200/90 transition hover:ring-brand"
+                          aria-label={`Open ${item.title}`}
+                        >
+                          <Image
+                            src={logo}
+                            alt={`${item.title} logo`}
+                            width={96}
+                            height={96}
+                            class="h-full w-full object-cover"
+                          />
+                        </a>
+                      )}
+                      <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        >
+                          {item.title}
+                        </a>
+                      </h3>
                     </div>
-                  )}
-                </article>
-              ))}
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
+                    {item.url && (
+                      <div class="mt-4 border-t border-amber-100 pt-3">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        >
+                          {item.ctaLabel ?? 'Open Resource'} &nearr;
+                        </a>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>

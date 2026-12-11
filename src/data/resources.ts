@@ -1155,6 +1155,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: 'desiringgod.org',
     url: 'https://www.desiringgod.org/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'desiring-god',
     description:
       "Founded by John Piper, this site is packed with thousands of free articles, sermons, and podcasts (and every book that John Piper has written available for free). It is entirely focused on helping you find deep, lasting joy in God through all of life's circumstances.",
   },
@@ -1163,6 +1164,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: 'learn.ligonier.org',
     url: 'https://learn.ligonier.org/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'ligonier-ministries',
     description:
       'This is an absolute goldmine for trustworthy, Reformed theology. It provides accessible articles, video series, and devotionals to help you deeply understand the character and holiness of God.',
   },
@@ -1171,6 +1173,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: 'thegospelcoalition.org',
     url: 'https://www.thegospelcoalition.org/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'the-gospel-coalition',
     description:
       'A vast network of Reformed churches and pastors that provides excellent articles on how the gospel intersects with everyday life, current events, and modern culture. It is a great place to find biblical perspectives on contemporary issues.',
   },
@@ -1179,6 +1182,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: '9marks.org',
     url: 'https://www.9marks.org/about/',
     ctaLabel: 'Visit Website',
+    avatarSlug: '9marks',
     description:
       'This ministry is dedicated to helping Christians understand what makes a healthy, biblical local church. It is an invaluable resource for learning about why things like church membership, leadership, and discipline matter.',
   },
@@ -1187,6 +1191,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: 'challies.com',
     url: 'https://www.challies.com/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'challies',
     description:
       "Tim Challies' blog. He is a Reformed pastor from Canada who posts excellent daily articles, book reviews, and a daily roundup of (in his opinion) the best Christian links on the internet.",
   },
@@ -1195,6 +1200,7 @@ export const newspapers: ResourceItem[] = [
     subtitle: 'crossway.org/articles',
     url: 'https://www.crossway.org/articles/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'crossway',
     description:
       'The publisher of the ESV Bible regularly posts fantastic, thoroughly biblical articles and devotions from trusted Reformed authors.',
   },
@@ -1205,6 +1211,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Bible Project (YouTube and Website)',
     url: 'https://bibleproject.com/',
     ctaLabel: 'Open Resource',
+    avatarSlug: 'bible-project',
     description:
       'Brilliant, highly visual summaries of every book of the Bible and major biblical themes. It helps you see the overarching narrative of Scripture and how the whole Bible points to Jesus. Again — speak with your pastor about how to use this resource wisely.',
   },
@@ -1212,6 +1219,7 @@ export const studyTools: ResourceItem[] = [
     title: 'BibleHub.com',
     url: 'https://biblehub.com/',
     ctaLabel: 'Open Resource',
+    avatarSlug: 'biblehub',
     description:
       'An incredibly helpful, free online tool that lets you compare dozens of different Bible translations, read trusted historical commentaries, and easily look up the original Greek and Hebrew meanings of words as a layperson.',
   },
@@ -1219,6 +1227,7 @@ export const studyTools: ResourceItem[] = [
     title: 'The Reformed Companion App',
     url: 'https://reformedcompanion.com/',
     ctaLabel: 'Open Resource',
+    avatarSlug: 'reformed-companion',
     description:
       'A fantastic app that puts historic creeds, confessions, and catechisms (such as the Westminster Standards and the Three Forms of Unity) directly into your pocket. It is an invaluable tool for studying the rich heritage of our faith on the go. If you have never engaged with these historic documents, you are abandoning the treasury of the church to history. The Creeds, Confessions, and Catechisms are the most valuable things handed down to us from the previous generations of Christians, and are generally very accessible and readable.',
   },
@@ -1226,6 +1235,7 @@ export const studyTools: ResourceItem[] = [
     title: 'New City Catechism App',
     url: 'https://newcitycatechism.com/mobile-apps/',
     ctaLabel: 'Open Resource',
+    avatarSlug: 'new-city-catechism',
     description:
       'A modern-day resource designed to help children and adults alike learn the core doctrines of the Christian faith through 52 questions and answers. The app includes songs for children, Scripture readings, and short devotionals for every question.',
   },
@@ -1233,6 +1243,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Look at the Book',
     url: 'https://www.youtube.com/results?search_query=Look+at+the+Book',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'look-at-the-book',
     description:
       'Many short video series where John Piper puts a Bible passage on the screen and marks it up with a digital pen, showing you exactly how to study the Bible and draw out its profound meaning for yourself. He has gone through many of the books of the New Testament passage by passage.',
   },
@@ -1240,6 +1251,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Ask Pastor John',
     url: 'https://www.desiringgod.org/ask-pastor-john',
     ctaLabel: 'Listen / Read',
+    avatarSlug: 'ask-pastor-john',
     description:
       'A daily podcast where John Piper answers tough theological, ethical, and practical questions submitted by everyday Christians. It is a fantastic resource for applying deep theology to real-life situations.',
   },
@@ -1247,6 +1259,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Mike Winger (BibleThinker)',
     url: 'https://www.youtube.com/@MikeWinger',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'mike-winger',
     description:
       'An outstanding YouTube resource for learning to "think biblically about everything." He provides incredibly thorough, long-form video teachings that tackle difficult biblical questions, cultural issues, and apologetics.',
   },
@@ -1254,6 +1267,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Paul David Tripp',
     url: 'https://www.youtube.com/results?search_query=Paul+David+Tripp',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'paul-david-tripp',
     description:
       'Known for expressing the idea that every person is a “worshipper,” we just choose whether we worship destructive things or the God who is worthy of our worship. His YouTube podcast is highly recommended.',
   },
@@ -1261,6 +1275,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Matthew Everhard',
     url: 'https://www.youtube.com/@MatthewEverhard',
     ctaLabel: 'Watch on YouTube',
+    avatarSlug: 'matthew-everhard',
     description:
       'A faithful Reformed pastor whose YouTube channel is a treasure trove for practical theology, Bible study methods, and biblical perspectives on various issues.',
   },
@@ -1268,6 +1283,7 @@ export const studyTools: ResourceItem[] = [
     title: 'GotQuestions.org',
     url: 'https://www.gotquestions.org/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'gotquestions',
     description:
       'Brilliant for quick, orthodox, and thoroughly biblical answers to almost any question about the Bible, theology, or Christian living.',
   },
@@ -1275,6 +1291,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Monergism.com',
     url: 'https://www.monergism.com/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'monergism',
     description:
       'A massive, free directory of Reformed theology resources, articles, and historical documents. It is an absolute treasure trove for deep study.',
   },
@@ -1282,6 +1299,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Stand to Reason (STR.org)',
     url: 'https://www.str.org/',
     ctaLabel: 'Visit Website',
+    avatarSlug: 'stand-to-reason',
     description:
       "Greg Koukl's apologetics hub. It provides brilliant articles and podcasts on how to engage in thoughtful, gracious conversations with non-believers.",
   },
@@ -1289,6 +1307,7 @@ export const studyTools: ResourceItem[] = [
     title: '90 Second Seminary',
     url: 'https://www.youtube.com/playlist?list=PL8oIOkAqgPGcDfS3N51TLcqTNTKc7w8L-',
     ctaLabel: 'Watch Playlist',
+    avatarSlug: '90-second-seminary',
     description:
       'Designed as micro-theology lessons in Shorts/Reels/TikTok format, they will help you go deeper in your faith without feeling overwhelmed.',
   },
@@ -1296,6 +1315,7 @@ export const studyTools: ResourceItem[] = [
     title: 'Ligonier Q&A Panels (YouTube)',
     url: 'https://www.youtube.com/playlist?list=PL16SEjAfo4x2dyDrALQdHsYfGLyDcgIst',
     ctaLabel: 'Watch Playlist',
+    avatarSlug: 'ligonier-qa',
     description:
       'A legendary treasure trove of theological and pastoral wisdom. R.C. Sproul, John MacArthur, and other biblical pastors would sit on panels and answer spontaneous questions from the audience.',
   },
