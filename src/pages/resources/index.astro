@@ -149,12 +149,12 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
     subtitle="Choose a category below to explore trustworthy Christian preachers, music, books, devotionals, videos, and study tools for the week."
   />
 
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-    <!-- Search Bar + Compact Intro -->
-    <div class="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Warm Deep-Navy Library Welcome & Search Bar -->
+    <div class="rounded-xl bg-brand-dark p-6 text-white sm:p-8">
       <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div class="max-w-xl">
-          <p class="text-sm leading-relaxed text-ink sm:text-base">
+          <p class="text-sm leading-relaxed text-slate-200 sm:text-base">
             A primer of trustworthy biblical resources to help you grow in Christ beyond Sunday
             sermons and Growth Groups. Pick a category below, or search across the whole library.
           </p>
@@ -163,7 +163,7 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
         <div class="relative w-full md:max-w-sm">
           <label for="hub-search" class="sr-only">Search all recommended resources</label>
           <svg
-            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
@@ -178,16 +178,16 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
             id="hub-search"
             type="search"
             placeholder="Search all 150+ resources..."
-            class="w-full rounded-full bg-cream py-2.5 pr-4 pl-10 text-sm text-ink ring-1 ring-amber-300/90 placeholder:text-ink-muted/70 focus:ring-2 focus:ring-brand focus:outline-none"
+            class="w-full rounded-md border border-white/20 bg-white/10 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-slate-300 focus:border-sun focus:bg-white/15 focus:outline-none"
           />
         </div>
       </div>
 
-      <details class="faq-item mt-5 rounded-2xl bg-sand/70 p-4 ring-1 ring-amber-200/70">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs font-bold text-brand-dark sm:text-sm">
+      <details class="faq-item mt-6 border-t border-white/15 pt-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs font-medium text-sun hover:text-amber-200 sm:text-sm">
           <span>Read our full introduction &amp; theological approach (Whitfield &amp; Wesley)</span>
           <svg
-            class="faq-chevron h-5 w-5 shrink-0 text-accent-dark transition-transform"
+            class="faq-chevron h-5 w-5 shrink-0 text-sun transition-transform"
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
@@ -200,7 +200,7 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
           </svg>
         </summary>
 
-        <div class="mt-4 space-y-3 border-t border-amber-200/70 pt-4 text-sm leading-relaxed text-ink-muted">
+        <div class="mt-5 space-y-3.5 rounded-lg bg-white p-5 text-sm leading-relaxed text-ink-muted sm:p-6">
           <p>
             This is a list of recommended resources for the members of our church.
           </p>
@@ -222,7 +222,7 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
               href="https://www.crcna.org/welcome/beliefs/confessions"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+              class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
             >
               the three forms of unity &nearr;
             </a>{' '}
@@ -231,7 +231,7 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
               href="https://www.crcna.org/welcome/beliefs/creeds"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+              class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
             >
               the three ecumenical creeds &nearr;
             </a>
@@ -246,7 +246,7 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
             theological disagreements with Wesley, still had the attitude demonstrated in this
             event.
           </p>
-          <blockquote class="rounded-r-xl border-l-3 border-sun bg-white px-4 py-3 text-ink italic">
+          <blockquote class="rounded-r-lg border-l-2 border-sun bg-sand px-4 py-3 font-serif text-base text-brand-dark italic">
             “One of Whitfield’s followers (who obviously still held great animosity against Wesley)
             said to Whitfield, “We won’t see John Wesley in Heaven, will we?” Whitfield humbly
             replied “Yes, you’re right, we won’t see him in heaven. He will be so close to the
@@ -277,23 +277,23 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
     </div>
 
     <!-- Instant Search Results (hidden until user types) -->
-    <div id="search-results-wrap" class="mt-8 hidden">
-      <div class="mb-4 flex items-center justify-between">
-        <p id="search-count" class="text-sm font-bold text-brand-dark"></p>
+    <div id="search-results-wrap" class="mt-10 hidden">
+      <div class="mb-5 flex items-center justify-between border-b border-stone-200 pb-3">
+        <p id="search-count" class="font-serif text-lg font-medium text-brand-dark"></p>
         <button
           id="clear-search"
           type="button"
-          class="cursor-pointer text-xs font-semibold text-brand hover:text-terracotta"
+          class="cursor-pointer text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
         >
           Clear search &times;
         </button>
       </div>
-      <div id="search-results" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="search-results" class="grid gap-x-10 gap-y-6 md:grid-cols-2"></div>
     </div>
 
-    <!-- Calm 10-Tile Category Directory -->
-    <div id="category-directory" class="mt-10">
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Warm Bookish Table-of-Contents Directory -->
+    <div id="category-directory" class="mt-12">
+      <div class="grid gap-x-12 gap-y-2 md:grid-cols-2">
         {
           resourceCategories.map((cat) => {
             const isWarning = cat.accent === 'warning';
@@ -301,55 +301,54 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
               <a
                 href={withBase(cat.href)}
                 class:list={[
-                  'group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 transition hover:-translate-y-0.5 hover:shadow-md',
-                  isWarning
-                    ? 'border-l-4 border-l-terracotta/70 ring-amber-200/80 hover:ring-terracotta/50'
-                    : 'ring-amber-200/80 hover:ring-sun',
+                  'group flex gap-4 border-t border-stone-200 py-7 transition-colors',
+                  isWarning ? 'hover:bg-orange-50/40' : 'hover:bg-sand/60',
                 ]}
               >
-                <div class="flex items-start justify-between gap-3">
-                  <span
-                    class:list={[
-                      'flex h-11 w-11 items-center justify-center rounded-xl transition',
-                      isWarning
-                        ? 'bg-terracotta/10 text-terracotta group-hover:bg-terracotta group-hover:text-white'
-                        : 'bg-sun-soft text-brand group-hover:bg-brand group-hover:text-white',
-                    ]}
-                  >
-                    <svg
-                      class="h-5 w-5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d={iconPath(cat.icon)} />
-                    </svg>
-                  </span>
-                  <span class="rounded-full bg-sand px-2.5 py-1 text-[11px] font-semibold text-brand-dark ring-1 ring-amber-200/70">
-                    {cat.countLabel}
-                  </span>
-                </div>
-
-                <p
+                <span
                   class:list={[
-                    'mt-4 text-[11px] font-bold tracking-wider uppercase',
-                    isWarning ? 'text-terracotta' : 'text-accent-dark',
+                    'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors',
+                    isWarning
+                      ? 'bg-terracotta/10 text-terracotta group-hover:bg-terracotta group-hover:text-white'
+                      : 'bg-sand text-brand group-hover:bg-brand group-hover:text-sun',
                   ]}
                 >
-                  {cat.eyebrow}
-                </p>
-                <h2 class="mt-1 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
-                  {cat.title}
-                </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{cat.summary}</p>
+                  <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={iconPath(cat.icon)} />
+                  </svg>
+                </span>
 
-                <div class="mt-5 flex items-center gap-1 text-xs font-bold text-brand group-hover:text-terracotta">
-                  <span>Explore {cat.shortTitle}</span>
-                  <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                <div class="min-w-0 flex-1 pr-2">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <p
+                      class:list={[
+                        'text-[11px] font-semibold tracking-[0.12em] uppercase',
+                        isWarning ? 'text-terracotta' : 'text-accent-dark',
+                      ]}
+                    >
+                      {cat.eyebrow}
+                    </p>
+                    <span class="font-serif text-xs text-ink-muted italic">{cat.countLabel}</span>
+                  </div>
+
+                  <h2 class="mt-1 font-serif text-2xl font-medium text-brand-dark group-hover:text-brand">
+                    {cat.title}
+                  </h2>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{cat.summary}</p>
+
+                  <p class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand group-hover:text-accent-dark">
+                    <span>Explore {cat.shortTitle}</span>
+                    <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </p>
                 </div>
               </a>
             );
@@ -402,29 +401,27 @@ function iconPath(icon: ResourceCategoryMeta['icon']): string {
 
       if (matches.length === 0) {
         resultsGrid.innerHTML =
-          '<div class="col-span-full rounded-2xl bg-sand p-8 text-center text-sm text-ink-muted ring-1 ring-amber-200/80">Try another keyword or clear search to browse by category.</div>';
+          '<div class="col-span-full rounded-lg bg-sand p-8 text-center text-sm text-ink-muted">Try another keyword or clear search to browse by category.</div>';
         return;
       }
 
       resultsGrid.innerHTML = matches
         .map((item) => {
           const titleHtml = item.url
-            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta">${escapeHtml(item.title)}</a>`
-            : `<a href="${escapeHtml(item.categoryHref)}" class="text-brand hover:text-terracotta">${escapeHtml(item.title)}</a>`;
+            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-brand-dark underline decoration-sun/80 underline-offset-4 hover:text-brand">${escapeHtml(item.title)}</a>`
+            : `<a href="${escapeHtml(item.categoryHref)}" class="text-brand-dark hover:text-brand">${escapeHtml(item.title)}</a>`;
 
           const actionHtml = item.url
-            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand hover:bg-brand hover:text-white">Open Link &nearr;</a>`
-            : `<a href="${escapeHtml(item.categoryHref)}" class="inline-flex items-center gap-1 rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand hover:bg-brand hover:text-white">View in ${escapeHtml(item.category)} &rarr;</a>`;
+            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:text-accent-dark">Open Link &nearr;</a>`
+            : `<a href="${escapeHtml(item.categoryHref)}" class="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:text-accent-dark">View in ${escapeHtml(item.category)} &rarr;</a>`;
 
           return `
-            <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80">
-              <div class="flex items-center justify-between gap-2">
-                <a href="${escapeHtml(item.categoryHref)}" class="rounded-full bg-sand px-2.5 py-0.5 text-[11px] font-bold text-accent-dark ring-1 ring-amber-200/80 hover:bg-sun-soft">${escapeHtml(item.category)}</a>
-              </div>
-              <h3 class="mt-2 font-serif text-lg font-semibold text-brand-dark">${titleHtml}</h3>
-              ${item.subtitle ? `<p class="mt-0.5 text-xs font-semibold text-ink-muted">${escapeHtml(item.subtitle)}</p>` : ''}
+            <article class="flex flex-col border-t border-stone-200 pt-5">
+              <a href="${escapeHtml(item.categoryHref)}" class="text-[11px] font-semibold tracking-[0.12em] text-accent-dark uppercase hover:text-brand">${escapeHtml(item.category)}</a>
+              <h3 class="mt-1 font-serif text-xl font-medium text-brand-dark">${titleHtml}</h3>
+              ${item.subtitle ? `<p class="mt-0.5 text-xs font-medium text-ink-muted">${escapeHtml(item.subtitle)}</p>` : ''}
               ${item.description ? `<p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">${escapeHtml(item.description)}</p>` : '<div class="flex-1"></div>'}
-              <div class="mt-4 border-t border-amber-100 pt-3">${actionHtml}</div>
+              <div class="mt-3">${actionHtml}</div>
             </article>
           `;
         })

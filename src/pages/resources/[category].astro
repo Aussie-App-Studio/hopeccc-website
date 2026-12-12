@@ -136,55 +136,55 @@ const sermonFilters = [
     subtitle={category.summary}
   />
 
-  <!-- Clean Breadcrumb Bar -->
-  <div class="border-b border-amber-200/80 bg-cream">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+  <!-- Quiet Breadcrumb Strip -->
+  <div class="border-b border-stone-200 bg-white">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
       <a
         href={withBase('/resources')}
-        class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-terracotta"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-accent-dark"
       >
         &larr; All Recommended Resources
       </a>
-      <span class="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark ring-1 ring-amber-200/80">
+      <span class="font-serif text-sm text-ink-muted italic">
         {category.countLabel}
       </span>
     </div>
   </div>
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- PREACHERS -->
     {
       slug === 'preachers' && (
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
           {preachers.map((item) => {
             const avatar = item.avatarSlug ? preacherAvatars[item.avatarSlug] : undefined;
             return (
-              <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                <div class="flex items-center gap-3.5">
-                  {avatar && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
-                      aria-label={`Watch sermons by ${item.title}`}
-                    >
-                      <Image
-                        src={avatar}
-                        alt={`Portrait of ${item.title}`}
-                        width={112}
-                        height={112}
-                        class="h-14 w-14 object-cover object-top"
-                      />
-                    </a>
-                  )}
-                  <h2 class="font-serif text-xl font-semibold text-brand-dark">
+              <article class="flex gap-5 border-t border-stone-200 pt-6">
+                {avatar && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group shrink-0 self-start overflow-hidden rounded-lg shadow-xs ring-1 ring-black/10"
+                    aria-label={`Watch sermons by ${item.title}`}
+                  >
+                    <Image
+                      src={avatar}
+                      alt={`Portrait of ${item.title}`}
+                      width={160}
+                      height={160}
+                      class="h-20 w-20 object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                    />
+                  </a>
+                )}
+                <div class="flex min-w-0 flex-1 flex-col">
+                  <h2 class="font-serif text-2xl font-medium text-brand-dark">
                     {item.url ? (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                       >
                         {item.title}
                       </a>
@@ -192,20 +192,21 @@ const sermonFilters = [
                       item.title
                     )}
                   </h2>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                  {item.url && (
+                    <div class="mt-3.5">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                      >
+                        <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                        <span>{item.ctaLabel ?? 'Watch Sermons on YouTube'} &nearr;</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
-                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-                {item.url && (
-                  <div class="mt-4 border-t border-amber-100 pt-3">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                    >
-                      &#9654; {item.ctaLabel ?? 'Watch Sermons on YouTube'} &nearr;
-                    </a>
-                  </div>
-                )}
               </article>
             );
           })}
@@ -216,12 +217,12 @@ const sermonFilters = [
     <!-- MUSICIANS -->
     {
       slug === 'musicians' && (
-        <div class="space-y-8">
-          <details class="faq-item rounded-2xl bg-sand p-5 ring-1 ring-amber-300/70">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+        <div class="space-y-9">
+          <details class="faq-item rounded-r-lg border-l-2 border-sun bg-sand p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-medium text-brand-dark sm:text-lg">
               <span>A Pastoral Note on Discerning Christian Music (Why lyrics matter)</span>
               <svg
-                class="faq-chevron h-5 w-5 shrink-0 text-accent-dark transition-transform"
+                class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -233,7 +234,7 @@ const sermonFilters = [
                 />
               </svg>
             </summary>
-            <div class="mt-4 space-y-3 border-t border-amber-300/60 pt-4 text-sm leading-relaxed text-ink-muted">
+            <div class="mt-4 space-y-3 border-t border-stone-200/80 pt-4 text-sm leading-relaxed text-ink-muted">
               <p>
                 We encourage you to listen to all kinds of different Christian music, and there are
                 many wonderful musicians on the list below to help you do just that who we think are
@@ -256,7 +257,7 @@ const sermonFilters = [
                   href="https://www.biblegateway.com/passage/?search=Ephesians+1:4-6&version=ESVUK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                  class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
                 >
                   Ephesians 1:4–6 &nearr;
                 </a>
@@ -275,9 +276,9 @@ const sermonFilters = [
             </div>
           </details>
 
-          <!-- Vibe Filter Pills -->
+          <!-- Style Filters -->
           <div class="flex flex-wrap items-center gap-2" data-filter-bar="musicians">
-            <span class="mr-1 text-xs font-bold tracking-wider text-ink-muted uppercase">
+            <span class="mr-1 text-xs font-semibold tracking-wider text-ink-muted uppercase">
               Filter by style:
             </span>
             {musicianFilters.map((f, idx) => (
@@ -286,71 +287,71 @@ const sermonFilters = [
                 data-filter-btn={f.id}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
                   idx === 0
-                    ? 'bg-brand text-white shadow-xs'
-                    : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sand hover:text-brand-dark',
+                    ? 'bg-brand text-white'
+                    : 'bg-sand text-ink-muted hover:bg-stone-200/80 hover:text-brand-dark',
                 ]}
               >
                 <span>{f.label}</span>
-                <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+                <span class="opacity-70">{f.count}</span>
               </button>
             ))}
           </div>
 
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="musicians-core-grid">
+          <div class="grid gap-x-12 gap-y-8 md:grid-cols-2" id="musicians-core-grid">
             {musicians.map((item) => {
               const avatar = item.avatarSlug ? musicianAvatars[item.avatarSlug] : undefined;
               return (
                 <article
                   data-filter-item
                   data-tags={`core all ${(item.tags ?? []).join(' ')}`}
-                  class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                  class="flex gap-5 border-t border-stone-200 pt-6"
                 >
-                  <div class="flex items-center gap-3.5">
-                    {avatar && (
+                  {avatar && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group shrink-0 self-start overflow-hidden rounded-lg shadow-xs ring-1 ring-black/10"
+                      aria-label={`Listen to ${item.title}`}
+                    >
+                      <Image
+                        src={avatar}
+                        alt={`${item.title} artist portrait`}
+                        width={160}
+                        height={160}
+                        class="h-18 w-18 object-cover transition duration-300 group-hover:scale-[1.03]"
+                      />
+                    </a>
+                  )}
+                  <div class="flex min-w-0 flex-1 flex-col">
+                    <h2 class="font-serif text-xl font-medium text-brand-dark">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
-                        aria-label={`Listen to ${item.title}`}
-                      >
-                        <Image
-                          src={avatar}
-                          alt={`${item.title} artist portrait`}
-                          width={112}
-                          height={112}
-                          class="h-14 w-14 object-cover"
-                        />
-                      </a>
-                    )}
-                    <h2 class="font-serif text-lg font-semibold text-brand-dark">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                       >
                         {item.title}
                       </a>
                     </h2>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
+                    {item.url && (
+                      <div class="mt-3">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                        >
+                          <span>{item.ctaLabel ?? 'Listen on YouTube'} &nearr;</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
-                  <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                  {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
-                      </a>
-                    </div>
-                  )}
                 </article>
               );
             })}
@@ -358,17 +359,17 @@ const sermonFilters = [
 
           <details
             id="musicians-expanded-drawer"
-            class="faq-item rounded-3xl bg-sand/70 p-5 ring-1 ring-amber-200/80 sm:p-6"
+            class="faq-item rounded-xl bg-sand p-6 sm:p-7"
           >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
               <div>
-                <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+                <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
                   More Artists to Explore
                 </p>
-                <h2 class="mt-0.5 font-serif text-xl font-semibold text-brand-dark">
+                <h2 class="mt-1 font-serif text-2xl font-medium text-brand-dark">
                   Expanded Musician List ({expandedMusicians.length} more artists)
                 </h2>
-                <p class="mt-1 text-xs text-ink-muted">
+                <p class="mt-1 text-sm text-ink-muted">
                   Musical taste is varied—expand to browse even more trustworthy Christian artists.
                 </p>
               </div>
@@ -388,7 +389,7 @@ const sermonFilters = [
 
             <div
               id="musicians-expanded-grid"
-              class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3"
+              class="mt-6 grid gap-x-10 gap-y-6 border-t border-stone-200 pt-6 md:grid-cols-2"
             >
               {expandedMusicians.map((item) => {
                 const avatar = item.avatarSlug ? musicianAvatars[item.avatarSlug] : undefined;
@@ -397,54 +398,54 @@ const sermonFilters = [
                     data-filter-item
                     data-expanded-item
                     data-tags={`all ${(item.tags ?? []).join(' ')}`}
-                    class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="flex gap-4 border-t border-stone-200/80 pt-5 first:border-t-0 first:pt-0 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(2)]:pt-0"
                   >
-                    <div class="flex items-center gap-3.5">
-                      {avatar && (
+                    {avatar && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group shrink-0 self-start overflow-hidden rounded-lg shadow-xs ring-1 ring-black/10"
+                        aria-label={`Listen to ${item.title}`}
+                      >
+                        <Image
+                          src={avatar}
+                          alt={`${item.title} artist portrait`}
+                          width={140}
+                          height={140}
+                          class="h-16 w-16 object-cover transition duration-300 group-hover:scale-[1.03]"
+                        />
+                      </a>
+                    )}
+                    <div class="flex min-w-0 flex-1 flex-col">
+                      <h3 class="font-serif text-lg font-medium text-brand-dark">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
-                          aria-label={`Listen to ${item.title}`}
-                        >
-                          <Image
-                            src={avatar}
-                            alt={`${item.title} artist portrait`}
-                            width={112}
-                            height={112}
-                            class="h-14 w-14 object-cover"
-                          />
-                        </a>
-                      )}
-                      <h3 class="font-serif text-lg font-semibold text-brand-dark">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                          class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                         >
                           {item.title}
                         </a>
                       </h3>
+                      {item.description && (
+                        <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                          {item.description}
+                        </p>
+                      )}
+                      {item.url && (
+                        <div class="mt-2.5">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                          >
+                            {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
+                          </a>
+                        </div>
+                      )}
                     </div>
-                    {item.description && (
-                      <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                        {item.description}
-                      </p>
-                    )}
-                    {item.url && (
-                      <div class="mt-4 border-t border-amber-100 pt-3">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                        >
-                          {item.ctaLabel ?? 'Listen on YouTube'} &nearr;
-                        </a>
-                      </div>
-                    )}
                   </article>
                 );
               })}
@@ -457,8 +458,8 @@ const sermonFilters = [
     <!-- BOOKS -->
     {
       slug === 'books' && (
-        <div class="space-y-6">
-          <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <div class="space-y-8">
+          <p class="max-w-3xl text-base leading-relaxed text-ink-muted">
             There are literally thousands of truly useful Christian books. The following list is
             designed to recommend only a few of them to you. It is not meant to be exhaustive or
             comprehensive, or even necessarily a list of the “best.” However, if you read some or
@@ -466,9 +467,9 @@ const sermonFilters = [
             with the Lord.
           </p>
 
-          <!-- Topic / Need Filter Pills (defaults to calm Start Here shelf) -->
-          <div class="rounded-2xl bg-sand/70 p-4 ring-1 ring-amber-200/80">
-            <p class="mb-2.5 text-xs font-bold tracking-wider text-accent-dark uppercase">
+          <!-- Warm Reading-Shelf Filter Bar -->
+          <div class="rounded-lg bg-sand p-4 sm:p-5">
+            <p class="mb-3 text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
               What are you looking to read right now?
             </p>
             <div class="flex flex-wrap gap-2" data-filter-bar="books">
@@ -478,20 +479,20 @@ const sermonFilters = [
                   data-filter-btn={f.id}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
                     idx === 0
-                      ? 'bg-brand text-white shadow-xs'
-                      : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sun-soft hover:text-brand-dark',
+                      ? 'bg-brand text-white'
+                      : 'bg-white text-ink-muted hover:bg-stone-200/70 hover:text-brand-dark',
                   ]}
                 >
                   <span>{f.label}</span>
-                  <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+                  <span class="opacity-70">{f.count}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div class="grid gap-5 md:grid-cols-2">
+          <div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {books.map((item) => {
               const cover = item.coverSlug ? bookCovers[item.coverSlug] : undefined;
               return (
@@ -499,7 +500,7 @@ const sermonFilters = [
                   data-filter-item
                   data-tags={`all ${item.startHere ? 'start-here' : ''} ${(item.tags ?? []).join(' ')}`}
                   class:list={[
-                    'flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:gap-5',
+                    'flex gap-5 border-t border-stone-200 pt-6',
                     !item.startHere ? 'hidden' : '',
                   ]}
                 >
@@ -511,7 +512,7 @@ const sermonFilters = [
                     aria-label={`Find ${item.title}`}
                   >
                     {cover ? (
-                      <div class="w-24 overflow-hidden rounded-lg bg-sand shadow-sm ring-1 ring-black/10 sm:w-28">
+                      <div class="w-24 overflow-hidden rounded-md bg-sand shadow-md ring-1 ring-black/10 sm:w-28">
                         <Image
                           src={cover}
                           alt={`Book cover of ${item.title}`}
@@ -520,9 +521,9 @@ const sermonFilters = [
                         />
                       </div>
                     ) : (
-                      <div class="flex aspect-2/3 w-24 flex-col justify-between rounded-lg bg-gradient-to-br from-brand to-brand-dark p-3 text-white shadow-sm ring-1 ring-black/10 sm:w-28">
-                        <span class="h-1 w-8 rounded-full bg-sun" />
-                        <p class="font-serif text-xs leading-snug font-semibold text-white">
+                      <div class="flex aspect-2/3 w-24 flex-col justify-between rounded-md bg-brand-dark p-3 text-white shadow-md ring-1 ring-black/10 sm:w-28">
+                        <span class="h-0.5 w-8 bg-sun" />
+                        <p class="font-serif text-xs leading-snug font-medium text-white">
                           {item.title}
                         </p>
                       </div>
@@ -531,16 +532,16 @@ const sermonFilters = [
 
                   <div class="flex min-w-0 flex-1 flex-col">
                     {item.subtitle && (
-                      <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                      <p class="text-xs font-semibold tracking-wide text-accent-dark uppercase">
                         {item.subtitle}
                       </p>
                     )}
-                    <h2 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                    <h2 class="mt-1 font-serif text-xl font-medium text-brand-dark">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                       >
                         {item.title}
                       </a>
@@ -549,12 +550,12 @@ const sermonFilters = [
                       {item.description}
                     </p>
                     {item.url && (
-                      <div class="mt-4 border-t border-amber-100 pt-3">
+                      <div class="mt-3.5">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                          class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                         >
                           Find Book &nearr;
                         </a>
@@ -572,8 +573,8 @@ const sermonFilters = [
     <!-- DEVOTIONALS -->
     {
       slug === 'devotionals' && (
-        <div class="space-y-12">
-          <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <div class="space-y-14">
+          <p class="max-w-3xl text-base leading-relaxed text-ink-muted">
             A devotional is a wonderful tool to help you consistently feed your soul on the truths
             of God's Word. While nothing replaces direct Bible reading, these resources provide
             helpful meditation and application to keep your heart warm toward Christ. Devotional
@@ -583,23 +584,23 @@ const sermonFilters = [
           </p>
 
           <div>
-            <h2 class="mb-5 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-6 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Book-Based Devotionals
             </h2>
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {bookDevotionals.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
+                <article class="flex flex-col border-t border-stone-200 pt-6">
                   {item.subtitle && (
-                    <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                    <p class="text-xs font-semibold tracking-wide text-accent-dark uppercase">
                       {item.subtitle}
                     </p>
                   )}
-                  <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                  <h3 class="mt-1 font-serif text-xl font-medium text-brand-dark">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                     >
                       {item.title}
                     </a>
@@ -608,12 +609,12 @@ const sermonFilters = [
                     {item.description}
                   </p>
                   {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
+                    <div class="mt-3.5">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                       >
                         {item.ctaLabel ?? 'Find Book'} &nearr;
                       </a>
@@ -625,18 +626,18 @@ const sermonFilters = [
           </div>
 
           <div>
-            <h2 class="mb-5 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-6 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Email &amp; Digital Devotionals
             </h2>
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {digitalDevotionals.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                <article class="flex flex-col border-t border-stone-200 pt-6">
+                  <h3 class="font-serif text-xl font-medium text-brand-dark">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                     >
                       {item.title}
                     </a>
@@ -645,12 +646,12 @@ const sermonFilters = [
                     {item.description}
                   </p>
                   {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
+                    <div class="mt-3.5">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                       >
                         {item.ctaLabel ?? 'Open Devotional'} &nearr;
                       </a>
@@ -667,16 +668,16 @@ const sermonFilters = [
     <!-- SERMONS -->
     {
       slug === 'sermons' && (
-        <div class="space-y-6">
-          <p class="max-w-3xl text-sm leading-relaxed text-ink-muted">
+        <div class="space-y-8">
+          <p class="max-w-3xl text-base leading-relaxed text-ink-muted">
             This is not an exhaustive list of all the good sermons in the world. It is instead
             intended to “help you get started” in your journey of listening to sermons through the
             week as you drive around in the car or do housework.
           </p>
 
-          <!-- Theme Filter Pills -->
+          <!-- Theme Filters -->
           <div class="flex flex-wrap items-center gap-2" data-filter-bar="sermons">
-            <span class="mr-1 text-xs font-bold tracking-wider text-ink-muted uppercase">
+            <span class="mr-1 text-xs font-semibold tracking-wider text-ink-muted uppercase">
               Filter by theme:
             </span>
             {sermonFilters.map((f, idx) => (
@@ -685,65 +686,64 @@ const sermonFilters = [
                 data-filter-btn={f.id}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
                   idx === 0
-                    ? 'bg-brand text-white shadow-xs'
-                    : 'bg-white text-ink-muted ring-1 ring-amber-200/90 hover:bg-sand hover:text-brand-dark',
+                    ? 'bg-brand text-white'
+                    : 'bg-sand text-ink-muted hover:bg-stone-200/80 hover:text-brand-dark',
                 ]}
               >
                 <span>{f.label}</span>
-                <span class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">{f.count}</span>
+                <span class="opacity-70">{f.count}</span>
               </button>
             ))}
           </div>
 
-          <div class="grid gap-5 md:grid-cols-2">
+          <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
             {recommendedSermons.map((sermon) => (
               <article
                 data-filter-item
                 data-tags={`all ${sermon.theme}`}
-                class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
+                class="flex gap-4 border-t border-stone-200 pt-6"
               >
-                <div class="flex items-start gap-3">
-                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sun-soft font-serif text-sm font-bold text-brand-dark ring-1 ring-sun/50">
-                    {sermon.number}
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <h2 class="font-serif text-lg font-semibold text-brand-dark">
+                <span class="w-8 shrink-0 font-serif text-2xl leading-none font-medium text-accent-dark/80">
+                  {String(sermon.number).padStart(2, '0')}
+                </span>
+                <div class="flex min-w-0 flex-1 flex-col">
+                  <h2 class="font-serif text-xl font-medium text-brand-dark">
+                    <a
+                      href={sermon.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
+                    >
+                      {sermon.title}
+                    </a>
+                  </h2>
+                  <div class="mt-1.5 flex flex-wrap items-center gap-2.5 text-xs">
+                    <span class="font-semibold text-ink">{sermon.preacher}</span>
+                    {sermon.scripture && (
                       <a
-                        href={sermon.url}
+                        href={sermon.scripture.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        class="inline-flex items-center gap-1 rounded-sm bg-sand px-2 py-0.5 font-medium text-accent-dark transition-colors hover:bg-sun-soft"
                       >
-                        {sermon.title}
+                        {sermon.scripture.reference} &nearr;
                       </a>
-                    </h2>
-                    <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-                      <span class="font-semibold text-ink">{sermon.preacher}</span>
-                      {sermon.scripture && (
-                        <a
-                          href={sermon.scripture.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-0.5 font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
-                        >
-                          {sermon.scripture.reference} &nearr;
-                        </a>
-                      )}
-                    </div>
+                    )}
                   </div>
-                </div>
-                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{sermon.reason}</p>
-                <div class="mt-4 border-t border-amber-100 pt-3">
-                  <a
-                    href={sermon.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                  >
-                    &#9654; Watch / Listen on YouTube &nearr;
-                  </a>
+                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{sermon.reason}</p>
+                  <div class="mt-3.5">
+                    <a
+                      href={sermon.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                    >
+                      <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                      <span>Watch / Listen on YouTube &nearr;</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -755,16 +755,16 @@ const sermonFilters = [
     <!-- THEOLOGY VIDEOS -->
     {
       slug === 'theology-videos' && (
-        <div class="grid gap-5 md:grid-cols-2">
+        <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
           {theologyVideos.map((item) => (
-            <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-              <h2 class="font-serif text-lg font-semibold text-brand-dark">
+            <article class="flex flex-col border-t border-stone-200 pt-6">
+              <h2 class="font-serif text-xl font-medium text-brand-dark">
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                    class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                   >
                     {item.title}
                   </a>
@@ -773,15 +773,16 @@ const sermonFilters = [
                 )}
               </h2>
               <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{item.description}</p>
-              <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
+              <div class="mt-3.5 flex flex-wrap gap-x-5 gap-y-2">
                 {item.url && (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                   >
-                    &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                    <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                    <span>{item.ctaLabel ?? 'Watch on YouTube'} &nearr;</span>
                   </a>
                 )}
                 {item.extraLinks?.map((link) => (
@@ -789,9 +790,10 @@ const sermonFilters = [
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                   >
-                    &#9654; {link.label} &nearr;
+                    <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                    <span>{link.label} &nearr;</span>
                   </a>
                 ))}
               </div>
@@ -804,12 +806,12 @@ const sermonFilters = [
     <!-- APOLOGISTS & BIBLE RELIABILITY -->
     {
       slug === 'apologists' && (
-        <div class="space-y-12">
+        <div class="space-y-14">
           <div>
-            <h2 class="mb-4 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-4 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Recommended Apologists
             </h2>
-            <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
+            <p class="mb-8 rounded-r-lg border-l-2 border-sun bg-sand p-4 text-sm leading-relaxed text-ink-muted sm:p-5">
               When it comes to apologetics (defending the Christian faith), we often look to people
               who excel at tackling philosophical, historical, and cultural objections. It is worth
               noting that while the apologists on this list are pretty great at defending the faith,
@@ -818,64 +820,65 @@ const sermonFilters = [
               them with the understanding that we consider that some of their broader theology could
               be more biblical.
             </p>
-            <div class="grid gap-5 md:grid-cols-2">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {apologists.map((item) => {
                 const avatar = item.avatarSlug ? apologistAvatars[item.avatarSlug] : undefined;
                 return (
-                  <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                    <div class="flex items-center gap-3.5">
-                      {avatar && (
+                  <article class="flex gap-5 border-t border-stone-200 pt-6">
+                    {avatar && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group shrink-0 self-start overflow-hidden rounded-lg shadow-xs ring-1 ring-black/10"
+                        aria-label={`Watch ${item.title} on YouTube`}
+                      >
+                        <Image
+                          src={avatar}
+                          alt={`Portrait of ${item.title}`}
+                          width={160}
+                          height={160}
+                          class="h-20 w-20 object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                        />
+                      </a>
+                    )}
+                    <div class="flex min-w-0 flex-1 flex-col">
+                      <h3 class="font-serif text-2xl font-medium text-brand-dark">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="shrink-0 overflow-hidden rounded-full ring-2 ring-amber-200/90 transition hover:ring-brand"
-                          aria-label={`Watch ${item.title} on YouTube`}
-                        >
-                          <Image
-                            src={avatar}
-                            alt={`Portrait of ${item.title}`}
-                            width={112}
-                            height={112}
-                            class="h-14 w-14 object-cover object-top"
-                          />
-                        </a>
-                      )}
-                      <h3 class="font-serif text-xl font-semibold text-brand-dark">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                          class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                         >
                           {item.title}
                         </a>
                       </h3>
-                    </div>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                    <div class="mt-4 flex flex-wrap gap-2 border-t border-amber-100 pt-3">
-                      {item.url && (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                        >
-                          &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
-                        </a>
-                      )}
-                      {item.extraLinks?.map((link) => (
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
-                        >
-                          {link.label} &nearr;
-                        </a>
-                      ))}
+                      <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                      <div class="mt-3.5 flex flex-wrap gap-x-5 gap-y-2">
+                        {item.url && (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                          >
+                            <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                            <span>{item.ctaLabel ?? 'Watch on YouTube'} &nearr;</span>
+                          </a>
+                        )}
+                        {item.extraLinks?.map((link) => (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition-colors hover:text-brand"
+                          >
+                            {link.label} &nearr;
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </article>
                 );
@@ -884,34 +887,35 @@ const sermonFilters = [
           </div>
 
           <div>
-            <h2 class="mb-5 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-6 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Biblical Reliability &amp; Readability
             </h2>
-            <div class="grid gap-5 md:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {bibleReliability.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <h3 class="font-serif text-lg font-semibold text-brand-dark">
+                <article class="flex flex-col border-t border-stone-200 pt-6">
+                  <h3 class="font-serif text-xl font-medium text-brand-dark">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                      class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                     >
                       {item.title}
                     </a>
                   </h3>
-                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                     {item.description}
                   </p>
                   {item.url && (
-                    <div class="mt-4 border-t border-amber-100 pt-3">
+                    <div class="mt-3.5">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                       >
-                        &#9654; {item.ctaLabel ?? 'Watch on YouTube'} &nearr;
+                        <span class="text-sun-dark" aria-hidden="true">&#9654;</span>
+                        <span>{item.ctaLabel ?? 'Watch on YouTube'} &nearr;</span>
                       </a>
                     </div>
                   )}
@@ -926,67 +930,65 @@ const sermonFilters = [
     <!-- STUDY TOOLS & CHRISTIAN NEWS -->
     {
       slug === 'study-tools' && (
-        <div class="space-y-12">
+        <div class="space-y-14">
           <div>
-            <h2 class="mb-5 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-6 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Recommended Online Christian Newspapers
             </h2>
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {newspapers.map((item) => {
                 const logo = item.avatarSlug ? toolLogos[item.avatarSlug] : undefined;
                 return (
-                  <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                    <div class="flex items-center gap-3.5">
-                      {logo && (
+                  <article class="flex gap-4 border-t border-stone-200 pt-6">
+                    {logo && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex h-14 w-14 shrink-0 self-start items-center justify-center overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-stone-200"
+                        aria-label={`Visit ${item.title}`}
+                      >
+                        <Image
+                          src={logo}
+                          alt={`${item.title} logo`}
+                          width={112}
+                          height={112}
+                          class="h-full w-full object-cover"
+                        />
+                      </a>
+                    )}
+                    <div class="flex min-w-0 flex-1 flex-col">
+                      {item.subtitle && (
+                        <p class="text-xs font-semibold tracking-wide text-accent-dark">
+                          {item.subtitle}
+                        </p>
+                      )}
+                      <h3 class="mt-0.5 font-serif text-xl font-medium text-brand-dark">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream ring-1 ring-amber-200/90 transition hover:ring-brand"
-                          aria-label={`Visit ${item.title}`}
+                          class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                         >
-                          <Image
-                            src={logo}
-                            alt={`${item.title} logo`}
-                            width={96}
-                            height={96}
-                            class="h-full w-full object-cover"
-                          />
+                          {item.title}
                         </a>
-                      )}
-                      <div class="min-w-0">
-                        {item.subtitle && (
-                          <p class="text-xs font-bold tracking-wide text-accent-dark">
-                            {item.subtitle}
-                          </p>
-                        )}
-                        <h3 class="mt-0.5 font-serif text-lg font-semibold text-brand-dark">
+                      </h3>
+                      <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                      {item.url && (
+                        <div class="mt-3">
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                           >
-                            {item.title}
+                            Visit Website &nearr;
                           </a>
-                        </h3>
-                      </div>
+                        </div>
+                      )}
                     </div>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                    {item.url && (
-                      <div class="mt-4 border-t border-amber-100 pt-3">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                        >
-                          Visit Website &nearr;
-                        </a>
-                      </div>
-                    )}
                   </article>
                 );
               })}
@@ -994,58 +996,58 @@ const sermonFilters = [
           </div>
 
           <div>
-            <h2 class="mb-5 border-b border-amber-200/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-6 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Recommended Study Apps, Channels &amp; Tools
             </h2>
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {studyTools.map((item) => {
                 const logo = item.avatarSlug ? toolLogos[item.avatarSlug] : undefined;
                 return (
-                  <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md">
-                    <div class="flex items-center gap-3.5">
-                      {logo && (
+                  <article class="flex gap-4 border-t border-stone-200 pt-6">
+                    {logo && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex h-14 w-14 shrink-0 self-start items-center justify-center overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-stone-200"
+                        aria-label={`Open ${item.title}`}
+                      >
+                        <Image
+                          src={logo}
+                          alt={`${item.title} logo`}
+                          width={112}
+                          height={112}
+                          class="h-full w-full object-cover"
+                        />
+                      </a>
+                    )}
+                    <div class="flex min-w-0 flex-1 flex-col">
+                      <h3 class="font-serif text-xl font-medium text-brand-dark">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream ring-1 ring-amber-200/90 transition hover:ring-brand"
-                          aria-label={`Open ${item.title}`}
-                        >
-                          <Image
-                            src={logo}
-                            alt={`${item.title} logo`}
-                            width={96}
-                            height={96}
-                            class="h-full w-full object-cover"
-                          />
-                        </a>
-                      )}
-                      <h3 class="font-serif text-lg font-semibold text-brand-dark">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                          class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                         >
                           {item.title}
                         </a>
                       </h3>
+                      <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                      {item.url && (
+                        <div class="mt-3">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
+                          >
+                            {item.ctaLabel ?? 'Open Resource'} &nearr;
+                          </a>
+                        </div>
+                      )}
                     </div>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                    {item.url && (
-                      <div class="mt-4 border-t border-amber-100 pt-3">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                        >
-                          {item.ctaLabel ?? 'Open Resource'} &nearr;
-                        </a>
-                      </div>
-                    )}
                   </article>
                 );
               })}
@@ -1060,10 +1062,10 @@ const sermonFilters = [
       slug === 'warnings' && (
         <div class="space-y-14">
           <div>
-            <h2 class="mb-4 border-b border-terracotta/30 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-4 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               A Warning about False Teachers
             </h2>
-            <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+            <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-muted">
               The Bible provides clear and frequent warnings that false teachers will arise from
               within the visible church to lead many astray. Discernment is not merely the ability
               to tell the difference between right and wrong, but the ability to tell the difference
@@ -1073,7 +1075,7 @@ const sermonFilters = [
                 href="https://www.biblegateway.com/passage/?search=Acts+17:11&version=ESVUK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
               >
                 Acts 17:11 &nearr;
               </a>
@@ -1081,15 +1083,15 @@ const sermonFilters = [
               be spiritually dangerous.
             </p>
 
-            <div class="grid gap-5 md:grid-cols-2">
+            <div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
               {falseTeacherWarnings.map((item) => (
                 <article
                   class:list={[
-                    'flex flex-col rounded-2xl border-l-4 border-l-terracotta/70 bg-white p-6 shadow-xs ring-1 ring-amber-200/80',
+                    'flex flex-col border-l-2 border-terracotta/75 pl-5',
                     item.subItems ? 'md:col-span-2' : '',
                   ]}
                 >
-                  <h3 class="font-serif text-lg font-semibold text-brand-dark">{item.title}</h3>
+                  <h3 class="font-serif text-xl font-medium text-brand-dark">{item.title}</h3>
                   <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
 
                   {item.scriptureLinks && (
@@ -1099,7 +1101,7 @@ const sermonFilters = [
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                          class="inline-flex items-center gap-1 rounded-sm bg-sand px-2.5 py-0.5 text-xs font-medium text-accent-dark transition-colors hover:bg-sun-soft"
                         >
                           {link.label} &nearr;
                         </a>
@@ -1108,10 +1110,10 @@ const sermonFilters = [
                   )}
 
                   {item.subItems && (
-                    <div class="mt-4 grid gap-4 border-t border-amber-100 pt-4 md:grid-cols-2">
+                    <div class="mt-5 grid gap-5 md:grid-cols-2">
                       {item.subItems.map((sub) => (
-                        <div class="rounded-xl bg-sand/60 p-4 ring-1 ring-amber-200/70">
-                          <h4 class="font-serif text-base font-semibold text-brand-dark">
+                        <div class="rounded-lg bg-sand p-4">
+                          <h4 class="font-serif text-base font-medium text-brand-dark">
                             {sub.title}
                           </h4>
                           <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
@@ -1125,9 +1127,9 @@ const sermonFilters = [
               ))}
             </div>
 
-            <div class="mt-6 rounded-2xl bg-brand p-6 text-white shadow-xs">
-              <h3 class="font-serif text-lg font-semibold text-sun">How to Discriminate</h3>
-              <p class="mt-2 text-sm leading-relaxed text-white/90">
+            <div class="mt-10 rounded-xl bg-brand-dark p-6 text-white sm:p-8">
+              <h3 class="font-serif text-xl font-medium text-sun">How to Discriminate</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
                 Always ask: Is this teaching God-centred or man-centred? Does it elevate the Word of
                 God or the word of the preacher? Does it focus on the finished work of Christ on the
                 cross, or on my own performance and “breakthrough”? As{' '}
@@ -1135,7 +1137,7 @@ const sermonFilters = [
                   href="https://www.biblegateway.com/passage/?search=1+John+4:1&version=ESVUK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-bold text-sun underline underline-offset-2 hover:text-white"
+                  class="font-semibold text-sun underline underline-offset-2 hover:text-white"
                 >
                   1 John 4:1 &nearr;
                 </a>{' '}
@@ -1151,10 +1153,10 @@ const sermonFilters = [
           </div>
 
           <div>
-            <h2 class="mb-4 border-b border-amber-300/80 pb-3 font-serif text-2xl font-semibold text-brand-dark">
+            <h2 class="mb-4 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               A Warning on AI Chatbots
             </h2>
-            <p class="mb-6 rounded-2xl bg-sand p-5 text-sm leading-relaxed text-ink ring-1 ring-amber-200/80">
+            <p class="mb-8 rounded-r-lg border-l-2 border-sun bg-sand p-5 text-sm leading-relaxed text-ink sm:text-base">
               AI is an amazing tool, and can and should be used profitably by Christians today when
               they are researching biblical topics. However, it can also be a very dangerous tool,
               and needs to be used carefully and appropriately. Think of a table-saw in a wood
@@ -1162,18 +1164,18 @@ const sermonFilters = [
               also very dangerous (regularly chops people’s fingers off), and it is also not the
               right tool for every task (sometimes you need a drill, or a sander, or even a chisel).
             </p>
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
               {aiGuidelines.map((item) => (
-                <article class="flex flex-col rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80">
-                  <div class="flex items-center gap-3">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
-                      {item.number}
-                    </span>
-                    <h3 class="font-serif text-base font-semibold text-brand-dark">{item.title}</h3>
+                <article class="flex gap-4 border-t border-stone-200 pt-6">
+                  <span class="w-7 shrink-0 font-serif text-2xl leading-none font-medium text-accent-dark/80">
+                    {String(item.number).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 class="font-serif text-lg font-medium text-brand-dark">{item.title}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {item.description}
+                    </p>
                   </div>
-                  <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
                 </article>
               ))}
             </div>
@@ -1182,20 +1184,20 @@ const sermonFilters = [
       )
     }
 
-    <!-- Explore Other Categories Switcher -->
-    <div class="mt-16 rounded-3xl bg-sand p-6 ring-1 ring-amber-200/80 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-serif text-xl font-semibold text-brand-dark">
+    <!-- Warm Deep-Navy Library Category Index -->
+    <div class="mt-16 rounded-xl bg-brand-dark p-6 text-white sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-serif text-xl font-medium text-white">
           Explore Other Resource Categories
         </h2>
         <a
           href={withBase('/resources')}
-          class="text-xs font-bold text-brand hover:text-terracotta"
+          class="text-xs font-semibold text-sun transition-colors hover:text-amber-200"
         >
           Back to Directory &rarr;
         </a>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">
+      <div class="mt-5 flex flex-wrap gap-2">
         {
           resourceCategories.map((cat) => {
             const isCurrent = cat.slug === slug;
@@ -1204,10 +1206,10 @@ const sermonFilters = [
                 href={withBase(cat.href)}
                 aria-current={isCurrent ? 'page' : undefined}
                 class:list={[
-                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  'inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors',
                   isCurrent
-                    ? 'bg-brand text-white shadow-xs'
-                    : 'bg-white text-brand-dark ring-1 ring-amber-200/90 hover:bg-sun-soft',
+                    ? 'bg-sun font-semibold text-brand-dark'
+                    : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white',
                 ]}
               >
                 {cat.shortTitle}
@@ -1230,6 +1232,8 @@ const sermonFilters = [
       ) as HTMLDetailsElement | null;
       const coreGrid = document.getElementById('musicians-core-grid');
       const expandedGrid = document.getElementById('musicians-expanded-grid');
+      const inactiveBg = mode === 'books' ? 'bg-white' : 'bg-sand';
+      const inactiveHoverBg = mode === 'books' ? 'hover:bg-stone-200/70' : 'hover:bg-stone-200/80';
 
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1240,11 +1244,10 @@ const sermonFilters = [
             b.setAttribute('aria-pressed', String(active));
             b.classList.toggle('bg-brand', active);
             b.classList.toggle('text-white', active);
-            b.classList.toggle('shadow-xs', active);
-            b.classList.toggle('bg-white', !active);
+            b.classList.toggle(inactiveBg, !active);
             b.classList.toggle('text-ink-muted', !active);
-            b.classList.toggle('ring-1', !active);
-            b.classList.toggle('ring-amber-200/90', !active);
+            b.classList.toggle(inactiveHoverBg, !active);
+            b.classList.toggle('hover:text-brand-dark', !active);
           });
 
           if (mode === 'musicians' && expandedDrawer && coreGrid && expandedGrid) {

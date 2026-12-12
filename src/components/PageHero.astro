@@ -8,42 +8,22 @@ interface Props {
 const { eyebrow, title, subtitle } = Astro.props;
 ---
 
-<section class="sunlit-bg relative overflow-hidden border-b border-amber-200/70 py-14 sm:py-20">
-  <!-- Decorative subtle sunbeam rays echoing the Hope logo -->
-  <svg
-    class="animate-sun-pulse pointer-events-none absolute -top-12 -right-12 h-64 w-64 text-sun/30 sm:h-80 sm:w-80"
-    viewBox="0 0 200 200"
-    fill="none"
-    aria-hidden="true"
-  >
-    <circle cx="140" cy="60" r="34" fill="currentColor" opacity="0.45" />
-    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
-      <line x1="140" y1="6" x2="140" y2="20" />
-      <line x1="140" y1="100" x2="140" y2="114" />
-      <line x1="86" y1="60" x2="100" y2="60" />
-      <line x1="180" y1="60" x2="194" y2="60" />
-      <line x1="102" y1="22" x2="112" y2="32" />
-      <line x1="168" y1="88" x2="178" y2="98" />
-      <line x1="102" y1="98" x2="112" y2="88" />
-      <line x1="168" y1="32" x2="178" y2="22" />
-    </g>
-  </svg>
-
-  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+<section class="border-b border-stone-200 bg-sand py-10 sm:py-14">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
     {
       eyebrow && (
-        <p class="inline-flex items-center gap-2 rounded-full bg-sun-soft px-3.5 py-1 text-xs font-bold tracking-wide text-accent-dark uppercase">
-          <span class="h-1.5 w-1.5 rounded-full bg-sun-dark" aria-hidden="true"></span>
+        <p class="text-xs font-semibold tracking-[0.16em] text-accent-dark uppercase">
           {eyebrow}
         </p>
       )
     }
-    <h1 class="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-brand-dark sm:text-5xl">
+    <h1 class="mt-2.5 text-3xl font-medium tracking-tight text-brand-dark sm:text-5xl">
       {title}
     </h1>
+    <div class="mx-auto mt-4 h-0.5 w-10 bg-sun" aria-hidden="true"></div>
     {
       subtitle && (
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
           {subtitle}
         </p>
       )

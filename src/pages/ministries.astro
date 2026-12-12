@@ -53,10 +53,7 @@ const renderedMinistries = await Promise.all(
           const { Content } = rendered;
           const img = entry.data.imageKey ? imageMap[entry.data.imageKey] : undefined;
           return (
-            <article
-              data-reveal
-              class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-0.5 hover:shadow-md"
-            >
+            <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white">
               {img && (
                 <div class="aspect-16/10 overflow-hidden bg-stone-100">
                   <Image
@@ -70,11 +67,11 @@ const renderedMinistries = await Promise.all(
 
               <div class="flex flex-1 flex-col p-6">
                 {entry.data.schedule && (
-                  <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                  <p class="text-xs font-semibold tracking-wider text-accent-dark uppercase">
                     {entry.data.schedule}
                   </p>
                 )}
-                <h2 class="mt-2 text-2xl font-bold text-ink">{entry.data.title}</h2>
+                <h2 class="mt-2 text-2xl font-medium text-brand-dark">{entry.data.title}</h2>
                 {entry.data.location && (
                   <p class="mt-1 text-sm font-medium text-brand">{entry.data.location}</p>
                 )}
@@ -84,12 +81,12 @@ const renderedMinistries = await Promise.all(
                 </div>
 
                 {entry.data.externalUrl && (
-                  <div class="mt-5 pt-3 border-t border-stone-100">
+                  <div class="mt-5 border-t border-stone-100 pt-3">
                     <a
                       href={entry.data.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
                     >
                       {entry.data.externalLabel ?? 'Learn more'} &rarr;
                     </a>
@@ -102,22 +99,22 @@ const renderedMinistries = await Promise.all(
       }
     </div>
 
-    <div class="mt-14 rounded-2xl bg-sand p-8 text-center sm:p-10">
-      <h2 class="text-2xl font-bold text-ink">Interested in joining a group or class?</h2>
+    <div class="mt-14 rounded-xl border border-stone-200 bg-sand p-8 text-center sm:p-10">
+      <h2 class="text-2xl font-medium text-brand-dark">Interested in joining a group or class?</h2>
       <p class="mx-auto mt-3 max-w-xl text-base text-ink-muted">
         Chat with us after the 9:30 AM Sunday service or give us a call to find out when the next
         group or class starts.
       </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-4">
+      <div class="mt-6 flex flex-wrap justify-center gap-3.5">
         <a
           href={withBase('/contact')}
-          class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          class="inline-flex items-center justify-center rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Contact Us
         </a>
         <a
           href={withBase('/new-here')}
-          class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand ring-1 ring-stone-300 transition hover:bg-stone-50"
+          class="inline-flex items-center justify-center rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-cream"
         >
           Visit This Sunday
         </a>

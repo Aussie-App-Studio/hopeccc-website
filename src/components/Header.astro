@@ -10,20 +10,29 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-amber-200/70 bg-cream/95 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
     <a
       href={withBase('/')}
-      class="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      class="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:gap-3"
       aria-label={`${siteConfig.name} — Home`}
     >
       <img
-        src={withBase('/images/hope-logo-color.svg')}
-        alt={siteConfig.name}
-        class="h-11 w-auto sm:h-12"
-        width="185"
-        height="48"
+        src={withBase('/images/hope-mark-color.svg')}
+        alt=""
+        aria-hidden="true"
+        class="h-12 w-auto shrink-0 sm:h-14"
+        width="53"
+        height="56"
       />
+      <span class="border-l border-stone-200 pl-2.5 text-left leading-[1.2] sm:pl-3">
+        <span class="block font-serif text-sm font-medium text-brand-dark sm:text-[15px]">
+          Christian Community
+        </span>
+        <span class="block font-serif text-sm font-medium text-brand-dark sm:text-[15px]">
+          Church
+        </span>
+      </span>
     </a>
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
@@ -35,10 +44,10 @@ function isActive(href: string): boolean {
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
+                'relative px-3.5 py-2 text-sm font-medium transition-colors',
                 active
-                  ? 'bg-sand text-brand-dark ring-1 ring-amber-300/80'
-                  : 'text-ink-muted hover:bg-sand/70 hover:text-brand-dark',
+                  ? 'text-brand-dark after:absolute after:right-3.5 after:bottom-0.5 after:left-3.5 after:h-0.5 after:bg-sun'
+                  : 'text-ink-muted hover:text-brand-dark',
               ]}
             >
               {item.label}
@@ -48,7 +57,7 @@ function isActive(href: string): boolean {
       }
       <a
         href={withBase('/new-here')}
-        class="ml-3 rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-brand-dark shadow-xs transition hover:-translate-y-0.5 hover:bg-sun-dark hover:text-white"
+        class="ml-4 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
       >
         Join Us Sunday
       </a>
@@ -57,7 +66,7 @@ function isActive(href: string): boolean {
     <button
       type="button"
       id="mobile-menu-button"
-      class="inline-flex items-center justify-center rounded-xl p-2 text-brand hover:bg-sand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+      class="inline-flex items-center justify-center rounded-md p-2 text-brand hover:bg-sand focus-visible:outline-2 focus-visible:outline-brand md:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Toggle navigation menu"
@@ -74,7 +83,7 @@ function isActive(href: string): boolean {
   <nav
     id="mobile-menu"
     aria-label="Mobile navigation"
-    class="hidden border-t border-amber-200/70 bg-cream px-4 pt-2 pb-5 md:hidden"
+    class="hidden border-t border-stone-200 bg-white px-4 pt-2 pb-5 md:hidden"
   >
     <div class="flex flex-col space-y-1">
       {
@@ -85,10 +94,10 @@ function isActive(href: string): boolean {
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors',
+                'rounded-md px-3.5 py-2.5 text-base font-medium transition-colors',
                 active
-                  ? 'bg-sand text-brand-dark'
-                  : 'text-ink-muted hover:bg-sand/70 hover:text-brand-dark',
+                  ? 'border-l-2 border-sun bg-sand font-semibold text-brand-dark'
+                  : 'text-ink-muted hover:bg-sand hover:text-brand-dark',
               ]}
             >
               {item.label}
@@ -99,7 +108,7 @@ function isActive(href: string): boolean {
       <div class="pt-3">
         <a
           href={withBase('/new-here')}
-          class="block rounded-full bg-sun px-4 py-3 text-center text-sm font-bold text-brand-dark shadow-xs hover:bg-sun-dark hover:text-white"
+          class="block rounded-md bg-brand px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Join Us Sunday · 9:30 AM
         </a>

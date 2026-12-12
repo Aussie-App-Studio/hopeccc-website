@@ -34,13 +34,13 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     subtitle="Hope Christian Community Church is a joyful, welcoming church family rooted in the good news of Jesus Christ."
   />
 
-  <!-- Interactive Tab Bar -->
-  <div class="sticky top-[68px] z-30 border-b border-amber-200/80 bg-cream/95 backdrop-blur-md">
-    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+  <!-- Interactive Editorial Tab Bar -->
+  <div class="sticky top-[69px] z-30 border-b border-stone-200 bg-white/95 backdrop-blur-sm sm:top-[77px]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div
         role="tablist"
         aria-label="About Hope Church sections"
-        class="inline-flex w-full gap-1.5 rounded-full bg-sand p-1.5 ring-1 ring-amber-200/80 sm:w-auto"
+        class="-mb-px flex gap-6 sm:gap-8"
       >
         <button
           type="button"
@@ -49,7 +49,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
           aria-controls="panel-story"
           aria-selected="true"
           data-tab="story"
-          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+          class="about-tab cursor-pointer border-b-2 py-3.5 text-sm font-semibold transition-colors"
         >
           Our Story
         </button>
@@ -60,7 +60,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
           aria-controls="panel-team"
           aria-selected="false"
           data-tab="team"
-          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+          class="about-tab cursor-pointer border-b-2 py-3.5 text-sm font-semibold transition-colors"
         >
           Our Team
         </button>
@@ -71,7 +71,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
           aria-controls="panel-beliefs"
           aria-selected="false"
           data-tab="beliefs"
-          class="about-tab flex-1 cursor-pointer rounded-full px-4 py-2 text-center text-sm font-bold transition sm:flex-none sm:px-6"
+          class="about-tab cursor-pointer border-b-2 py-3.5 text-sm font-semibold transition-colors"
         >
           Beliefs &amp; Values
         </button>
@@ -82,11 +82,13 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
   <!-- TAB 1: OUR STORY -->
   <div id="panel-story" role="tabpanel" aria-labelledby="tab-story" data-tab-panel="story">
     <!-- What We're About -->
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div class="space-y-5">
-          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We’re About</p>
-          <h2 class="text-3xl font-semibold text-brand-dark">
+          <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">
+            What We’re About
+          </p>
+          <h2 class="text-3xl font-medium text-brand-dark">
             A church family transformed by the gospel
           </h2>
           <p class="text-base leading-relaxed text-ink-muted">
@@ -104,7 +106,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
             our trust in Christ.
           </p>
         </div>
-        <div class="overflow-hidden rounded-3xl shadow-md ring-1 ring-amber-200/80">
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
           <Image
             src={churchCommunity}
             alt="Members of Hope Christian Community Church"
@@ -116,23 +118,26 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     </section>
 
     <!-- Vision & Mission -->
-    <section class="bg-brand-dark py-14 text-white">
+    <section class="bg-brand-dark py-14 text-white sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="text-sm font-bold tracking-wider text-sun uppercase">Our Vision &amp; Mission</p>
-          <h2 class="mt-2 text-3xl font-semibold">
+          <p class="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-sun uppercase">
+            <span class="h-px w-6 bg-sun/80" aria-hidden="true"></span>
+            Our Vision &amp; Mission
+          </p>
+          <h2 class="mt-3 text-3xl font-medium">
             At Hope Christian Community Church, it’s our goal to be a community of people who are
             joyfully following Jesus and sharing his love.
           </h2>
-          <p class="mt-3 text-base text-slate-200">We seek to do this through:</p>
+          <p class="mt-3 text-base text-slate-300">We seek to do this through:</p>
         </div>
 
         <div class="mt-10 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
           {
             siteConfig.mission.map((item) => (
               <div>
-                <h3 class="font-serif text-3xl font-bold text-sun">{item.word}</h3>
-                <p class="mt-2 text-base leading-relaxed text-slate-200">{item.description}</p>
+                <h3 class="font-serif text-3xl font-medium tracking-wide text-sun">{item.word}</h3>
+                <p class="mt-2 text-base leading-relaxed text-slate-300">{item.description}</p>
               </div>
             ))
           }
@@ -143,20 +148,22 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     <!-- History & Connections -->
     <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-2">
-        <div class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80">
-          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our History</p>
-          <h2 class="text-2xl font-semibold text-brand-dark">Serving St Marys since the 1950s</h2>
+        <div class="space-y-4 rounded-xl border border-stone-200 bg-white p-8">
+          <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">Our History</p>
+          <h2 class="text-2xl font-medium text-brand-dark">Serving St Marys since the 1950s</h2>
           <p class="text-base leading-relaxed text-ink-muted">
-            Originally established during the 1950s as <strong>St Marys Reformed Church</strong> —
+            Originally established during the 1950s as <strong class="font-semibold text-ink">St Marys Reformed Church</strong> —
             and meeting at our current 74 Marsden Road address since the early 1960s — we later
-            adopted the name <strong>Hope Christian Community Church</strong> to better reflect the
+            adopted the name <strong class="font-semibold text-ink">Hope Christian Community Church</strong> to better reflect the
             good news of hope we have through Jesus Christ.
           </p>
         </div>
 
-        <div class="space-y-4 rounded-3xl bg-white p-8 shadow-xs ring-1 ring-amber-200/80">
-          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Connections</p>
-          <h2 class="text-2xl font-semibold text-brand-dark">
+        <div class="space-y-4 rounded-xl border border-stone-200 bg-white p-8">
+          <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">
+            Our Connections
+          </p>
+          <h2 class="text-2xl font-medium text-brand-dark">
             Christian Reformed Churches of Australia
           </h2>
           <p class="text-base leading-relaxed text-ink-muted">
@@ -165,7 +172,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
               href={siteConfig.denomination.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-brand underline hover:text-terracotta"
+              class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark"
             >
               {siteConfig.denomination.name}
             </a>
@@ -176,24 +183,24 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
         </div>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3.5">
         <button
           type="button"
           data-switch-tab="team"
-          class="cursor-pointer rounded-full bg-sand px-6 py-3 text-sm font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sun-soft"
+          class="cursor-pointer rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-sand"
         >
           Meet Our Team &rarr;
         </button>
         <button
           type="button"
           data-switch-tab="beliefs"
-          class="cursor-pointer rounded-full bg-sand px-6 py-3 text-sm font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sun-soft"
+          class="cursor-pointer rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-sand"
         >
           Explore Beliefs &amp; Values &rarr;
         </button>
         <a
           href={withBase('/new-here')}
-          class="inline-flex items-center justify-center rounded-full bg-sun px-7 py-3 text-sm font-bold text-brand-dark shadow-xs transition hover:-translate-y-0.5 hover:bg-sun-dark hover:text-white"
+          class="inline-flex items-center justify-center rounded-md bg-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Join Us This Sunday
         </a>
@@ -217,8 +224,10 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     <!-- Our Core Values -->
     <section id="our-values" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div class="max-w-3xl">
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Our Core Values</p>
-        <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+        <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">
+          Our Core Values
+        </p>
+        <h2 class="mt-2 text-3xl font-medium text-brand-dark sm:text-4xl">
           Biblical values that shape our church culture
         </h2>
         <p class="mt-3 text-base leading-relaxed text-ink-muted">
@@ -230,20 +239,20 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           coreValues.map((value) => (
-            <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80">
-              <div class:list={['h-1.5 w-full', valueBarColors[value.accent]]} aria-hidden="true" />
+            <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <div class:list={['h-1 w-full', valueBarColors[value.accent]]} aria-hidden="true" />
               <div class="flex flex-1 flex-col p-6">
-                <h3 class="font-serif text-xl font-semibold text-brand-dark">{value.title}</h3>
+                <h3 class="font-serif text-xl font-medium text-brand-dark">{value.title}</h3>
                 <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">{value.summary}</p>
-                <details class="faq-item mt-4 border-t border-amber-100 pt-3">
-                  <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-bold text-brand hover:text-terracotta">
+                <details class="faq-item mt-4 border-t border-stone-100 pt-3">
+                  <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-brand hover:text-brand-dark">
                     <span>Scripture passages</span>
                     <svg
                       class="faq-chevron h-3.5 w-3.5 transition-transform duration-200"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
-                      stroke-width="2.5"
+                      stroke-width="2"
                     >
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
@@ -258,11 +267,13 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     </section>
 
     <!-- What We Believe — Ecumenical Creeds & Three Forms of Unity -->
-    <section id="what-we-believe" class="bg-sand py-14 sm:py-16">
+    <section id="what-we-believe" class="border-t border-stone-200 bg-sand py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="text-sm font-bold tracking-wider text-terracotta uppercase">What We Believe</p>
-          <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+          <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">
+            What We Believe
+          </p>
+          <h2 class="mt-2 text-3xl font-medium text-brand-dark sm:text-4xl">
             Rooted in Scripture &amp; Historic Christian Faith
           </h2>
           <p class="mt-3 text-base leading-relaxed text-ink-muted">
@@ -271,7 +282,7 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
               href={siteConfig.denomination.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+              class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark"
             >
               {siteConfig.denomination.name}
             </a>
@@ -282,24 +293,24 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
 
         <!-- Ecumenical Creeds -->
         <div class="mt-10">
-          <h3 class="font-serif text-xl font-semibold text-brand-dark">The Ecumenical Creeds</h3>
+          <h3 class="font-serif text-xl font-medium text-brand-dark">The Ecumenical Creeds</h3>
           <div class="mt-4 grid gap-5 md:grid-cols-3">
             {
               creeds.map((doc) => (
                 <a
                   href={withBase(`/beliefs/${doc.id}`)}
-                  class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
+                  class="group flex flex-col rounded-xl border border-stone-200 bg-white p-6 transition-colors hover:border-brand/40"
                 >
-                  <span class="text-xs font-bold tracking-wider text-terracotta uppercase">
+                  <span class="text-xs font-semibold tracking-wider text-accent-dark uppercase">
                     Ecumenical Creed
                   </span>
-                  <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
+                  <h4 class="mt-2 font-serif text-xl font-medium text-brand-dark group-hover:text-brand">
                     {doc.data.title}
                   </h4>
                   <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                     {doc.data.summary}
                   </p>
-                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:text-brand-dark">
                     Read full text &rarr;
                   </span>
                 </a>
@@ -310,24 +321,24 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
 
         <!-- Three Forms of Unity -->
         <div class="mt-12">
-          <h3 class="font-serif text-xl font-semibold text-brand-dark">The Three Forms of Unity</h3>
+          <h3 class="font-serif text-xl font-medium text-brand-dark">The Three Forms of Unity</h3>
           <div class="mt-4 grid gap-5 md:grid-cols-3">
             {
               formsOfUnity.map((doc) => (
                 <a
                   href={withBase(`/beliefs/${doc.id}`)}
-                  class="group flex flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 transition hover:-translate-y-1 hover:shadow-md hover:ring-sun"
+                  class="group flex flex-col rounded-xl border border-stone-200 bg-white p-6 transition-colors hover:border-brand/40"
                 >
-                  <span class="text-xs font-bold tracking-wider text-brand uppercase">
+                  <span class="text-xs font-semibold tracking-wider text-brand uppercase">
                     Reformed Confession
                   </span>
-                  <h4 class="mt-2 font-serif text-xl font-semibold text-brand-dark group-hover:text-brand">
+                  <h4 class="mt-2 font-serif text-xl font-medium text-brand-dark group-hover:text-brand">
                     {doc.data.title}
                   </h4>
                   <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                     {doc.data.summary}
                   </p>
-                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:text-terracotta">
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:text-brand-dark">
                     Read full text &rarr;
                   </span>
                 </a>
@@ -366,20 +377,17 @@ const valueBarColors: Record<CoreValue['accent'], string> = {
     tabs.forEach((btn) => {
       const isSelected = btn.dataset.tab === valid;
       btn.setAttribute('aria-selected', String(isSelected));
-      btn.classList.toggle('bg-brand', isSelected);
-      btn.classList.toggle('text-white', isSelected);
-      btn.classList.toggle('shadow-xs', isSelected);
-      btn.classList.toggle('text-brand-dark', !isSelected);
-      btn.classList.toggle('hover:bg-white/70', !isSelected);
+      btn.classList.toggle('border-brand', isSelected);
+      btn.classList.toggle('text-brand-dark', isSelected);
+      btn.classList.toggle('border-transparent', !isSelected);
+      btn.classList.toggle('text-ink-muted', !isSelected);
+      btn.classList.toggle('hover:text-brand-dark', !isSelected);
+      btn.classList.toggle('hover:border-stone-300', !isSelected);
     });
 
     panels.forEach((panel) => {
       const isMatch = panel.dataset.tabPanel === valid;
       panel.hidden = !isMatch;
-      if (isMatch) {
-        // Ensure any scroll-reveal elements inside the newly shown tab become visible immediately
-        panel.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
-      }
     });
 
     if (updateHash && tabToHash[valid]) {

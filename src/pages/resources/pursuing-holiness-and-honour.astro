@@ -79,12 +79,12 @@ const resourceGroups: {
   />
 
   <!-- Sticky Jump Bar -->
-  <div class="sticky top-16 z-20 border-b border-amber-200/80 bg-cream/95 backdrop-blur-sm">
-    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+  <div class="sticky top-[69px] z-20 border-b border-stone-200 bg-white/95 backdrop-blur-sm sm:top-[77px]">
+    <div class="mx-auto max-w-5xl px-4 py-3 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <a
           href={withBase('/resources')}
-          class="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-terracotta"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
         >
           &larr; Back to Recommended Resources
         </a>
@@ -93,7 +93,7 @@ const resourceGroups: {
             navLinks.map((link) => (
               <a
                 href={link.href}
-                class="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-muted ring-1 ring-amber-200/90 transition hover:bg-sand hover:text-brand-dark"
+                class="shrink-0 rounded-md bg-sand px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-stone-200/80 hover:text-brand-dark"
               >
                 {link.label}
               </a>
@@ -104,81 +104,79 @@ const resourceGroups: {
     </div>
   </div>
 
-  <div class="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-5xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
     <!-- Pastoral Introduction -->
-    <section class="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
-      <div class="space-y-4 text-sm leading-relaxed text-ink sm:text-base">
-        <p class="rounded-2xl bg-sun-soft/60 p-4 text-sm leading-relaxed text-ink ring-1 ring-amber-200/80">
-          We want to be super clear: if you are struggling with pornography, you are not alone, and
-          there is immense hope and freedom to be found in the gospel of Jesus Christ. Sin loves the
-          dark, so the first and most important step is bringing it into the light by confessing it
-          to a trusted elder/pastor, or a mature Christian friend so that they can pray with you and
-          help you to live in freedom. If you have tried to fight the battle by yourself and found
-          that you have made no headway, you must bring in a trusted person to help you defeat this
-          particular enemy.
-        </p>
-        <p>
-          As men called to follow Christ, we are commanded to flee sexual immorality (
+    <section class="max-w-3xl space-y-5 text-base leading-relaxed text-ink">
+      <p class="rounded-r-lg border-l-2 border-sun bg-sand p-5 text-sm leading-relaxed text-ink sm:text-base">
+        We want to be super clear: if you are struggling with pornography, you are not alone, and
+        there is immense hope and freedom to be found in the gospel of Jesus Christ. Sin loves the
+        dark, so the first and most important step is bringing it into the light by confessing it
+        to a trusted elder/pastor, or a mature Christian friend so that they can pray with you and
+        help you to live in freedom. If you have tried to fight the battle by yourself and found
+        that you have made no headway, you must bring in a trusted person to help you defeat this
+        particular enemy.
+      </p>
+      <p>
+        As men called to follow Christ, we are commanded to flee sexual immorality (
+        <a
+          href="https://www.biblegateway.com/passage/?search=1+Thessalonians+4:3&version=ESVUK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
+        >
+          1 Thessalonians 4:3 &nearr;
+        </a>
+        ). True freedom requires mortifying the flesh (
+        <a
+          href="https://www.biblegateway.com/passage/?search=Romans+8:12-13&version=ESVUK"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
+        >
+          Romans 8:12–13 &nearr;
+        </a>
+        ) and finding superior satisfaction in Jesus Christ.
+      </p>
+      <p class="text-ink-muted">
+        Passive resistance is not a strategy; you will not drift into holiness. Freedom from
+        pornography requires an intentional, aggressive pursuit of purity. While tools and
+        accountability partners are useful reinforcements, they are ultimately powerless if the
+        heart remains unchanged. The battle is not won by external mechanics, but by the internal
+        transformation that comes from saturating your mind with the Word of God and the supreme
+        desirability of Christ. You must out-feast the flesh on the glories of the Gospel. God,
+        and his kingdom, must become more desirable to you than the wicked and poisonous treasures
+        of this age.
+      </p>
+      <div class="rounded-r-lg border-l-2 border-brand bg-sand p-5 text-sm leading-relaxed text-ink">
+        <p class="font-serif text-lg font-medium text-brand-dark">Don’t fight alone</p>
+        <p class="mt-1.5 text-ink-muted">
+          Likewise, Christians are called to “bear one another’s burdens” (
           <a
-            href="https://www.biblegateway.com/passage/?search=1+Thessalonians+4:3&version=ESVUK"
+            href="https://www.biblegateway.com/passage/?search=Galatians+6:1-2&version=ESVUK"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold text-brand underline decoration-sun underline-offset-2 hover:text-terracotta"
+            class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
           >
-            1 Thessalonians 4:3 &nearr;
+            Galatians 6:1–2 &nearr;
           </a>
-          ). True freedom requires mortifying the flesh (
-          <a
-            href="https://www.biblegateway.com/passage/?search=Romans+8:12-13&version=ESVUK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-brand underline decoration-sun underline-offset-2 hover:text-terracotta"
-          >
-            Romans 8:12–13 &nearr;
-          </a>
-          ) and finding superior satisfaction in Jesus Christ.
+          , which is specifically talking about sin). God does not expect for you to fight the
+          monumental battle of finding sexual freedom by yourself, but rather, he expects for you
+          to fight that battle alongside brothers who are also striving towards the same goal. If
+          you are serious about finding freedom, speak with the pastor or one of the elders, and
+          they will try to connect you with another man in the church who is fighting the good
+          fight so that you are not alone in your struggle.
         </p>
-        <p class="text-ink-muted">
-          Passive resistance is not a strategy; you will not drift into holiness. Freedom from
-          pornography requires an intentional, aggressive pursuit of purity. While tools and
-          accountability partners are useful reinforcements, they are ultimately powerless if the
-          heart remains unchanged. The battle is not won by external mechanics, but by the internal
-          transformation that comes from saturating your mind with the Word of God and the supreme
-          desirability of Christ. You must out-feast the flesh on the glories of the Gospel. God,
-          and his kingdom, must become more desirable to you than the wicked and poisonous treasures
-          of this age.
-        </p>
-        <div class="rounded-2xl bg-sand p-4 text-sm text-ink ring-1 ring-amber-200/80">
-          <p class="font-semibold text-brand-dark">Don’t fight alone</p>
-          <p class="mt-1 text-ink-muted">
-            Likewise, Christians are called to “bear one another’s burdens” (
-            <a
-              href="https://www.biblegateway.com/passage/?search=Galatians+6:1-2&version=ESVUK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
-            >
-              Galatians 6:1–2 &nearr;
-            </a>
-            , which is specifically talking about sin). God does not expect for you to fight the
-            monumental battle of finding sexual freedom by yourself, but rather, he expects for you
-            to fight that battle alongside brothers who are also striving towards the same goal. If
-            you are serious about finding freedom, speak with the pastor or one of the elders, and
-            they will try to connect you with another man in the church who is fighting the good
-            fight so that you are not alone in your struggle.
-          </p>
-        </div>
       </div>
     </section>
 
     <!-- Primary Resource Hub -->
     <section id="primary-hub" class="scroll-mt-36">
-      <div class="rounded-3xl bg-brand p-6 text-white shadow-sm sm:p-8">
-        <p class="text-xs font-bold tracking-wider text-sun uppercase">Start Here — Primary Resource Hub</p>
-        <h2 class="mt-2 font-serif text-2xl font-semibold text-white sm:text-3xl">
+      <div class="rounded-xl bg-brand-dark p-6 text-white sm:p-8">
+        <p class="text-xs font-semibold tracking-[0.14em] text-sun uppercase">Start Here — Primary Resource Hub</p>
+        <h2 class="mt-2 font-serif text-2xl font-medium text-white sm:text-3xl">
           Desiring God: All Resources on Pornography
         </h2>
-        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/90 sm:text-base">
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
           <strong class="text-sun">Pastor’s Endorsement:</strong> This is the most comprehensive and
           "helpful" collection of Christian resources that I know of on this subject. It contains
           many articles, podcasts, and sermons that tackle the issue from a ton of different
@@ -187,7 +185,7 @@ const resourceGroups: {
           resist temptation, you will find it here. It is an indispensable library for any man
           serious about saturating his mind with the truth of God to defeat the lies of lust.
         </p>
-        <p class="mt-2 text-sm text-white/80">
+        <p class="mt-2 text-sm text-slate-300">
           I highly recommend that you check this out before looking at any of the below resources.
         </p>
         <div class="mt-5">
@@ -195,7 +193,7 @@ const resourceGroups: {
             href="https://www.desiringgod.org/topics/pornography/all"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-brand-dark shadow-xs transition hover:bg-amber-300"
+            class="inline-flex items-center gap-2 rounded-md bg-sun px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-sun-dark"
           >
             Open Desiring God Pornography Library &nearr;
           </a>
@@ -203,18 +201,18 @@ const resourceGroups: {
       </div>
     </section>
 
-    <!-- Passages to Memorise (Collapsible with Compact Rows) -->
+    <!-- Passages to Memorise (Collapsible with Clean Editorial Rows) -->
     <section id="scripture-memory" class="scroll-mt-36">
-      <details class="faq-item rounded-3xl bg-white p-6 shadow-xs ring-1 ring-amber-200/80 sm:p-8">
+      <details class="faq-item border-t border-stone-200 pt-6">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
           <div>
-            <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+            <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
               Sword of the Spirit · Choose 15 of {memoryPassages.length}
             </p>
-            <h2 class="mt-1 font-serif text-2xl font-semibold text-brand-dark sm:text-3xl">
+            <h2 class="mt-1 font-serif text-2xl font-medium text-brand-dark sm:text-3xl">
               Passages to Memorise
             </h2>
-            <p class="mt-1 text-xs text-ink-muted sm:text-sm">
+            <p class="mt-1 text-sm text-ink-muted">
               Why Scripture memory matters + 20 key passages with ESV links.
             </p>
           </div>
@@ -232,9 +230,9 @@ const resourceGroups: {
           </svg>
         </summary>
 
-        <div class="mt-6 border-t border-amber-200/80 pt-6">
-          <div class="mb-6 rounded-2xl bg-sand/70 p-5 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/80">
-            <p class="font-semibold text-brand-dark">Why Scripture Memory?</p>
+        <div class="mt-6">
+          <div class="mb-6 rounded-r-lg border-l-2 border-sun bg-sand p-5 text-sm leading-relaxed text-ink-muted">
+            <p class="font-serif text-base font-medium text-brand-dark">Why Scripture Memory?</p>
             <p class="mt-1.5">
               In the Armour of God, the only offensive weapon mentioned is the "Sword of the Spirit,
               which is the word of God" (
@@ -242,7 +240,7 @@ const resourceGroups: {
                 href="https://www.biblegateway.com/passage/?search=Ephesians+6:17&version=ESVUK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
               >
                 Ephesians 6:17 &nearr;
               </a>
@@ -263,15 +261,15 @@ const resourceGroups: {
             </p>
           </div>
 
-          <ul class="divide-y divide-amber-100 rounded-2xl border border-amber-200/80 bg-cream/40">
+          <ul class="divide-y divide-stone-200 border-y border-stone-200">
             {memoryPassages.map((passage) => (
-              <li class="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <li class="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <div class="min-w-0 flex-1">
                   <a
                     href={passage.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="font-serif text-base font-semibold text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                    class="font-serif text-lg font-medium text-brand-dark transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                   >
                     {passage.reference}
                   </a>
@@ -283,7 +281,7 @@ const resourceGroups: {
                   href={passage.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="shrink-0 self-start rounded-full bg-brand-light px-3 py-1 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white"
+                  class="shrink-0 self-start text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                 >
                   Read ESV &nearr;
                 </a>
@@ -295,20 +293,20 @@ const resourceGroups: {
     </section>
 
     <!-- Collapsible Resource Groups (Books, YouTube Sermons, Articles, Sermons, Courses, Classics) -->
-    <div class="space-y-4">
-      <p class="text-xs font-bold tracking-wider text-ink-muted uppercase">
+    <div class="space-y-6">
+      <p class="text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">
         Browse Recommended Resources by Format (click any section to expand)
       </p>
       {
         resourceGroups.map((group) => (
           <section id={group.id} class="scroll-mt-36">
-            <details class="faq-item rounded-3xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 sm:p-6">
+            <details class="faq-item border-t border-stone-200 pt-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
                 <div>
-                  <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+                  <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
                     {group.eyebrow} · {group.items.length} resources
                   </p>
-                  <h2 class="mt-0.5 font-serif text-xl font-semibold text-brand-dark sm:text-2xl">
+                  <h2 class="mt-0.5 font-serif text-2xl font-medium text-brand-dark">
                     {group.title}
                   </h2>
                 </div>
@@ -326,25 +324,13 @@ const resourceGroups: {
                 </svg>
               </summary>
 
-              <div
-                class:list={[
-                  'mt-6 grid gap-4 border-t border-amber-200/80 pt-6',
-                  group.id === 'books' || group.id === 'classics'
-                    ? 'md:grid-cols-2'
-                    : 'sm:grid-cols-2 lg:grid-cols-3',
-                ]}
-              >
+              <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
                 {group.items.map((item) => {
                   const img = item.imageKey ? imageLookup[item.imageKey] : undefined;
                   const isBook = item.imageKind === 'book';
                   const isAvatar = item.imageKind === 'avatar';
                   return (
-                    <article
-                      class:list={[
-                        'flex rounded-2xl bg-cream/60 p-5 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs',
-                        isBook ? 'flex-col gap-4 sm:flex-row' : 'flex-col',
-                      ]}
-                    >
+                    <article class="flex gap-4 border-t border-stone-200/80 pt-5">
                       {isBook && img && (
                         <a
                           href={item.url}
@@ -353,7 +339,7 @@ const resourceGroups: {
                           class="group shrink-0 self-start"
                           aria-label={`Find ${item.title}`}
                         >
-                          <div class="w-20 overflow-hidden rounded-lg bg-sand shadow-sm ring-1 ring-black/10 sm:w-24">
+                          <div class="w-20 overflow-hidden rounded-md bg-sand shadow-md ring-1 ring-black/10 sm:w-24">
                             <Image
                               src={img}
                               alt={`Book cover of ${item.title}`}
@@ -364,79 +350,56 @@ const resourceGroups: {
                         </a>
                       )}
 
-                      <div class="flex min-w-0 flex-1 flex-col">
-                        {!isBook && img ? (
-                          <div class="flex items-center gap-3.5">
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class:list={[
-                                'shrink-0 overflow-hidden ring-1 transition hover:ring-brand',
-                                isAvatar
-                                  ? 'h-12 w-12 rounded-full ring-2 ring-amber-200/90'
-                                  : 'flex h-12 w-12 items-center justify-center rounded-xl bg-white ring-amber-200/90',
-                              ]}
-                              aria-label={item.title}
-                            >
-                              <Image
-                                src={img}
-                                alt={`${item.author ?? item.title} image`}
-                                width={96}
-                                height={96}
-                                class:list={[
-                                  'h-full w-full object-cover',
-                                  isAvatar ? 'object-top' : '',
-                                ]}
-                              />
-                            </a>
-                            <div class="min-w-0">
-                              {item.author && (
-                                <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
-                                  {item.author}
-                                </p>
-                              )}
-                              <h3 class="mt-0.5 font-serif text-lg leading-snug font-semibold text-brand-dark">
-                                <a
-                                  href={item.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                                >
-                                  {item.title}
-                                </a>
-                              </h3>
-                            </div>
-                          </div>
-                        ) : (
-                          <div>
-                            {item.author && (
-                              <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
-                                {item.author}
-                              </p>
-                            )}
-                            <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
-                              <a
-                                href={item.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                              >
-                                {item.title}
-                              </a>
-                            </h3>
-                          </div>
-                        )}
+                      {!isBook && img && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class:list={[
+                            'shrink-0 self-start overflow-hidden rounded-lg shadow-xs ring-1 ring-black/10',
+                            isAvatar ? 'h-16 w-16' : 'flex h-14 w-14 items-center justify-center bg-white',
+                          ]}
+                          aria-label={item.title}
+                        >
+                          <Image
+                            src={img}
+                            alt={`${item.author ?? item.title} image`}
+                            width={128}
+                            height={128}
+                            class:list={[
+                              'h-full w-full object-cover',
+                              isAvatar ? 'object-top' : '',
+                            ]}
+                          />
+                        </a>
+                      )}
 
-                        <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
-                          {item.description}
-                        </p>
-                        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
+                      <div class="flex min-w-0 flex-1 flex-col">
+                        {item.author && (
+                          <p class="text-xs font-semibold tracking-wide text-accent-dark uppercase">
+                            {item.author}
+                          </p>
+                        )}
+                        <h3 class="mt-0.5 font-serif text-xl leading-snug font-medium text-brand-dark">
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                            class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
+                          >
+                            {item.title}
+                          </a>
+                        </h3>
+
+                        <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                          {item.description}
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                           >
                             {item.ctaLabel} &nearr;
                           </a>
@@ -445,7 +408,7 @@ const resourceGroups: {
                               href={item.scripture.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                              class="inline-flex items-center gap-1 rounded-sm bg-sand px-2 py-0.5 text-xs font-medium text-accent-dark transition-colors hover:bg-sun-soft"
                             >
                               {item.scripture.reference} &nearr;
                             </a>
@@ -463,13 +426,13 @@ const resourceGroups: {
 
       <!-- Top 3 Accountability Tools (Collapsible) -->
       <section id="tools" class="scroll-mt-36">
-        <details class="faq-item rounded-3xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 sm:p-6">
+        <details class="faq-item border-t border-stone-200 pt-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
             <div>
-              <p class="text-xs font-bold tracking-wider text-accent-dark uppercase">
+              <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
                 Accountability Software · 3 tools
               </p>
-              <h2 class="mt-0.5 font-serif text-xl font-semibold text-brand-dark sm:text-2xl">
+              <h2 class="mt-0.5 font-serif text-2xl font-medium text-brand-dark">
                 Top 3 Tools (Accountability)
               </h2>
             </div>
@@ -487,8 +450,8 @@ const resourceGroups: {
             </svg>
           </summary>
 
-          <div class="mt-6 border-t border-amber-200/80 pt-6">
-            <p class="mb-6 rounded-2xl bg-sand/70 p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-amber-200/70">
+          <div class="mt-6">
+            <p class="mb-6 rounded-r-lg border-l-2 border-sun bg-sand p-4 text-sm leading-relaxed text-ink-muted">
               <em>
                 Note: Technology cannot change a wicked heart, but helps us to “make no provision
                 for the flesh” (
@@ -496,7 +459,7 @@ const resourceGroups: {
                   href="https://www.biblegateway.com/passage/?search=Romans+13:14&version=ESVUK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                  class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
                 >
                   Romans 13:14 &nearr;
                 </a>
@@ -506,18 +469,18 @@ const resourceGroups: {
               worthwhile if it can help you transition to freedom.
             </p>
 
-            <div class="grid gap-5 md:grid-cols-3">
+            <div class="grid gap-x-8 gap-y-6 md:grid-cols-3">
               {accountabilityTools.map((tool) => {
                 const logo = tool.logoKey ? imageLookup[tool.logoKey] : undefined;
                 return (
-                  <article class="flex flex-col rounded-2xl bg-cream/60 p-6 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
+                  <article class="flex flex-col border-t border-stone-200 pt-5">
                     <div class="flex items-center gap-3.5">
                       {logo && (
                         <a
                           href={tool.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-amber-200/90 transition hover:ring-brand"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-stone-200"
                           aria-label={`Visit ${tool.name}`}
                         >
                           <Image
@@ -529,12 +492,12 @@ const resourceGroups: {
                           />
                         </a>
                       )}
-                      <h3 class="font-serif text-xl font-semibold text-brand-dark">
+                      <h3 class="font-serif text-xl font-medium text-brand-dark">
                         <a
                           href={tool.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                          class="transition-colors hover:text-brand hover:underline hover:decoration-sun hover:underline-offset-4"
                         >
                           {tool.name}
                         </a>
@@ -543,12 +506,12 @@ const resourceGroups: {
                     <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
                       <strong class="text-brand-dark">Strength:</strong> {tool.strength}
                     </p>
-                    <div class="mt-4 border-t border-amber-100 pt-3">
+                    <div class="mt-3">
                       <a
                         href={tool.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-accent-dark"
                       >
                         Visit {tool.name} &nearr;
                       </a>
@@ -558,15 +521,15 @@ const resourceGroups: {
               })}
             </div>
 
-            <blockquote class="mt-6 rounded-2xl border-l-4 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
+            <blockquote class="mt-8 rounded-r-lg border-l-2 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
               “How can a young man keep his way pure? By guarding it according to your word.”
-              <span class="mt-1 block font-sans text-xs font-bold not-italic">
+              <span class="mt-1 block font-sans text-xs font-semibold not-italic">
                 —{' '}
                 <a
                   href="https://www.biblegateway.com/passage/?search=Psalm+119:9&version=ESVUK"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+                  class="text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
                 >
                   Psalm 119:9 &nearr;
                 </a>
@@ -578,23 +541,21 @@ const resourceGroups: {
     </div>
 
     <!-- Things to Do NOW -->
-    <section id="action-steps" class="scroll-mt-36">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-terracotta/30 pb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-terracotta uppercase">
-            Immediate Practical Steps
-          </p>
-          <h2 class="mt-1 text-3xl font-semibold text-brand-dark">Things to Do NOW</h2>
-        </div>
+    <section id="action-steps" class="scroll-mt-36 border-t border-stone-200 pt-10">
+      <div class="mb-6">
+        <p class="text-xs font-semibold tracking-[0.14em] text-terracotta uppercase">
+          Immediate Practical Steps
+        </p>
+        <h2 class="mt-1 text-3xl font-medium text-brand-dark">Things to Do NOW</h2>
       </div>
 
-      <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+      <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-muted">
         According to the Scriptures, we are to make no provision for the flesh (
         <a
           href="https://www.biblegateway.com/passage/?search=Romans%2013%3A11-14&version=ESVUK"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-terracotta"
+          class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-2 hover:text-brand-dark"
         >
           Romans 13:11–14 &nearr;
         </a>
@@ -602,15 +563,15 @@ const resourceGroups: {
         walk home past the bar if you are a drunk).
       </p>
 
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
         {
           thingsToDoNow.map((step) => (
-            <article class="flex gap-4 rounded-2xl border-l-4 border-l-terracotta/70 bg-white p-5 shadow-xs ring-1 ring-amber-200/80">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">
-                {step.number}
+            <article class="flex gap-4 border-l-2 border-terracotta/75 pl-4">
+              <span class="w-7 shrink-0 font-serif text-2xl leading-none font-medium text-terracotta">
+                {String(step.number).padStart(2, '0')}
               </span>
               <div>
-                <h3 class="font-serif text-base font-semibold text-brand-dark">{step.title}</h3>
+                <h3 class="font-serif text-lg font-medium text-brand-dark">{step.title}</h3>
                 <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{step.description}</p>
               </div>
             </article>
@@ -618,29 +579,29 @@ const resourceGroups: {
         }
       </div>
 
-      <div class="mt-6 rounded-2xl bg-brand p-6 text-white shadow-xs">
-        <p class="text-sm leading-relaxed text-white/95 sm:text-base">
-          The road towards recovery includes using your <strong>“strong” moments</strong> to make it
-          easier to resist temptation in your <strong>weak moments</strong>—that’s what “making no
+      <div class="mt-10 rounded-xl bg-brand-dark p-6 text-white sm:p-8">
+        <p class="text-sm leading-relaxed text-slate-200 sm:text-base">
+          The road towards recovery includes using your <strong class="text-white">“strong” moments</strong> to make it
+          easier to resist temptation in your <strong class="text-white">weak moments</strong>—that’s what “making no
           provision for sin” means.
         </p>
       </div>
     </section>
 
-    <!-- Explore Other Categories Switcher -->
-    <div class="rounded-3xl bg-sand p-6 ring-1 ring-amber-200/80 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-serif text-xl font-semibold text-brand-dark">
+    <!-- Warm Deep-Navy Library Category Index -->
+    <div class="rounded-xl bg-brand-dark p-6 text-white sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-serif text-xl font-medium text-white">
           Explore Other Resource Categories
         </h2>
         <a
           href={withBase('/resources')}
-          class="text-xs font-bold text-brand hover:text-terracotta"
+          class="text-xs font-semibold text-sun transition-colors hover:text-amber-200"
         >
           Back to Directory &rarr;
         </a>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">
+      <div class="mt-5 flex flex-wrap gap-2">
         {
           resourceCategories.map((cat) => {
             const isCurrent = cat.slug === 'pursuing-holiness-and-honour';
@@ -649,10 +610,10 @@ const resourceGroups: {
                 href={withBase(cat.href)}
                 aria-current={isCurrent ? 'page' : undefined}
                 class:list={[
-                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                  'inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors',
                   isCurrent
-                    ? 'bg-brand text-white shadow-xs'
-                    : 'bg-white text-brand-dark ring-1 ring-amber-200/90 hover:bg-sun-soft',
+                    ? 'bg-sun font-semibold text-brand-dark'
+                    : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white',
                 ]}
               >
                 {cat.shortTitle}

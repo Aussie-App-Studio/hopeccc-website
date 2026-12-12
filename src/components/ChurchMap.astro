@@ -5,7 +5,7 @@ import { siteConfig } from '../data/site';
 const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
 ---
 
-<div class="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-amber-200/80">
+<div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
   <div class="relative h-80 w-full bg-sand">
     <div
       id="hopeccc-map"
@@ -26,7 +26,7 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
     <button
       type="button"
       id="hopeccc-map-recenter"
-      class="hidden cursor-pointer absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-brand-dark shadow-md ring-1 ring-amber-200 transition hover:bg-sun"
+      class="hidden cursor-pointer absolute bottom-3 left-3 z-10 rounded-md border border-stone-300 bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-dark shadow-sm transition-colors hover:bg-sand"
       title="Recenter map on Hope Church"
     >
       Recenter on Church
@@ -34,7 +34,7 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
   </div>
 
   <!-- Directions bar for both Apple Maps (iPhone) and Google Maps (Android / Web) -->
-  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-amber-200/70 bg-cream px-5 py-3.5">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 bg-sand px-5 py-3.5">
     <p class="text-xs font-medium text-ink-muted">
       74 Marsden Rd, St Marys NSW 2760
     </p>
@@ -44,7 +44,7 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="directions-click"
-        class="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-brand-dark ring-1 ring-amber-300/80 transition hover:bg-sand"
+        class="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-brand-light"
       >
         Apple Maps &nearr;
       </a>
@@ -53,7 +53,7 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="directions-click"
-        class="inline-flex items-center gap-1 rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-dark"
+        class="inline-flex items-center gap-1 rounded-md bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
       >
         Google Maps &nearr;
       </a>
@@ -136,22 +136,22 @@ const { lat, lng, full, mapsUrl, appleMapsUrl } = siteConfig.address;
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
-    // Custom Hope CCC branded pin (deep church blue + glowing sunbeam gold ring)
+    // Custom Hope CCC branded pin (deep church blue + gold ring)
     const pin = document.createElement('div');
     pin.setAttribute('aria-label', name);
     pin.style.width = '24px';
     pin.style.height = '24px';
     pin.style.borderRadius = '9999px';
-    pin.style.background = '#1d3557';
+    pin.style.background = '#1b3154';
     pin.style.border = '3px solid #ffffff';
-    pin.style.boxShadow = '0 0 0 5px rgba(245, 183, 0, 0.55), 0 4px 12px rgba(21, 38, 66, 0.4)';
+    pin.style.boxShadow = '0 0 0 4px rgba(240, 184, 0, 0.55), 0 4px 12px rgba(19, 34, 59, 0.35)';
     pin.style.cursor = 'pointer';
 
     const popup = new maplibregl.Popup({ offset: 18, closeButton: false }).setHTML(`
-      <div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 2px 4px;">
-        <div style="font-weight: 700; color: #152642; font-size: 13px;">${name}</div>
-        <div style="color: #4b5568; font-size: 12px; margin-top: 2px;">${address}</div>
-        <div style="color: #c84b31; font-weight: 600; font-size: 11px; margin-top: 4px;">${service}</div>
+      <div style="font-family: 'Inter', system-ui, sans-serif; padding: 2px 4px;">
+        <div style="font-weight: 600; color: #13223b; font-size: 13px;">${name}</div>
+        <div style="color: #525a6a; font-size: 12px; margin-top: 2px;">${address}</div>
+        <div style="color: #92510a; font-weight: 600; font-size: 11px; margin-top: 4px;">${service}</div>
       </div>
     `);
 

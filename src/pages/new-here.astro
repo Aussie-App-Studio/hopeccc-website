@@ -23,18 +23,18 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
   <!-- Essentials Grid -->
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-6 md:grid-cols-3">
-      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
-        <p class="text-xs font-bold tracking-wider text-accent uppercase">Service Time</p>
-        <h2 class="mt-2 text-2xl font-bold text-ink">Sundays at 9:30 AM</h2>
+      <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">Service Time</p>
+        <h2 class="mt-2 text-2xl font-medium text-brand-dark">Sundays at 9:30 AM</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          We also hold special services on <strong>Good Friday</strong> and{' '}
-          <strong>Christmas Day</strong> at 9:30 AM.
+          We also hold special services on <strong class="font-semibold text-ink">Good Friday</strong> and{' '}
+          <strong class="font-semibold text-ink">Christmas Day</strong> at 9:30 AM.
         </p>
       </div>
 
-      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
-        <p class="text-xs font-bold tracking-wider text-accent uppercase">Location</p>
-        <h2 class="mt-2 text-2xl font-bold text-ink">74 Marsden Road</h2>
+      <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">Location</p>
+        <h2 class="mt-2 text-2xl font-medium text-brand-dark">74 Marsden Road</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
           St Marys NSW 2760 — located in Sydney’s western suburbs, between Blacktown and Penrith.
         </p>
@@ -42,21 +42,21 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           href={siteConfig.address.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-accent"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
         >
           Open in Google Maps &rarr;
         </a>
       </div>
 
-      <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
-        <p class="text-xs font-bold tracking-wider text-accent uppercase">Got a Question?</p>
-        <h2 class="mt-2 text-2xl font-bold text-ink">Call Us Anytime</h2>
+      <div class="rounded-xl border border-stone-200 bg-white p-6">
+        <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">Got a Question?</p>
+        <h2 class="mt-2 text-2xl font-medium text-brand-dark">Call Us Anytime</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
           We’d be happy to chat before you visit.
         </p>
         <a
           href={siteConfig.contact.phoneHref}
-          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-accent"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
         >
           {siteConfig.contact.phoneDisplay} &rarr;
         </a>
@@ -68,39 +68,39 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
   <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-2">
       <div class="space-y-6">
-        <h2 class="text-3xl font-bold text-ink">What happens on Sunday?</h2>
+        <h2 class="text-3xl font-medium text-brand-dark">What happens on Sunday?</h2>
         <p class="text-base leading-relaxed text-ink-muted">
           When we gather on Sunday mornings, we meet not just for an event, but as a church family
           expressing our relationship with God and each other. Our worship holds together awe of a
           great and powerful God and joy in his love for us.
         </p>
-        <ul class="space-y-3 text-base text-ink-muted">
+        <ul class="space-y-3.5 text-base text-ink-muted">
           <li class="flex gap-3">
-            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sun-dark" aria-hidden="true"></span>
             <span>
-              <strong class="text-ink">Theologically Rich Worship &amp; Expository Preaching:</strong>{' '}
+              <strong class="font-semibold text-ink">Theologically Rich Worship &amp; Expository Preaching:</strong>{' '}
               We sing joy-filled, Scripture-shaped songs, read the Bible, pray together, and hear
               clear, book-by-book expository preaching that applies God’s word to everyday life.
             </span>
           </li>
           <li class="flex gap-3">
-            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sun-dark" aria-hidden="true"></span>
             <span>
-              <strong class="text-ink">Coffee &amp; Morning Tea:</strong> After the service, we
+              <strong class="font-semibold text-ink">Coffee &amp; Morning Tea:</strong> After the service, we
               serve coffee and tea with a bite to eat — a relaxed opportunity for good conversation
               and to get to know you if you’re visiting.
             </span>
           </li>
           <li class="flex gap-3">
-            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sun-dark" aria-hidden="true"></span>
             <span>
-              <strong class="text-ink">Watch Online First:</strong> Want a feel for a Sunday
+              <strong class="font-semibold text-ink">Watch Online First:</strong> Want a feel for a Sunday
               service before coming in person? You can watch previous services anytime on our{' '}
               <a
                 href={siteConfig.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-medium text-brand underline hover:text-accent"
+                class="font-medium text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark"
               >
                 YouTube channel (@hopecccstmarys)
               </a>.
@@ -109,7 +109,7 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
         </ul>
       </div>
 
-      <div class="overflow-hidden rounded-2xl shadow-lg ring-1 ring-stone-200">
+      <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
         <Image
           src={sundayWorship}
           alt="Sunday worship service at Hope Christian Community Church"
@@ -121,22 +121,24 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
   </section>
 
   <!-- Kids & Safe Spaces -->
-  <section class="bg-sand py-16">
+  <section class="border-y border-stone-200 bg-sand py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-center gap-10 lg:grid-cols-3">
         <div class="space-y-4 lg:col-span-2">
-          <p class="text-sm font-bold tracking-wider text-accent uppercase">Families &amp; Children</p>
-          <h2 class="text-3xl font-bold text-ink">Sunday School &amp; Kids</h2>
+          <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">
+            Families &amp; Children
+          </p>
+          <h2 class="text-3xl font-medium text-brand-dark">Sunday School &amp; Kids</h2>
           <p class="text-base leading-relaxed text-ink-muted">
             Kids are very welcome at Hope Church! During the morning service,{' '}
-            <strong class="text-ink">Sunday School</strong> runs for children aged{' '}
-            <strong class="text-ink">5–12</strong>, helping them learn from the Bible in an
+            <strong class="font-semibold text-ink">Sunday School</strong> runs for children aged{' '}
+            <strong class="font-semibold text-ink">5–12</strong>, helping them learn from the Bible in an
             interactive and age-appropriate way. All teachers and volunteers maintain current{' '}
-            <strong class="text-ink">Working with Children Checks</strong> and{' '}
-            <strong class="text-ink">Creating Safe Spaces</strong> training.
+            <strong class="font-semibold text-ink">Working with Children Checks</strong> and{' '}
+            <strong class="font-semibold text-ink">Creating Safe Spaces</strong> training.
           </p>
         </div>
-        <div class="flex flex-col items-start gap-4 rounded-2xl bg-white p-6 shadow-xs ring-1 ring-stone-200/80">
+        <div class="flex flex-col items-start gap-4 rounded-xl border border-stone-200 bg-white p-6">
           <Image
             src={safeSpacesBadge}
             alt="Creating Safe Spaces accreditation badge"
@@ -150,7 +152,7 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
             href={siteConfig.safeSpaces.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand hover:text-accent"
+            class="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
           >
             NSW Office of the Children’s Guardian &rarr;
           </a>
@@ -162,7 +164,7 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
   <!-- Who Is Jesus? -->
   <section id="who-is-jesus" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-2">
-      <div class="overflow-hidden rounded-2xl shadow-md ring-1 ring-amber-200/80" data-reveal="scale">
+      <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
         <Image
           src={churchBuilding}
           alt="Hope Christian Community Church building in St Marys"
@@ -171,9 +173,9 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
         />
       </div>
 
-      <div class="space-y-5" data-reveal data-reveal-delay="1">
-        <p class="text-sm font-bold tracking-wider text-accent uppercase">Who Is Jesus?</p>
-        <h2 class="text-3xl font-bold text-ink">The Difference Jesus Makes</h2>
+      <div class="space-y-5">
+        <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">Who Is Jesus?</p>
+        <h2 class="text-3xl font-medium text-brand-dark">The Difference Jesus Makes</h2>
         <p class="text-base leading-relaxed text-ink-muted">
           Jesus is at the heart of everything we do. He lived around 2,000 years ago and made
           extraordinary claims: to be the ultimate source of truth, the clearest expression of God’s
@@ -185,16 +187,16 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           today. If you’re curious about Christianity or have questions about Jesus, we’d love to
           chat and explore who he is together.
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
+        <div class="flex flex-wrap gap-3.5 pt-2">
           <a
             href={withBase('/ministries')}
-            class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark"
+            class="inline-flex items-center justify-center rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
           >
             Explore Intro to Christianity Course
           </a>
           <a
             href={withBase('/contact')}
-            class="inline-flex items-center justify-center rounded-full bg-sand px-6 py-3 text-sm font-semibold text-brand-dark ring-1 ring-amber-300/70 transition hover:bg-sun-soft"
+            class="inline-flex items-center justify-center rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-sand"
           >
             Get in Touch
           </a>
@@ -204,11 +206,11 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
   </section>
 
   <!-- Interactive First Time Visiting? FAQ Accordions -->
-  <section class="bg-sand py-16 sm:py-20">
+  <section class="border-t border-stone-200 bg-sand py-16 sm:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="text-center" data-reveal>
-        <p class="text-sm font-bold tracking-wider text-terracotta uppercase">Quick Answers</p>
-        <h2 class="mt-2 text-3xl font-semibold text-brand-dark sm:text-4xl">
+      <div class="text-center">
+        <p class="text-xs font-semibold tracking-[0.14em] text-accent-dark uppercase">Quick Answers</p>
+        <h2 class="mt-2 text-3xl font-medium text-brand-dark sm:text-4xl">
           First Time Visiting?
         </h2>
         <p class="mt-2 text-base text-ink-muted">
@@ -216,11 +218,11 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
         </p>
       </div>
 
-      <div class="mt-10 space-y-3" data-reveal data-reveal-delay="1">
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun" open>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+      <div class="mt-10 space-y-3">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>Will I fit in?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -232,10 +234,10 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           </p>
         </details>
 
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>What should I wear?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -246,10 +248,10 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           </p>
         </details>
 
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>Is there stuff for my kids?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -263,10 +265,10 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           </p>
         </details>
 
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>Will I be put on the spot or expected to give money?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -276,10 +278,10 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           </p>
         </details>
 
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>What happens after the service?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
@@ -289,16 +291,16 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
           </p>
         </details>
 
-        <details class="faq-item group rounded-2xl bg-white p-5 shadow-xs ring-1 ring-amber-200/80 open:ring-sun">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-semibold text-brand-dark">
+        <details class="faq-item group rounded-xl border border-stone-200 bg-white p-5 open:border-brand/35">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-brand-dark">
             <span>Can I watch a service online before visiting?</span>
-            <svg class="faq-chevron h-5 w-5 shrink-0 text-terracotta transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <svg class="faq-chevron h-5 w-5 shrink-0 text-brand transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted">
             Yes! You can watch recent Sunday sermons right on our{' '}
-            <a href={withBase('/sermons')} class="font-semibold text-brand underline hover:text-terracotta">
+            <a href={withBase('/sermons')} class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark">
               Sermons page
             </a>{' '}
             or browse our full livestream archive on{' '}
@@ -306,7 +308,7 @@ import safeSpacesBadge from '../assets/images/safe-spaces-badge.jpg';
               href={siteConfig.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-brand underline hover:text-terracotta"
+              class="font-semibold text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark"
             >
               YouTube (@hopecccstmarys)
             </a>.

@@ -22,14 +22,14 @@ import churchBuilding from '../assets/images/church-building.png';
     <div class="grid gap-10 lg:grid-cols-2">
       <!-- Contact Details -->
       <div class="space-y-6">
-        <div class="rounded-2xl bg-white p-8 shadow-xs ring-1 ring-stone-200/80 space-y-6">
+        <div class="space-y-6 rounded-xl border border-stone-200 bg-white p-8">
           <div>
-            <p class="text-xs font-bold tracking-wider text-accent uppercase">Phone</p>
-            <p class="mt-1 text-2xl font-bold text-ink">
+            <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">Phone</p>
+            <p class="mt-1 font-serif text-2xl font-medium text-brand-dark">
               <a
                 href={siteConfig.contact.phoneHref}
                 data-umami-event="phone-click"
-                class="text-brand hover:text-accent"
+                class="text-brand transition-colors hover:text-brand-dark"
               >
                 {siteConfig.contact.phoneDisplay}
               </a>
@@ -37,11 +37,11 @@ import churchBuilding from '../assets/images/church-building.png';
           </div>
 
           <div>
-            <p class="text-xs font-bold tracking-wider text-accent uppercase">
+            <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
               Street &amp; Mailing Address
             </p>
             <address class="mt-1 not-italic text-base text-ink-muted">
-              <strong class="text-ink">{siteConfig.name}</strong><br />
+              <strong class="font-semibold text-ink">{siteConfig.name}</strong><br />
               {siteConfig.address.street}<br />
               {siteConfig.address.suburb} {siteConfig.address.state} {siteConfig.address.postcode},{' '}
               {siteConfig.address.country}
@@ -51,14 +51,16 @@ import churchBuilding from '../assets/images/church-building.png';
               target="_blank"
               rel="noopener noreferrer"
               data-umami-event="directions-click"
-              class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent"
+              class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
             >
               Get Directions in Google Maps &rarr;
             </a>
           </div>
 
           <div>
-            <p class="text-xs font-bold tracking-wider text-accent uppercase">Sunday Services</p>
+            <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
+              Sunday Services
+            </p>
             <p class="mt-1 text-base font-semibold text-ink">{siteConfig.services.sundaySummary}</p>
             <p class="text-sm text-ink-muted">{siteConfig.services.specialServices}</p>
           </div>
@@ -67,18 +69,20 @@ import churchBuilding from '../assets/images/church-building.png';
           {
             siteConfig.contact.email ? (
               <div>
-                <p class="text-xs font-bold tracking-wider text-accent uppercase">Email</p>
+                <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
+                  Email
+                </p>
                 <p class="mt-1 text-base">
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    class="font-medium text-brand hover:underline"
+                    class="font-medium text-brand underline decoration-sun-dark/70 underline-offset-4 hover:text-brand-dark"
                   >
                     {siteConfig.contact.email}
                   </a>
                 </p>
               </div>
             ) : (
-              <div class="rounded-xl border border-amber-200 bg-accent-light/70 p-4 text-sm text-ink-muted">
+              <div class="rounded-lg border border-stone-200 bg-sand p-4 text-sm text-ink-muted">
                 <strong class="text-ink">Email Address:</strong>{' '}
                 <em>
                   TODO: Add an official church email address in <code>src/data/site.ts</code> (none
@@ -89,13 +93,15 @@ import churchBuilding from '../assets/images/church-building.png';
           }
 
           <div class="border-t border-stone-200 pt-5">
-            <p class="text-xs font-bold tracking-wider text-accent uppercase">Connect Online</p>
-            <div class="mt-3 flex flex-wrap gap-3">
+            <p class="text-xs font-semibold tracking-[0.12em] text-accent-dark uppercase">
+              Connect Online
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
               <a
                 href={siteConfig.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-full bg-sand px-4 py-2 text-sm font-semibold text-ink transition hover:bg-stone-200"
+                class="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-brand-dark transition-colors hover:border-brand/40 hover:bg-sand"
               >
                 Facebook
               </a>
@@ -103,7 +109,7 @@ import churchBuilding from '../assets/images/church-building.png';
                 href={siteConfig.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-full bg-sand px-4 py-2 text-sm font-semibold text-ink transition hover:bg-stone-200"
+                class="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-brand-dark transition-colors hover:border-brand/40 hover:bg-sand"
               >
                 YouTube
               </a>
@@ -114,7 +120,7 @@ import churchBuilding from '../assets/images/church-building.png';
 
       <!-- Building Photo & Map -->
       <div class="space-y-6">
-        <div class="overflow-hidden rounded-2xl shadow-md ring-1 ring-stone-200">
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
           <Image
             src={churchBuilding}
             alt="Hope Christian Community Church building at 74 Marsden Road, St Marys"

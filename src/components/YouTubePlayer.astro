@@ -33,14 +33,14 @@ const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
       alt={`${title} — sermon video thumbnail`}
       loading="lazy"
       decoding="async"
-      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
     />
     <span
-      class="absolute inset-0 flex items-center justify-center bg-brand-dark/20 transition duration-300 group-hover:bg-brand-dark/10"
+      class="absolute inset-0 flex items-center justify-center bg-brand-dark/25 transition duration-300 group-hover:bg-brand-dark/15"
     >
       <span
         class:list={[
-          'flex items-center justify-center rounded-full bg-sun text-brand-dark shadow-lg transition duration-300 group-hover:scale-110 group-hover:bg-white',
+          'flex items-center justify-center rounded-full bg-white/95 text-brand-dark shadow-md transition duration-200 group-hover:bg-sun',
           large ? 'h-16 w-16' : 'h-14 w-14',
         ]}
       >
@@ -58,17 +58,17 @@ const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
       badge && (
         <span
           class:list={[
-            'absolute rounded-full px-3 py-1 text-xs font-bold shadow-xs backdrop-blur-xs',
+            'absolute rounded-md px-2.5 py-1 text-xs font-semibold shadow-xs',
             badgeVariant === 'sun'
-              ? 'top-4 left-4 bg-sun text-brand-dark'
-              : 'bottom-3 left-3 bg-brand-dark/90 text-sun',
+              ? 'top-3.5 left-3.5 bg-sun text-brand-dark'
+              : 'bottom-3 left-3 bg-brand-dark/90 text-white',
           ]}
         >
           {badge}
         </span>
       )
     }
-    <span class="absolute right-3 bottom-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+    <span class="absolute right-3 bottom-3 rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white">
       Tap to play
     </span>
   </button>
