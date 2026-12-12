@@ -4,6 +4,8 @@ export interface HolinessResource {
   url: string;
   ctaLabel: string;
   description: string;
+  imageKey?: string;
+  imageKind?: 'book' | 'avatar' | 'logo';
   scripture?: {
     reference: string;
     url: string;
@@ -20,6 +22,7 @@ export interface AccountabilityTool {
   name: string;
   url: string;
   strength: string;
+  logoKey?: string;
 }
 
 export interface ActionStep {
@@ -137,6 +140,8 @@ export const topBooks: HolinessResource[] = [
     author: 'John Street',
     url: 'https://www.google.com/search?tbm=shop&q=Passions+of+the+Heart+John+Street',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/passions-of-the-heart',
+    imageKind: 'book',
     description:
       'Unpacks deeply rooted idolatry and the supreme authority of Scripture for true remedy.',
   },
@@ -145,6 +150,8 @@ export const topBooks: HolinessResource[] = [
     author: 'Heath Lambert',
     url: 'https://www.google.com/search?tbm=shop&q=Finally+Free+Heath+Lambert',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/finally-free',
+    imageKind: 'book',
     description:
       'Roots the battle entirely in the grace of Jesus Christ rather than mere behavioural modification.',
   },
@@ -153,6 +160,8 @@ export const topBooks: HolinessResource[] = [
     author: 'Tim Challies',
     url: 'https://www.google.com/search?tbm=shop&q=Sexual+Detox+Tim+Challies',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/sexual-detox',
+    imageKind: 'book',
     description:
       'A punchy, highly practical guide on the true nature of the sin and renewing the mind.',
   },
@@ -161,6 +170,8 @@ export const topBooks: HolinessResource[] = [
     author: 'Tim Chester',
     url: 'https://www.google.com/search?tbm=shop&q=Closing+the+Window+Tim+Chester',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/closing-the-window',
+    imageKind: 'book',
     description:
       "Focuses on identifying and replacing the underlying idols of the heart with God's promises.",
   },
@@ -169,6 +180,8 @@ export const topBooks: HolinessResource[] = [
     author: 'David Powlison',
     url: 'https://www.google.com/search?tbm=shop&q=Making+All+Things+New+David+Powlison',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/making-all-things-new',
+    imageKind: 'book',
     description:
       "A pastoral reminder of Christ's redemption for the sexually broken.",
   },
@@ -180,6 +193,8 @@ export const youtubeSermons: HolinessResource[] = [
     author: 'Paul Washer',
     url: 'https://www.youtube.com/results?search_query=WHY+LUST+Kills+Everyone+Paul+Washer',
     ctaLabel: 'Watch on YouTube',
+    imageKey: 'preachers/paul-washer',
+    imageKind: 'avatar',
     description: 'A sobering, unvarnished look at the deadly nature of lust.',
   },
   {
@@ -187,6 +202,8 @@ export const youtubeSermons: HolinessResource[] = [
     author: 'John Piper',
     url: 'https://www.youtube.com/results?search_query=How+Do+I+Fight+Pornography+John+Piper',
     ctaLabel: 'Watch on YouTube',
+    imageKey: 'preachers/john-piper',
+    imageKind: 'avatar',
     description: 'Outlines the practical "ANTHEM" battle plan for guarding the eyes and heart.',
   },
   {
@@ -194,6 +211,8 @@ export const youtubeSermons: HolinessResource[] = [
     author: 'Mike Winger',
     url: 'https://www.youtube.com/results?search_query=Biblical+Advice+on+Masturbation+and+Pornography+Mike+Winger',
     ctaLabel: 'Watch on YouTube',
+    imageKey: 'apologists/mike-winger',
+    imageKind: 'avatar',
     description: 'Strips away legalism whilst upholding high scriptural standards.',
   },
   {
@@ -201,6 +220,8 @@ export const youtubeSermons: HolinessResource[] = [
     author: 'John MacArthur',
     url: 'https://www.youtube.com/results?search_query=The+Perversion+of+Love+John+MacArthur',
     ctaLabel: 'Watch on YouTube',
+    imageKey: 'preachers/john-macarthur',
+    imageKind: 'avatar',
     description: "Contrasts God's self-sacrificing love with the counterfeit of pornography.",
   },
   {
@@ -208,6 +229,8 @@ export const youtubeSermons: HolinessResource[] = [
     author: 'Tim Keller',
     url: 'https://www.youtube.com/results?search_query=The+Gospel+and+Sex+Tim+Keller',
     ctaLabel: 'Watch on YouTube',
+    imageKey: 'preachers/tim-keller',
+    imageKind: 'avatar',
     description: 'Explains how the gospel transforms our understanding of intimacy.',
   },
 ];
@@ -218,6 +241,8 @@ export const topArticles: HolinessResource[] = [
     author: 'John Piper',
     url: 'https://www.desiringgod.org/articles/never-harmless-never-private-never-safe',
     ctaLabel: 'Read Article',
+    imageKey: 'tools/desiring-god',
+    imageKind: 'logo',
     description: 'Dismantles the lie that pornography is a victimless crime.',
   },
   {
@@ -225,6 +250,8 @@ export const topArticles: HolinessResource[] = [
     author: 'Andy Naselli',
     url: 'https://www.thegospelcoalition.org/article/7-reasons-you-should-not-indulge-in-pornography/',
     ctaLabel: 'Read Article',
+    imageKey: 'tools/the-gospel-coalition',
+    imageKind: 'logo',
     description: 'Meticulously lists the theological realities of its soul-destroying nature.',
   },
   {
@@ -232,6 +259,8 @@ export const topArticles: HolinessResource[] = [
     author: 'Albert Mohler',
     url: 'https://albertmohler.com/2012/03/13/the-pornographic-seduction',
     ctaLabel: 'Read Article',
+    imageKey: 'holiness/logos/albert-mohler',
+    imageKind: 'logo',
     description: 'A cultural critique calling for bold Christian resistance.',
   },
   {
@@ -239,6 +268,8 @@ export const topArticles: HolinessResource[] = [
     author: 'Garrett Kell',
     url: 'https://www.desiringgod.org/articles/why-do-even-godly-men-fall-to-porn',
     ctaLabel: 'Read Article',
+    imageKey: 'tools/desiring-god',
+    imageKind: 'logo',
     description: 'Explores the root idols of the heart that drive us back to sin.',
   },
   {
@@ -246,6 +277,8 @@ export const topArticles: HolinessResource[] = [
     author: 'Chris Donato',
     url: 'https://tabletalkmagazine.com/article/2012/06/this-pornographic-life/',
     ctaLabel: 'Read Article',
+    imageKey: 'tools/ligonier-ministries',
+    imageKind: 'logo',
     description:
       'A firm call to repentance, emphasising that isolated struggles require community confession.',
   },
@@ -257,6 +290,8 @@ export const topSermons: HolinessResource[] = [
     author: 'Paul Washer',
     url: 'https://www.youtube.com/results?search_query=The+Will+of+God+Your+Sanctification+Paul+Washer',
     ctaLabel: 'Listen / Watch',
+    imageKey: 'preachers/paul-washer',
+    imageKind: 'avatar',
     description: 'Preaching from 1 Thessalonians 4, framing purity as primary spiritual growth.',
     scripture: {
       reference: '1 Thessalonians 4',
@@ -268,6 +303,8 @@ export const topSermons: HolinessResource[] = [
     author: 'John Piper',
     url: 'https://www.desiringgod.org/messages/the-pleasure-that-defeats-pornography',
     ctaLabel: 'Listen / Read',
+    imageKey: 'preachers/john-piper',
+    imageKind: 'avatar',
     description: 'Breaking deceitful pleasure through the superior pleasure of God.',
   },
   {
@@ -275,6 +312,8 @@ export const topSermons: HolinessResource[] = [
     author: 'John MacArthur',
     url: 'https://www.gty.org/library/sermons-library/80-410/how-to-overcome-hidden-sins',
     ctaLabel: 'Listen / Read',
+    imageKey: 'preachers/john-macarthur',
+    imageKind: 'avatar',
     description: 'How secret sins corrode the soul and how to walk in the light.',
   },
   {
@@ -282,6 +321,8 @@ export const topSermons: HolinessResource[] = [
     author: 'R.C. Sproul',
     url: 'https://www.ligonier.org/learn/series/ten-commandments/the-seventh-commandment',
     ctaLabel: 'Listen / Watch',
+    imageKey: 'preachers/rc-sproul',
+    imageKind: 'avatar',
     description: "Explains Jesus' teaching in Matthew 5:28 and God's demand for purity.",
     scripture: {
       reference: 'Matthew 5:28',
@@ -293,6 +334,8 @@ export const topSermons: HolinessResource[] = [
     author: 'Tim Keller',
     url: 'https://gospelinlife.com/sermon/lust-and-the-heart/',
     ctaLabel: 'Listen to Sermon',
+    imageKey: 'preachers/tim-keller',
+    imageKind: 'avatar',
     description:
       'Shows how lust is misdirected worship that must be restructured by the gospel.',
   },
@@ -304,6 +347,8 @@ export const courses: HolinessResource[] = [
     author: 'David White (CCEF)',
     url: 'https://www.ccef.org/shop/product/sexual-sanity-for-men/',
     ctaLabel: 'View Course',
+    imageKey: 'holiness/logos/ccef',
+    imageKind: 'logo',
     description:
       'Helps men understand deep heart issues and apply the gospel for lasting transformation.',
   },
@@ -311,6 +356,8 @@ export const courses: HolinessResource[] = [
     title: 'The Freedom Fight',
     url: 'https://thefreedomfight.org/',
     ctaLabel: 'Visit Programme',
+    imageKey: 'holiness/logos/the-freedom-fight',
+    imageKind: 'logo',
     description:
       'A holistic approach moving beyond behaviour modification to deal with identity in Christ.',
   },
@@ -318,12 +365,16 @@ export const courses: HolinessResource[] = [
     title: 'Purity Boot Camp (Setting Captives Free)',
     url: 'https://settingcaptivesfree.com/course/purity-boot-camp',
     ctaLabel: 'View Course',
+    imageKey: 'holiness/logos/setting-captives-free',
+    imageKind: 'logo',
     description: 'A 60-day gospel-centred daily devotional course.',
   },
   {
     title: 'The Conquer Series',
     url: 'https://conquerseries.com/',
     ctaLabel: 'View Series',
+    imageKey: 'holiness/logos/conquer-series',
+    imageKind: 'logo',
     description:
       'A cinematic small-group study grounded in biblical principles of repentance and community.',
   },
@@ -331,6 +382,8 @@ export const courses: HolinessResource[] = [
     title: 'Covenant Eyes “Forty Days of Prayer”',
     url: 'https://www.covenanteyes.com/resources/',
     ctaLabel: 'Open Guide',
+    imageKey: 'holiness/logos/covenant-eyes',
+    imageKind: 'logo',
     description:
       'A structured guide to building new spiritual habits through the Holy Spirit.',
   },
@@ -342,6 +395,8 @@ export const classicResources: HolinessResource[] = [
     author: 'St. Augustine',
     url: 'https://www.google.com/search?tbm=shop&q=Augustine+Confessions+Oxford+World+Classics',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/confessions',
+    imageKind: 'book',
     description:
       'A classic autobiography of a man who wrestled with unrestrained lust for years before finding total rest in the beauty of God.',
   },
@@ -350,6 +405,8 @@ export const classicResources: HolinessResource[] = [
     author: 'Craig Gross',
     url: 'https://www.google.com/search?tbm=shop&q=Pure+Eyes+Craig+Gross',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/pure-eyes',
+    imageKind: 'book',
     description:
       'Though not strictly "Reformed," it is a direct and helpful primer for men who are just starting out in the battle against sexual slavery.',
   },
@@ -358,6 +415,8 @@ export const classicResources: HolinessResource[] = [
     author: 'John Eldredge',
     url: 'https://www.google.com/search?tbm=shop&q=Wild+at+Heart+John+Eldredge',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/wild-at-heart',
+    imageKind: 'book',
     description:
       'Useful for exploring the "father-wound" and the validation men seek in pornography.',
   },
@@ -365,6 +424,8 @@ export const classicResources: HolinessResource[] = [
     title: 'The 5-Day Porn Challenge (Fortify)',
     url: 'https://www.joinfortify.com/',
     ctaLabel: 'Visit Fortify',
+    imageKey: 'holiness/logos/fortify',
+    imageKind: 'logo',
     description:
       'A science-based look at what pornography does to the dopamine receptors in the brain.',
   },
@@ -373,6 +434,8 @@ export const classicResources: HolinessResource[] = [
     author: 'John Owen',
     url: 'https://www.google.com/search?tbm=shop&q=Mortification+of+Sin+John+Owen',
     ctaLabel: 'Find Book',
+    imageKey: 'holiness/books/mortification-of-sin',
+    imageKind: 'book',
     description: 'The definitive Puritan work on killing sin before it kills you.',
   },
 ];
@@ -381,18 +444,21 @@ export const accountabilityTools: AccountabilityTool[] = [
   {
     name: 'Accountable2You',
     url: 'https://accountable2you.com/',
+    logoKey: 'holiness/logos/accountable2you',
     strength:
       'Customisable instant text alerts. Tracks text (URLs and apps), allowing a brother to receive an alert and call you within minutes of a sinful search.',
   },
   {
     name: 'Covenant Eyes',
     url: 'https://www.covenanteyes.com/',
+    logoKey: 'holiness/logos/covenant-eyes',
     strength:
       'AI-driven Screen Accountability. Periodically scans and blurs explicit images in reports, protecting the accountability partner from stumbling.',
   },
   {
     name: 'Ever Accountable',
     url: 'https://everaccountable.com/',
+    logoKey: 'holiness/logos/ever-accountable',
     strength:
       'Deep in-app monitoring. Excels at reading the screen inside third-party apps like Instagram or YouTube where other blockers often fail.',
   },

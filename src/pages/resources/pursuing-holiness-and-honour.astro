@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { withBase } from '../../utils/paths';
@@ -15,6 +17,17 @@ import {
   thingsToDoNow,
   type HolinessResource,
 } from '../../data/pursuing-holiness';
+
+const allImageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/{holiness/books,holiness/logos,preachers,apologists,tools}/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+const imageLookup: Record<string, ImageMetadata> = {};
+for (const [fullPath, mod] of Object.entries(allImageModules)) {
+  const match = fullPath.match(/assets\/images\/(.+)\.[^.]+$/);
+  if (match?.[1]) imageLookup[match[1]] = mod.default;
+}
 
 const navLinks = [
   { href: '#primary-hub', label: 'Primary Hub' },
@@ -313,49 +326,135 @@ const resourceGroups: {
                 </svg>
               </summary>
 
-              <div class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-                {group.items.map((item) => (
-                  <article class="flex flex-col rounded-2xl bg-cream/60 p-5 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
-                    {item.author && (
-                      <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
-                        {item.author}
-                      </p>
-                    )}
-                    <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                      >
-                        {item.title}
-                      </a>
-                    </h3>
-                    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                      {item.description}
-                    </p>
-                    <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                      >
-                        {item.ctaLabel} &nearr;
-                      </a>
-                      {item.scripture && (
+              <div
+                class:list={[
+                  'mt-6 grid gap-4 border-t border-amber-200/80 pt-6',
+                  group.id === 'books' || group.id === 'classics'
+                    ? 'md:grid-cols-2'
+                    : 'sm:grid-cols-2 lg:grid-cols-3',
+                ]}
+              >
+                {group.items.map((item) => {
+                  const img = item.imageKey ? imageLookup[item.imageKey] : undefined;
+                  const isBook = item.imageKind === 'book';
+                  const isAvatar = item.imageKind === 'avatar';
+                  return (
+                    <article
+                      class:list={[
+                        'flex rounded-2xl bg-cream/60 p-5 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs',
+                        isBook ? 'flex-col gap-4 sm:flex-row' : 'flex-col',
+                      ]}
+                    >
+                      {isBook && img && (
                         <a
-                          href={item.scripture.url}
+                          href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                          class="group shrink-0 self-start"
+                          aria-label={`Find ${item.title}`}
                         >
-                          {item.scripture.reference} &nearr;
+                          <div class="w-20 overflow-hidden rounded-lg bg-sand shadow-sm ring-1 ring-black/10 sm:w-24">
+                            <Image
+                              src={img}
+                              alt={`Book cover of ${item.title}`}
+                              width={192}
+                              class="aspect-2/3 h-auto w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                            />
+                          </div>
                         </a>
                       )}
-                    </div>
-                  </article>
-                ))}
+
+                      <div class="flex min-w-0 flex-1 flex-col">
+                        {!isBook && img ? (
+                          <div class="flex items-center gap-3.5">
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class:list={[
+                                'shrink-0 overflow-hidden ring-1 transition hover:ring-brand',
+                                isAvatar
+                                  ? 'h-12 w-12 rounded-full ring-2 ring-amber-200/90'
+                                  : 'flex h-12 w-12 items-center justify-center rounded-xl bg-white ring-amber-200/90',
+                              ]}
+                              aria-label={item.title}
+                            >
+                              <Image
+                                src={img}
+                                alt={`${item.author ?? item.title} image`}
+                                width={96}
+                                height={96}
+                                class:list={[
+                                  'h-full w-full object-cover',
+                                  isAvatar ? 'object-top' : '',
+                                ]}
+                              />
+                            </a>
+                            <div class="min-w-0">
+                              {item.author && (
+                                <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                                  {item.author}
+                                </p>
+                              )}
+                              <h3 class="mt-0.5 font-serif text-lg leading-snug font-semibold text-brand-dark">
+                                <a
+                                  href={item.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                                >
+                                  {item.title}
+                                </a>
+                              </h3>
+                            </div>
+                          </div>
+                        ) : (
+                          <div>
+                            {item.author && (
+                              <p class="text-xs font-bold tracking-wide text-accent-dark uppercase">
+                                {item.author}
+                              </p>
+                            )}
+                            <h3 class="mt-1 font-serif text-lg font-semibold text-brand-dark">
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                              >
+                                {item.title}
+                              </a>
+                            </h3>
+                          </div>
+                        )}
+
+                        <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                          {item.description}
+                        </p>
+                        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-amber-100 pt-3">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                          >
+                            {item.ctaLabel} &nearr;
+                          </a>
+                          {item.scripture && (
+                            <a
+                              href={item.scripture.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1 rounded-full bg-sand px-2.5 py-1 text-xs font-semibold text-accent-dark ring-1 ring-amber-200 transition hover:bg-sun-soft"
+                            >
+                              {item.scripture.reference} &nearr;
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </details>
           </section>
@@ -408,33 +507,55 @@ const resourceGroups: {
             </p>
 
             <div class="grid gap-5 md:grid-cols-3">
-              {accountabilityTools.map((tool) => (
-                <article class="flex flex-col rounded-2xl bg-cream/60 p-6 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
-                  <h3 class="font-serif text-xl font-semibold text-brand-dark">
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
-                    >
-                      {tool.name}
-                    </a>
-                  </h3>
-                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
-                    <strong class="text-brand-dark">Strength:</strong> {tool.strength}
-                  </p>
-                  <div class="mt-4 border-t border-amber-100 pt-3">
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
-                    >
-                      Visit {tool.name} &nearr;
-                    </a>
-                  </div>
-                </article>
-              ))}
+              {accountabilityTools.map((tool) => {
+                const logo = tool.logoKey ? imageLookup[tool.logoKey] : undefined;
+                return (
+                  <article class="flex flex-col rounded-2xl bg-cream/60 p-6 ring-1 ring-amber-200/70 transition hover:bg-white hover:shadow-xs">
+                    <div class="flex items-center gap-3.5">
+                      {logo && (
+                        <a
+                          href={tool.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-amber-200/90 transition hover:ring-brand"
+                          aria-label={`Visit ${tool.name}`}
+                        >
+                          <Image
+                            src={logo}
+                            alt={`${tool.name} logo`}
+                            width={96}
+                            height={96}
+                            class="h-full w-full object-cover"
+                          />
+                        </a>
+                      )}
+                      <h3 class="font-serif text-xl font-semibold text-brand-dark">
+                        <a
+                          href={tool.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand underline decoration-sun underline-offset-4 hover:text-terracotta"
+                        >
+                          {tool.name}
+                        </a>
+                      </h3>
+                    </div>
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                      <strong class="text-brand-dark">Strength:</strong> {tool.strength}
+                    </p>
+                    <div class="mt-4 border-t border-amber-100 pt-3">
+                      <a
+                        href={tool.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3.5 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
+                      >
+                        Visit {tool.name} &nearr;
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <blockquote class="mt-6 rounded-2xl border-l-4 border-sun bg-sand p-5 text-center font-serif text-base text-brand-dark italic sm:text-lg">
