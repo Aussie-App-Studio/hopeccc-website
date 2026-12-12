@@ -386,7 +386,10 @@ const sermonFilters = [
               </svg>
             </summary>
 
-            <div class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              id="musicians-expanded-grid"
+              class="mt-6 grid gap-4 border-t border-amber-200/80 pt-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
               {expandedMusicians.map((item) => {
                 const avatar = item.avatarSlug ? musicianAvatars[item.avatarSlug] : undefined;
                 return (
@@ -1225,6 +1228,8 @@ const sermonFilters = [
       const expandedDrawer = document.getElementById(
         'musicians-expanded-drawer',
       ) as HTMLDetailsElement | null;
+      const coreGrid = document.getElementById('musicians-core-grid');
+      const expandedGrid = document.getElementById('musicians-expanded-grid');
 
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1242,29 +1247,41 @@ const sermonFilters = [
             b.classList.toggle('ring-amber-200/90', !active);
           });
 
-          let expandedMatches = 0;
+          if (mode === 'musicians' && expandedDrawer && coreGrid && expandedGrid) {
+            const expandedCards = document.querySelectorAll<HTMLElement>('[data-expanded-item]');
+            const useDrawer = tag === 'core' || tag === 'all';
+
+            if (useDrawer) {
+              // Keep expanded artists grouped inside the Expanded Musician List drawer
+              expandedCards.forEach((el) => {
+                expandedGrid.appendChild(el);
+                el.classList.remove('hidden');
+              });
+              expandedDrawer.classList.remove('hidden');
+              expandedDrawer.open = tag === 'all';
+
+              items.forEach((item) => {
+                if (item.hasAttribute('data-expanded-item')) return;
+                const tags = (item.dataset.tags ?? '').split(/\s+/);
+                item.classList.toggle('hidden', !tags.includes(tag));
+              });
+            } else {
+              // For specific genres, hide the drawer and show all matching artists in one unified grid
+              expandedDrawer.classList.add('hidden');
+              expandedCards.forEach((el) => coreGrid.appendChild(el));
+
+              items.forEach((item) => {
+                const tags = (item.dataset.tags ?? '').split(/\s+/);
+                item.classList.toggle('hidden', !tags.includes(tag));
+              });
+            }
+            return;
+          }
 
           items.forEach((item) => {
             const tags = (item.dataset.tags ?? '').split(/\s+/);
-            const show = tags.includes(tag);
-            item.classList.toggle('hidden', !show);
-            if (show && item.hasAttribute('data-expanded-item')) {
-              expandedMatches += 1;
-            }
+            item.classList.toggle('hidden', !tags.includes(tag));
           });
-
-          if (mode === 'musicians' && expandedDrawer) {
-            if (tag === 'core') {
-              expandedDrawer.classList.remove('hidden');
-              expandedDrawer.open = false;
-              expandedDrawer
-                .querySelectorAll<HTMLElement>('[data-expanded-item]')
-                .forEach((el) => el.classList.remove('hidden'));
-            } else {
-              expandedDrawer.classList.toggle('hidden', expandedMatches === 0);
-              expandedDrawer.open = expandedMatches > 0;
-            }
-          }
         });
       });
     }
